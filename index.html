@@ -219,6 +219,21 @@ dialog.out::backdrop{animation:kfade .22s reverse forwards}
 .pk.sel .chk{animation:kpop .35s cubic-bezier(.34,1.6,.4,1)}
 #pkList{max-height:48vh;overflow:auto;margin-top:10px}
 #pkQ{width:100%;height:40px;padding:0 14px;border-radius:10px;border:0;background:var(--fill);font-size:16px;outline:0;color:var(--ink);margin-top:10px}
+@keyframes kgrow{from{transform:scaleY(0)}}
+.stbig{font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:8px 0 2px}
+.stsub{color:var(--mute);font-size:14px}
+.stgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 4px}
+.stc{background:var(--fill);border-radius:14px;padding:12px 14px}
+.stc b{display:block;font-size:21px;letter-spacing:-.02em}.stc span{font-size:12.5px;color:var(--mute)}
+h4.sh{margin:20px 0 6px;font-size:17px}
+.chart{display:flex;align-items:flex-end;gap:8px;height:120px;margin-top:8px}
+.chart div{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px}
+.chart i{display:block;width:100%;height:calc(var(--h) * .78%);min-height:4px;border-radius:6px;background:var(--acc);transform-origin:bottom;animation:kgrow .8s cubic-bezier(.2,.9,.25,1) backwards;animation-delay:calc(var(--i) * 70ms)}
+.chart em{font-style:normal;font-size:11px;color:var(--mute)}
+.strow{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:.5px solid var(--line)}
+.strow:first-of-type{border-top:0}
+.strow .rk{width:18px;text-align:center;font-weight:700;color:var(--mute);font-size:15px}
+.strow .cv{width:44px;height:44px;border-radius:7px}
 html.calm *{animation:none!important;transition:none!important}
 </style>
 </head>
@@ -226,6 +241,7 @@ html.calm *{animation:none!important;transition:none!important}
 <div id="nav"><span id="navt">Biblioteca</span>
   <button class="ib" id="back" hidden aria-label="Atrás"><svg class="s" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="hb">
+    <button class="ib" id="stBtn" aria-label="Estadísticas"><svg class="s" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></button>
     <button class="ib" id="addBtn" aria-label="Subir canciones"><svg class="s" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
     <button class="ib" id="cfgBtn" aria-label="Ajustes"><svg class="s" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
   </div>
@@ -268,6 +284,7 @@ html.calm *{animation:none!important;transition:none!important}
 <dialog id="dMenu" class="glass" style="padding:14px 8px"><div id="mTitle"></div><div id="mItems"></div></dialog>
 <dialog id="dPl" class="glass"><h3 id="plTitle">Nueva playlist</h3><div style="display:flex;justify-content:center;margin:12px 0 2px"><div class="cv" id="plPic" role="button" aria-label="Elegir foto" style="width:112px;height:112px;border-radius:14px;cursor:pointer"></div></div><label for="plName">Nombre</label><input type="text" id="plName" maxlength="60"><div class="act"><button class="pill" id="plCancel">Cancelar</button><button class="pill pri" id="plSave">Guardar</button></div></dialog>
 <dialog id="dPick" class="glass"><h3>Añadir canciones</h3><input type="search" id="pkQ" placeholder="Buscar en tu música" autocomplete="off"><div id="pkList"></div><div class="act"><button class="pill" id="pkCancel">Cancelar</button><button class="pill pri" id="pkGo" disabled>Añadir</button></div></dialog>
+<dialog id="dStats" class="glass"><h3>Tu música en números</h3><div id="stBody"></div><div class="act"><button class="pill bad" id="stReset">Borrar</button><button class="pill pri" id="stClose">Cerrar</button></div></dialog>
 <dialog id="dUp" class="glass"><h3>Subir canciones</h3><p>Revisa el nombre, el artista y la portada de cada una.</p><div id="upRows"></div>
   <div class="act"><button class="pill" id="upCancel">Cancelar</button><button class="pill pri" id="upGo">Subir todo</button></div></dialog>
 
@@ -281,6 +298,7 @@ html.calm *{animation:none!important;transition:none!important}
   <label for="f3">keyID</label><input type="text" id="f3" autocapitalize="off" autocorrect="off">
   <label for="f4">applicationKey</label><input type="password" id="f4" autocapitalize="off" autocorrect="off">
   <label style="display:flex;align-items:center;gap:10px;margin-top:18px;font-size:15px;color:var(--ink)"><input type="checkbox" id="f5" style="width:20px;height:20px;accent-color:var(--acc)"> Reducir animaciones</label>
+  <p style="margin:16px 0 0;font-size:12px">Versión 9</p>
   <div class="act"><button class="pill" id="cCancel">Cancelar</button><button class="pill pri" id="cSave">Guardar</button></div></dialog>
 
 <script>
@@ -440,7 +458,7 @@ function pintar(err) {
     else { const f = pl.songs.map(x => songs.find(z => z.id === x)).find(Boolean); if (f) setCv(cv, f); else cv.innerHTML = I.note; }
     $('plAdd').hidden = !pl; $('plMeta').textContent = view.length + (view.length === 1 ? ' canción' : ' canciones');
   }
-  $('sortBtn').textContent = 'Ordenar: ' + ['Añadidas', 'A–Z', 'Artista'][sortMode];
+  $('sortBtn').textContent = 'Ordenar: ' + ['Añadidas', 'A–Z', 'Artista', 'Más escuchadas'][sortMode];
   $('sortBtn').parentElement.hidden = tab === 'pl' || !view.length;
   if (tab === 'pl' && !openPl) {
     $('recent').hidden = true; document.querySelector('.quick').hidden = true; $('rmAll').hidden = true;
@@ -528,7 +546,7 @@ async function reproducir(i) {
   if (f) { blobUrl = URL.createObjectURL(f.blob); au.src = blobUrl; }
   else if (!navigator.onLine || !cfg) { toast('Sin conexión: descarga esta canción para escucharla'); return; }
   else au.src = await presign('GET', s.id);
-  cur = i; curId = s.id;
+  cur = i; curId = s.id; listenSong = null;
   try { await au.play(); } catch {}
   syncNp(); pintar(); setMedia(s);
 }
@@ -563,10 +581,10 @@ $('mnext').onclick = $('next').onclick = () => go(1); $('prev').onclick = () => 
 $('mopen').onclick = $('mcv').onclick = () => { if (Date.now() - swipedAt < 400) return; $('np').style.animation = ''; $('np').style.display = 'flex'; };
 $('npclose').onclick = closeNp;
 $('npdl').onclick = () => { const s = queue[cur]; if (s) dl.has(s.id) ? quitar(s) : bajar(s, null); };
-au.onplay = au.onpause = () => { syncCtl(); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = au.paused ? 'paused' : 'playing'; };
-au.onended = () => { if (au.src.startsWith('data:')) return; if (rep === 2) { au.currentTime = 0; au.play(); } else if (cur === queue.length - 1 && rep === 0) au.pause(); else go(1); };
+au.onplay = au.onpause = () => { lastT = au.currentTime; if (au.paused) saveStats(); syncCtl(); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = au.paused ? 'paused' : 'playing'; };
+au.onended = () => { if (au.src.startsWith('data:')) return; if (rep === 2) { counted = false; listenSec = 0; au.currentTime = 0; au.play(); } else if (cur === queue.length - 1 && rep === 0) au.pause(); else go(1); };
 au.ontimeupdate = () => {
-  resumeAt = au.currentTime;
+  resumeAt = au.currentTime; track();
   $('tc').textContent = fmt(au.currentTime); $('td').textContent = fmt(au.duration);
   if (au.duration) { $('seek').value = au.currentTime / au.duration * 1000; const pc = au.currentTime / au.duration * 100 + '%'; $('seek').style.setProperty('--p', pc); $('mini').style.setProperty('--mp', pc); }
 };
@@ -702,30 +720,88 @@ if (localStorage.getItem('calm') === '1') document.documentElement.classList.add
 $('f5').onchange = e => { localStorage.setItem('calm', e.target.checked ? '1' : '0'); document.documentElement.classList.toggle('calm', e.target.checked); };
 // ---------- Deslizar el reproductor pequeño: izquierda = siguiente, derecha = anterior ----------
 (() => {
-  const m = $('mini'); let x0 = null, y0 = 0, dx = 0, lock = null, moved = false;
-  const reset = () => { m.style.transition = 'transform .3s cubic-bezier(.2,.9,.25,1),opacity .3s'; m.style.transform = ''; m.style.opacity = ''; };
-  m.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; lock = null; moved = false; m.style.animation = 'none'; m.style.transition = 'none'; }, { passive: true });
-  m.addEventListener('touchmove', e => {
-    if (x0 === null) return;
-    const mx = e.touches[0].clientX - x0, my = e.touches[0].clientY - y0;
-    if (lock === null && (Math.abs(mx) > 8 || Math.abs(my) > 8)) lock = Math.abs(mx) > Math.abs(my) ? 'x' : 'y';
+  const m = $('mini'); let pid = null, x0 = 0, y0 = 0, t0 = 0, dx = 0, lock = null;
+  const back = () => { m.style.transition = 'transform .32s cubic-bezier(.2,.9,.25,1),opacity .32s'; m.style.transform = ''; m.style.opacity = ''; };
+  m.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    pid = e.pointerId; x0 = e.clientX; y0 = e.clientY; t0 = Date.now(); dx = 0; lock = null; m.style.animation = 'none'; m.style.transition = 'none';
+  });
+  m.addEventListener('pointermove', e => {
+    if (e.pointerId !== pid) return;
+    const mx = e.clientX - x0, my = e.clientY - y0;
+    if (lock === null && (Math.abs(mx) > 10 || Math.abs(my) > 10)) { lock = Math.abs(mx) > Math.abs(my) ? 'x' : 'y'; if (lock === 'x') { try { m.setPointerCapture(pid); } catch {} } }
     if (lock !== 'x') return;
-    dx = mx; moved = true; m.style.transform = `translateX(${dx * .7}px)`; m.style.opacity = 1 - Math.min(.5, Math.abs(dx) / 400);
-  }, { passive: true });
-  m.addEventListener('touchend', () => {
-    if (x0 === null) return; x0 = null;
-    if (moved) swipedAt = Date.now();
-    if (moved && Math.abs(dx) > 60 && queue.length) {
-      const dir = dx < 0 ? 1 : -1;
-      m.style.transition = 'transform .2s ease-in,opacity .2s'; m.style.transform = `translateX(${-dir * 130}px)`; m.style.opacity = 0;
+    dx = mx; m.style.transform = `translateX(${dx * .8}px)`; m.style.opacity = 1 - Math.min(.55, Math.abs(dx) / 380);
+  });
+  const end = e => {
+    if (e.pointerId !== pid) return; const was = lock === 'x'; pid = null;
+    if (!was) return;
+    swipedAt = Date.now();
+    const v = Math.abs(dx) / Math.max(1, Date.now() - t0);
+    if (e.type !== 'pointercancel' && (Math.abs(dx) > 55 || v > .5) && queue.length) {
+      const dir = dx < 0 ? 1 : -1, ns = queue[(cur + dir + queue.length) % queue.length];
+      m.style.transition = 'transform .2s ease-in,opacity .2s'; m.style.transform = `translateX(${-dir * 140}px)`; m.style.opacity = 0;
       setTimeout(() => {
-        go(dir); m.style.transition = 'none'; m.style.transform = `translateX(${dir * 130}px)`;
+        $('mt').textContent = ns.title; $('ma').textContent = ns.artist || 'Artista desconocido'; setCv($('mcv'), ns);
+        go(dir); m.style.transition = 'none'; m.style.transform = `translateX(${dir * 140}px)`;
         requestAnimationFrame(() => requestAnimationFrame(() => { m.style.transition = 'transform .4s cubic-bezier(.2,.9,.25,1),opacity .4s'; m.style.transform = ''; m.style.opacity = ''; }));
       }, 200);
-    } else reset();
-  });
-  m.addEventListener('touchcancel', () => { x0 = null; reset(); });
+    } else back();
+  };
+  m.addEventListener('pointerup', end); m.addEventListener('pointercancel', end);
 })();
+// ---------- Tiempo escuchado ----------
+let stats = JSON.parse(localStorage.getItem('stats') || '{"songs":{},"days":{},"plays":0}');
+let lastT = 0, listenSong = null, listenSec = 0, counted = false, dirty = false, lastSave = 0;
+const dayKey = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const fmtDur = sec => { if (sec <= 0) return '0 min'; if (sec < 60) return '<1 min'; const m = Math.round(sec / 60); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0') + ' min'; };
+function saveStats() { if (!dirty) return; try { localStorage.setItem('stats', JSON.stringify(stats)); } catch {} dirty = false; lastSave = Date.now(); }
+function track() {
+  const s = queue[cur]; if (!s || au.paused || au.src.startsWith('data:')) { lastT = au.currentTime; return; }
+  if (listenSong !== s.id) { listenSong = s.id; listenSec = 0; counted = false; lastT = au.currentTime; return; }
+  const d = au.currentTime - lastT; lastT = au.currentTime;
+  if (d > 0 && d < 3) {
+    const e = stats.songs[s.id] || (stats.songs[s.id] = { sec: 0, plays: 0, last: 0, t: '', a: '' });
+    e.sec += d; e.last = Date.now(); e.t = s.title; e.a = s.artist || ''; listenSec += d;
+    const k = dayKey(); stats.days[k] = (stats.days[k] || 0) + d; dirty = true;
+    if (!counted && listenSec >= 30) { counted = true; e.plays++; stats.plays++; }
+    if (Date.now() - lastSave > 5000) saveStats();
+  }
+}
+au.addEventListener('seeking', () => { lastT = au.currentTime; });
+addEventListener('pagehide', saveStats);
+document.addEventListener('visibilitychange', () => { if (document.hidden) saveStats(); });
+function statRow(rank, title, sub, song) {
+  const r = document.createElement('div'); r.className = 'strow';
+  r.innerHTML = `<span class="rk">${rank}</span>${song !== undefined ? '<div class="cv"></div>' : ''}<div class="m"><div class="t"></div><div class="a"></div></div>`;
+  r.querySelector('.t').textContent = title; r.querySelector('.a').textContent = sub;
+  if (song !== undefined) { const c = r.querySelector('.cv'); if (song) setCv(c, song); else c.innerHTML = I.note; }
+  return r;
+}
+function openStats() {
+  saveStats();
+  const days = stats.days, now = new Date(), kd = n => { const d = new Date(now); d.setDate(d.getDate() - n); return dayKey(d); };
+  const sum = n => { let t = 0; for (let i = 0; i < n; i++) t += days[kd(i)] || 0; return t; };
+  const total = Object.values(days).reduce((a, b) => a + b, 0);
+  let streak = 0; for (let i = 0; i < 730; i++) { if ((days[kd(i)] || 0) >= 60) streak++; else if (i) break; }
+  const week = [...Array(7)].map((_, i) => { const d = new Date(now); d.setDate(d.getDate() - (6 - i)); return { l: 'DLMMJVS'[d.getDay()], v: days[dayKey(d)] || 0 }; });
+  const mx = Math.max(1, ...week.map(w => w.v)), b = $('stBody');
+  b.innerHTML = `<div class="stbig">${fmtDur(total)}</div><div class="stsub">escuchados en total · ${stats.plays} ${stats.plays === 1 ? 'reproducción' : 'reproducciones'}</div>
+  <div class="stgrid"><div class="stc"><b>${fmtDur(sum(1))}</b><span>Hoy</span></div><div class="stc"><b>${fmtDur(sum(7))}</b><span>Últimos 7 días</span></div><div class="stc"><b>${fmtDur(sum(30))}</b><span>Últimos 30 días</span></div><div class="stc"><b>${streak} ${streak === 1 ? 'día' : 'días'}</b><span>Racha seguida</span></div></div>
+  <h4 class="sh">Esta semana</h4><div class="chart">${week.map((w, i) => `<div><i style="--h:${Math.round(w.v / mx * 100)};--i:${i}"></i><em>${w.l}</em></div>`).join('')}</div>`;
+  const rows = Object.entries(stats.songs).sort((a, c) => c[1].sec - a[1].sec).slice(0, 5);
+  const art = {}; Object.values(stats.songs).forEach(e => { const k = e.a || 'Artista desconocido'; art[k] = (art[k] || 0) + e.sec; });
+  const topA = Object.entries(art).sort((a, c) => c[1] - a[1]).slice(0, 5);
+  if (rows.length) {
+    b.insertAdjacentHTML('beforeend', '<h4 class="sh">Canciones más escuchadas</h4>');
+    rows.forEach(([id, e], i) => b.appendChild(statRow(i + 1, e.t || 'Canción', `${fmtDur(e.sec)} · ${e.plays} ${e.plays === 1 ? 'vez' : 'veces'}`, songs.find(x => x.id === id) || null)));
+    b.insertAdjacentHTML('beforeend', '<h4 class="sh">Artistas más escuchados</h4>');
+    topA.forEach(([n, sec], i) => b.appendChild(statRow(i + 1, n, fmtDur(sec))));
+  } else b.insertAdjacentHTML('beforeend', '<div class="empty" style="padding:24px 0 4px">Escucha algo y aquí verás tu tiempo, tus canciones más escuchadas y tu racha.</div>');
+  if (!$('dStats').open) $('dStats').showModal();
+}
+$('stBtn').onclick = openStats; $('stClose').onclick = () => $('dStats').close();
+$('stReset').onclick = () => { if (!confirm('¿Borrar todas tus estadísticas de escucha?')) return; stats = { songs: {}, days: {}, plays: 0 }; dirty = true; saveStats(); openStats(); };
 let resumeAt = 0;
 if (navigator.audioSession) { try { navigator.audioSession.type = 'playback'; } catch {} }
 // Reanuda tras una interrupción (video, llamada, otra app). Si iOS soltó el audio, recarga la fuente y continúa donde iba.
@@ -770,8 +846,9 @@ $('pkGo').onclick = async () => {
 // ---------- Orden ----------
 const sortSongs = a => sortMode === 1 ? a.slice().sort((x, y) => x.title.localeCompare(y.title))
   : sortMode === 2 ? a.slice().sort((x, y) => (x.artist || '~').localeCompare(y.artist || '~') || x.title.localeCompare(y.title))
+  : sortMode === 3 ? a.slice().sort((x, y) => ((stats.songs[y.id] || {}).sec || 0) - ((stats.songs[x.id] || {}).sec || 0))
   : a.slice().sort((x, y) => (y.added || 0) - (x.added || 0));
-$('sortBtn').onclick = () => { sortMode = (sortMode + 1) % 3; localStorage.setItem('sort', sortMode); pintar(); };
+$('sortBtn').onclick = () => { sortMode = (sortMode + 1) % 4; localStorage.setItem('sort', sortMode); pintar(); };
 // ---------- Guardar playlists y favoritas en la nube ----------
 async function savePl(fn, ok) {
   if (!navigator.onLine || !cfg) { toast('Necesitas conexión para guardar cambios'); return false; }
