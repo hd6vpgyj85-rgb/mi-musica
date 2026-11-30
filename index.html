@@ -154,18 +154,36 @@ body.playing #npc{box-shadow:0 32px 64px rgba(0,0,0,.5),0 0 90px -8px var(--n1)}
 .ctls .sm svg{transition:transform .2s cubic-bezier(.34,1.6,.4,1)}
 #next:active svg{transform:translateX(6px)}#prev:active svg{transform:translateX(-6px)}
 #mini{animation:krise .55s cubic-bezier(.34,1.35,.4,1)}
-#np>.grab,#np>.ttl,#np>.scr,#np>.ctls,#np>#npdl{animation:kfup .6s cubic-bezier(.2,.9,.25,1) backwards}
-#np>.ttl{animation-delay:.08s}#np>.scr{animation-delay:.14s}#np>.ctls{animation-delay:.2s}#np>#npdl{animation-delay:.26s}
+#np>.grab,#np>.ttl,#np>.scr,#np>.ctls,#np>.row3{animation:kfup .6s cubic-bezier(.2,.9,.25,1) backwards}
+#np>.ttl{animation-delay:.08s}#np>.scr{animation-delay:.14s}#np>.ctls{animation-delay:.2s}#np>.row3{animation-delay:.26s}
 dialog[open]{animation:kdlg .4s cubic-bezier(.2,.9,.25,1)}
 dialog[open]::backdrop{animation:kfade .3s}
 .card .cv,li .cv{transition:transform .3s cubic-bezier(.34,1.4,.4,1),box-shadow .3s}
 @media(hover:hover){.card:hover .cv{transform:translateY(-4px) scale(1.02);box-shadow:0 14px 28px var(--sh)}li:hover .cv{transform:scale(1.05)}.sm:hover,.ib:hover{background:var(--fill)}.quick button:hover{filter:brightness(.96)}}
+#back{position:absolute;left:6px;bottom:4px}
+.sortrow{display:flex;justify-content:flex-end;margin:8px 0 0}
+.sortrow button{font-size:14px;font-weight:600;color:var(--acc)}
+#plTools button{display:block;margin:12px auto 0;font-size:15px;font-weight:500;color:var(--acc)}
+#plTools #plDel{color:var(--bad)}
+.chev{flex:none;color:var(--mute);display:grid}.chev svg{width:18px;height:18px;fill:none}
+.mi{display:block;width:100%;text-align:left;padding:15px 10px;font-size:17px;border-top:.5px solid var(--line)}
+.mi:first-child{border-top:0}
+#mTitle{font-weight:700;font-size:14px;color:var(--mute);padding:6px 10px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row3{display:flex;align-items:center;gap:14px;margin-top:12px}
+.row3 #npdl{margin:0}
+#npshuf,#nprep,#npfav{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff}
+#npshuf,#nprep{opacity:.55}
+#npshuf.on,#nprep.on{opacity:1;background:rgba(255,255,255,.22)}
+#npshuf svg,#nprep svg{width:21px;height:21px}
+#npfav{width:32px;height:32px;background:rgba(255,255,255,.18)}#npfav svg{width:18px;height:18px}
+#npfav.on svg.s{fill:#ff5a76!important;stroke:#ff5a76}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div id="nav"><span id="navt">Biblioteca</span>
-  <div class="hb">
+  <button class="ib" id="back" hidden aria-label="Atrás"><svg class="s" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="hb">
     <button class="ib" id="addBtn" aria-label="Subir canciones"><svg class="s" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
     <button class="ib" id="cfgBtn" aria-label="Ajustes"><svg class="s" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
   </div>
@@ -174,11 +192,13 @@ dialog[open]::backdrop{animation:kfade .3s}
   <h1>Biblioteca</h1>
   <div id="off" hidden>Sin conexión · solo descargadas</div>
   <label class="search"><svg class="s" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Buscar en tu música" autocomplete="off"></label>
-  <div class="seg"><button id="tAll" class="on">Todas</button><button id="tDl">Descargadas</button></div>
+  <div class="seg"><button id="tAll" class="on">Todas</button><button id="tPl">Playlists</button><button id="tDl">Descargadas</button></div>
   <section id="recent" hidden><h2 class="sec">Recién añadidas</h2><div class="rail" id="rc"></div></section>
   <div class="quick"><button id="pAll"></button><button id="pShuf"></button></div>
+  <div class="sortrow"><button id="sortBtn"></button></div>
   <ul id="list"></ul>
-  <footer><div id="info"></div><button id="rmAll" hidden>Quitar todas las descargas</button></footer>
+  <footer><div id="info"></div><button id="rmAll" hidden>Quitar todas las descargas</button>
+    <div id="plTools" hidden><button id="plRen">Renombrar playlist</button><button id="plDel">Eliminar playlist</button></div></footer>
 </main>
 
 <div id="mini" class="glass">
@@ -192,16 +212,18 @@ dialog[open]::backdrop{animation:kfade .3s}
   <div id="npbg"></div>
   <button class="grab" id="npclose" aria-label="Cerrar"><span></span></button>
   <div class="cv" id="npc"></div>
-  <div class="ttl"><div><h2 id="nt"></h2><div class="a" id="na"></div></div><button id="npmore" aria-label="Editar"></button></div>
+  <div class="ttl"><div><h2 id="nt"></h2><div class="a" id="na"></div></div><button id="npfav" aria-label="Favorita"></button><button id="npmore" aria-label="Más opciones"></button></div>
   <div class="scr"><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Posición"><div class="time"><span id="tc">0:00</span><span id="td">0:00</span></div></div>
   <div class="ctls"><button class="sm" id="prev" aria-label="Anterior"></button><button class="sm" id="play" aria-label="Reproducir"></button><button class="sm" id="next" aria-label="Siguiente"></button></div>
-  <button id="npdl"></button>
+  <div class="row3"><button id="npshuf" aria-label="Aleatorio"></button><button id="npdl"></button><button id="nprep" aria-label="Repetir"></button></div>
 </section>
 <div id="toast" class="glass" role="status"></div>
 <audio id="au" preload="metadata" playsinline></audio>
 <input id="fileIn" type="file" accept="audio/*" multiple hidden>
 <input id="imgIn" type="file" accept="image/*" hidden>
 
+<dialog id="dMenu" class="glass" style="padding:14px 8px"><div id="mTitle"></div><div id="mItems"></div></dialog>
+<dialog id="dPl" class="glass"><h3 id="plTitle">Nueva playlist</h3><label for="plName">Nombre</label><input type="text" id="plName" maxlength="60"><div class="act"><button class="pill" id="plCancel">Cancelar</button><button class="pill pri" id="plSave">Guardar</button></div></dialog>
 <dialog id="dUp" class="glass"><h3>Subir canciones</h3><p>Revisa el nombre, el artista y la portada de cada una.</p><div id="upRows"></div>
   <div class="act"><button class="pill" id="upCancel">Cancelar</button><button class="pill pri" id="upGo">Subir todo</button></div></dialog>
 
@@ -335,9 +357,9 @@ async function tags(file) {
 
 // ---------- Biblioteca ----------
 async function cargar() {
-  let err = '';
+  let err = ''; { const c = JSON.parse(localStorage.getItem('pl') || '{}'); playlists = c.playlists || []; favs = c.favs || []; }
   if (cfg && navigator.onLine) {
-    try { songs = (await loadLib()).songs; localStorage.setItem('lib', JSON.stringify(songs)); }
+    try { const L = await loadLib(); songs = L.songs; playlists = L.playlists || []; favs = L.favs || []; localStorage.setItem('lib', JSON.stringify(songs)); localStorage.setItem('pl', JSON.stringify({ playlists, favs })); }
     catch (e) { err = 'No se pudo leer el bucket (' + e.message + '). Revisa Ajustes.'; songs = JSON.parse(localStorage.getItem('lib') || '[]'); }
   } else songs = JSON.parse(localStorage.getItem('lib') || '[]');
   const files = await tx('f', 'readonly', s => s.getAll());
@@ -347,19 +369,47 @@ async function cargar() {
 }
 function pintar(err) {
   const an = enter; enter = false;
+  if (openPl && openPl !== 'favs' && !playlists.find(p => p.id === openPl)) openPl = null;
+  const ttl = tab === 'pl' ? (openPl ? (openPl === 'favs' ? 'Favoritas' : playlists.find(p => p.id === openPl).name) : 'Playlists') : 'Biblioteca';
+  document.querySelector('h1').textContent = ttl; $('navt').textContent = ttl;
+  $('back').hidden = !(tab === 'pl' && openPl); $('plTools').hidden = !(tab === 'pl' && openPl && openPl !== 'favs');
   const t = $('q').value.toLowerCase();
-  view = songs.filter(s => (tab === 'all' || dl.has(s.id)) && (s.title + ' ' + s.artist).toLowerCase().includes(t));
+  let base = songs;
+  if (tab === 'dl') base = songs.filter(s => dl.has(s.id));
+  if (tab === 'pl' && openPl) { const ids = openPl === 'favs' ? favs : playlists.find(p => p.id === openPl).songs; base = ids.map(id => songs.find(s => s.id === id)).filter(Boolean); }
+  view = base.filter(s => (s.title + ' ' + s.artist).toLowerCase().includes(t));
+  if (!(tab === 'pl' && openPl)) view = sortSongs(view);
   const total = [...dl.values()].reduce((a, b) => a + b, 0);
   $('info').textContent = err || (songs.length ? `${songs.length} canciones` + (dl.size ? ` · ${dl.size} descargadas (${mb(total)})` : '') : '');
-  $('rmAll').hidden = !dl.size;
-  $('tAll').classList.toggle('on', tab === 'all'); $('tDl').classList.toggle('on', tab === 'dl');
+  $('rmAll').hidden = !dl.size || tab === 'pl';
+  if (tab === 'pl' && openPl) $('info').textContent = err || view.length + (view.length === 1 ? ' canción' : ' canciones');
+  $('tAll').classList.toggle('on', tab === 'all'); $('tDl').classList.toggle('on', tab === 'dl'); $('tPl').classList.toggle('on', tab === 'pl');
+  $('sortBtn').textContent = 'Ordenar: ' + ['Añadidas', 'A–Z', 'Artista'][sortMode];
+  $('sortBtn').parentElement.hidden = tab === 'pl' || !view.length;
+  if (tab === 'pl' && !openPl) {
+    $('recent').hidden = true; document.querySelector('.quick').hidden = true; $('rmAll').hidden = true;
+    $('info').textContent = err || playlists.length + (playlists.length === 1 ? ' playlist' : ' playlists');
+    const LL = $('list'); LL.innerHTML = '';
+    [['__new', 'Nueva playlist', null], ['favs', 'Favoritas', favs], ...playlists.map(p => [p.id, p.name, p.songs])].forEach(([id, name, ids], i) => {
+      const li = document.createElement('li'); li.className = an ? 'in' : ''; li.style.cssText = `--i:${Math.min(i, 12)};cursor:pointer`;
+      li.innerHTML = '<div class="cv"></div><div class="m"><div class="t"></div><div class="a"></div></div>' + (id === '__new' ? '' : '<div class="chev">' + I.chev + '</div>');
+      li.querySelector('.t').textContent = name; li.querySelector('.a').textContent = ids ? ids.length + (ids.length === 1 ? ' canción' : ' canciones') : 'Crea una lista a tu gusto';
+      const cv = li.querySelector('.cv');
+      if (id === '__new') { cv.style.background = 'var(--fill)'; cv.style.color = 'var(--acc)'; cv.innerHTML = I.plus; li.querySelector('.t').style.color = 'var(--acc)'; }
+      else if (id === 'favs') { cv.style.background = 'linear-gradient(135deg,#ff6b8a,#fa2d48)'; cv.innerHTML = I.heart; }
+      else { const f = ids.map(x => songs.find(z => z.id === x)).find(Boolean); if (f) setCv(cv, f); else cv.innerHTML = I.note; }
+      li.onclick = () => { if (id === '__new') newPl(); else { openPl = id; enter = true; pintar(); scrollTo(0, 0); } };
+      LL.appendChild(li);
+    });
+    return;
+  }
   const rec = tab === 'all' && !t ? songs.slice().sort((a, b) => (b.added || 0) - (a.added || 0)).slice(0, 12) : [];
   $('recent').hidden = !rec.length; $('rc').innerHTML = '';
   rec.forEach((s, i) => {
     const c = document.createElement('div'); c.className = 'card' + (an ? ' in' : ''); c.style.setProperty('--i', Math.min(i, 8));
     c.innerHTML = '<div class="cv"></div><div class="t"></div><div class="a"></div>';
     c.querySelector('.t').textContent = s.title; c.querySelector('.a').textContent = s.artist || 'Artista desconocido';
-    setCv(c.querySelector('.cv'), s); c.onclick = () => { queue = rec.slice(); reproducir(i); };
+    setCv(c.querySelector('.cv'), s); c.onclick = () => { shuf = false; queue = rec.slice(); reproducir(i); };
     $('rc').appendChild(c);
   });
   document.querySelector('.quick').hidden = !view.length;
@@ -367,7 +417,7 @@ function pintar(err) {
   if (!view.length) {
     const e = document.createElement('div'); e.className = 'empty';
     e.innerHTML = I.note + (!cfg ? '<h3>Conecta tu nube</h3><p>Toca el ajuste de arriba para enlazar tu bucket de Backblaze.</p>'
-      : tab === 'dl' ? '<h3>Nada descargado</h3><p>Toca la nubecita junto a una canción para escucharla sin internet.</p>'
+      : tab === 'pl' ? '<h3>Playlist vacía</h3><p>Toca ⋯ en una canción y elige “Añadir a una playlist”.</p>' : tab === 'dl' ? '<h3>Nada descargado</h3><p>Toca la nubecita junto a una canción para escucharla sin internet.</p>'
       : t ? '<h3>Sin resultados</h3><p>Prueba con otro nombre o artista.</p>'
       : '<h3>Tu música, aquí</h3><p>Sube tus primeras canciones desde la laptop y sonarán en todos lados.</p><button class="pill pri" id="emptyBtn">Subir canciones</button>');
     L.appendChild(e); const b = $('emptyBtn'); if (b) b.onclick = () => $('addBtn').click();
@@ -378,11 +428,11 @@ function pintar(err) {
     li.innerHTML = `<div class="cv"></div><div class="m"><div class="t"></div><div class="a"></div></div>${curId === s.id ? '<div class="eqo"><i></i><i></i><i></i></div>' : ''}<button class="sm ${has ? 'ok' : ''}" aria-label="${has ? 'Quitar descarga' : 'Descargar'}">${has ? I.check : I.cloud}</button><button class="sm mu" aria-label="Más opciones">${I.more}</button>`;
     li.querySelector('.t').textContent = s.title; li.querySelector('.a').textContent = s.artist || 'Artista desconocido';
     setCv(li.querySelector('.cv'), s);
-    li.querySelector('.m').onclick = li.querySelector('.cv').onclick = () => { queue = view.slice(); reproducir(i); };
+    li.querySelector('.m').onclick = li.querySelector('.cv').onclick = () => { shuf = false; queue = view.slice(); reproducir(i); };
     const [b1, b2] = li.querySelectorAll('button');
     if (popId === s.id) { b1.classList.add('pop'); popId = null; }
     b1.onclick = () => has ? quitar(s) : bajar(s, b1);
-    b2.onclick = () => editar(s);
+    b2.onclick = () => menu(s);
     L.appendChild(li);
   });
 }
@@ -446,6 +496,7 @@ function syncNp() {
   $('mt').textContent = $('nt').textContent = s.title; $('ma').textContent = $('na').textContent = s.artist || 'Artista desconocido';
   setCv($('mcv'), s); setCv($('npc'), s);
   $('npdl').innerHTML = dl.has(s.id) ? I.check + ' Descargada · quitar' : I.down + ' Descargar';
+  $('npfav').classList.toggle('on', favs.includes(s.id)); $('npshuf').classList.toggle('on', shuf); $('nprep').classList.toggle('on', rep > 0); $('nprep').innerHTML = rep === 2 ? I.rep1 : I.rep;
   cover(s).then(u => tint(u));
 }
 $('mplay').onclick = $('play').onclick = () => { if (cur < 0) { queue = view.slice(); reproducir(0); } else au.paused ? au.play() : au.pause(); };
@@ -454,7 +505,7 @@ $('mopen').onclick = $('mcv').onclick = () => { $('np').style.animation = ''; $(
 $('npclose').onclick = () => $('np').style.display = 'none';
 $('npdl').onclick = () => { const s = queue[cur]; if (s) dl.has(s.id) ? quitar(s) : bajar(s, null); };
 au.onplay = au.onpause = syncCtl;
-au.onended = () => { if (!au.src.startsWith('data:')) go(1); };
+au.onended = () => { if (au.src.startsWith('data:')) return; if (rep === 2) { au.currentTime = 0; au.play(); } else if (cur === queue.length - 1 && rep === 0) au.pause(); else go(1); };
 au.ontimeupdate = () => {
   $('tc').textContent = fmt(au.currentTime); $('td').textContent = fmt(au.duration);
   if (au.duration) { $('seek').value = au.currentTime / au.duration * 1000; const pc = au.currentTime / au.duration * 100 + '%'; $('seek').style.setProperty('--p', pc); $('mini').style.setProperty('--mp', pc); }
@@ -527,7 +578,7 @@ $('eDel').onclick = async () => {
   if (!confirm('¿Eliminar esta canción de la nube? No podrás recuperarla desde la app.')) return;
   try {
     await del(ed.id); await del(coverKey(ed.id));
-    await mutate(l => { l.songs = l.songs.filter(z => z.id !== ed.id); });
+    await mutate(l => { l.songs = l.songs.filter(z => z.id !== ed.id); (l.playlists || []).forEach(q => q.songs = q.songs.filter(x => x !== ed.id)); l.favs = (l.favs || []).filter(x => x !== ed.id); });
     await tx('f', 'readwrite', st => st.delete(ed.id)); await tx('c', 'readwrite', st => st.delete(ed.id)); cc.delete(ed.id);
     $('dEdit').close(); cargar();
   } catch (e) { alert('No se pudo eliminar: ' + e.message); }
@@ -557,16 +608,85 @@ I.cloud = S('<path d="M7 18a4 4 0 01-.6-7.95A5.5 5.5 0 0117 9a4.5 4.5 0 01.5 9H7
 $('npmore').innerHTML = I.more;
 $('pAll').innerHTML = I.play + 'Reproducir';
 $('pShuf').innerHTML = S('<path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>') + 'Aleatorio';
-$('pAll').onclick = () => { if (!view.length) return; queue = view.slice(); reproducir(0); };
+$('pAll').onclick = () => { if (!view.length) return; shuf = false; queue = view.slice(); reproducir(0); };
 $('pShuf').onclick = () => {
-  if (!view.length) return; queue = view.slice();
+  if (!view.length) return; queue = view.slice(); origQ = view.slice(); shuf = true;
   for (let i = queue.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [queue[i], queue[j]] = [queue[j], queue[i]]; }
   reproducir(0);
 };
 
 let enter = true, popId = null, lastNp = null;
+let playlists = [], favs = [], openPl = null, sortMode = +(localStorage.getItem('sort') || 0), shuf = false, rep = 0, origQ = null, plMode = null, plPend = null;
+Object.assign(I, {
+  chev: S('<path d="M9 5l7 7-7 7"/>'), plus: S('<path d="M12 5v14M5 12h14"/>'),
+  heart: S('<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0112 7.3a4.3 4.3 0 017.5 2.5C19.5 15.4 12 20 12 20z"/>'),
+  shuf: S('<path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>'),
+  rep: S('<path d="M17 2l3 3-3 3M3 11V9a4 4 0 014-4h13M7 22l-3-3 3-3M21 13v2a4 4 0 01-4 4H4"/>'),
+  rep1: S('<path d="M17 2l3 3-3 3M3 11V9a4 4 0 014-4h13M7 22l-3-3 3-3M21 13v2a4 4 0 01-4 4H4M11 10l1.5-1v6"/>')
+});
+$('npfav').innerHTML = I.heart; $('npshuf').innerHTML = I.shuf;
+// ---------- Orden ----------
+const sortSongs = a => sortMode === 1 ? a.slice().sort((x, y) => x.title.localeCompare(y.title))
+  : sortMode === 2 ? a.slice().sort((x, y) => (x.artist || '~').localeCompare(y.artist || '~') || x.title.localeCompare(y.title))
+  : a.slice().sort((x, y) => (y.added || 0) - (x.added || 0));
+$('sortBtn').onclick = () => { sortMode = (sortMode + 1) % 3; localStorage.setItem('sort', sortMode); pintar(); };
+// ---------- Guardar playlists y favoritas en la nube ----------
+async function savePl(fn, ok) {
+  if (!navigator.onLine || !cfg) { toast('Necesitas conexión para guardar cambios'); return false; }
+  try {
+    const L = await mutate(l => { l.playlists = l.playlists || []; l.favs = l.favs || []; fn(l); });
+    playlists = L.playlists; favs = L.favs; localStorage.setItem('pl', JSON.stringify({ playlists, favs }));
+    if (ok) toast(ok); pintar(); syncNp(); return true;
+  } catch { toast('No se pudo guardar'); return false; }
+}
+const toggleFav = id => savePl(l => { l.favs = l.favs.includes(id) ? l.favs.filter(x => x !== id) : [...l.favs, id]; }, favs.includes(id) ? 'Quitada de favoritas' : 'Añadida a favoritas');
+$('npfav').onclick = () => { const s = queue[cur]; if (s) toggleFav(s.id); };
+// ---------- Menú de la canción ----------
+function showMenu(title, items) {
+  $('mTitle').textContent = title; const box = $('mItems'); box.innerHTML = '';
+  items.forEach(([label, fn, bad]) => { const b = document.createElement('button'); b.className = 'mi'; b.textContent = label; if (bad) b.style.color = 'var(--bad)'; b.onclick = () => { $('dMenu').close(); fn(); }; box.appendChild(b); });
+  $('dMenu').showModal();
+}
+$('dMenu').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+function nextUp(s) { if (cur < 0) { queue = [s]; reproducir(0); } else { queue.splice(cur + 1, 0, s); toast('Sonará a continuación'); } }
+function addQ(s) { if (cur < 0) { queue = [s]; reproducir(0); } else { queue.push(s); toast('Añadida a la cola'); } }
+function menu(s) {
+  const items = [
+    ['Reproducir a continuación', () => nextUp(s)],
+    ['Añadir a la cola', () => addQ(s)],
+    ['Añadir a una playlist…', () => pickPl(s)],
+    [favs.includes(s.id) ? 'Quitar de favoritas' : 'Añadir a favoritas', () => toggleFav(s.id)]
+  ];
+  if (tab === 'pl' && openPl && openPl !== 'favs') items.push(['Quitar de esta playlist', () => savePl(l => { const q = l.playlists.find(x => x.id === openPl); if (q) q.songs = q.songs.filter(x => x !== s.id); }, 'Quitada de la playlist'), true]);
+  items.push(['Editar información', () => editar(s)]);
+  showMenu(s.title, items);
+}
+function pickPl(s) {
+  showMenu('Añadir a una playlist', [['Nueva playlist…', () => newPl(s.id)], ...playlists.map(p => [p.name + (p.songs.includes(s.id) ? '  ✓' : ''), () => p.songs.includes(s.id) ? toast('Ya está en esa playlist') : savePl(l => { const q = l.playlists.find(x => x.id === p.id); if (q && !q.songs.includes(s.id)) q.songs.push(s.id); }, 'Añadida a “' + p.name + '”')])]);
+}
+// ---------- Crear, renombrar y eliminar playlists ----------
+function newPl(songId) { plMode = 'new'; plPend = songId || null; $('plTitle').textContent = 'Nueva playlist'; $('plName').value = ''; $('dPl').showModal(); }
+$('plRen').onclick = () => { const q = playlists.find(x => x.id === openPl); if (!q) return; plMode = 'ren'; $('plTitle').textContent = 'Renombrar playlist'; $('plName').value = q.name; $('dPl').showModal(); };
+$('plCancel').onclick = () => $('dPl').close();
+$('plSave').onclick = async () => {
+  const n = $('plName').value.trim(); if (!n) return;
+  if (plMode === 'new') { const id = 'p' + Date.now().toString(36); if (await savePl(l => l.playlists.push({ id, name: n, songs: plPend ? [plPend] : [] }), plPend ? 'Añadida a “' + n + '”' : 'Playlist creada')) $('dPl').close(); }
+  else if (await savePl(l => { const q = l.playlists.find(x => x.id === openPl); if (q) q.name = n; })) $('dPl').close();
+};
+$('plDel').onclick = async () => {
+  const q = playlists.find(x => x.id === openPl); if (!q || !confirm(`¿Eliminar la playlist “${q.name}”? Las canciones no se borran.`)) return;
+  if (await savePl(l => { l.playlists = l.playlists.filter(x => x.id !== openPl); }, 'Playlist eliminada')) { openPl = null; pintar(); }
+};
+// ---------- Aleatorio y repetir ----------
+$('npshuf').onclick = () => {
+  if (cur < 0) return; shuf = !shuf;
+  if (shuf) { origQ = queue.slice(); const c = queue[cur], r = queue.filter((_, i) => i !== cur); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } queue = [c, ...r]; cur = 0; }
+  else if (origQ) { const c = queue[cur]; queue = origQ; cur = Math.max(0, queue.findIndex(x => x.id === c.id)); origQ = null; }
+  syncNp();
+};
+$('nprep').onclick = () => { rep = (rep + 1) % 3; syncNp(); toast(['Repetir: desactivado', 'Repetir toda la cola', 'Repetir esta canción'][rep]); };
 // ---------- Detalles ----------
-$('npmore').onclick = () => { const s = queue[cur]; if (s) editar(s); };
+$('npmore').onclick = () => { const s = queue[cur]; if (s) menu(s); };
 addEventListener('scroll', () => { $('nav').classList.toggle('on', scrollY > 44); const k = Math.min(1, Math.max(0, scrollY / 60)), h = document.querySelector('h1'); h.style.opacity = 1 - k * .85; h.style.transform = `scale(${1 - k * .05})`; }, { passive: true });
 addEventListener('keydown', e => { if (e.code === 'Space' && cur >= 0 && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); au.paused ? au.play() : au.pause(); } });
 let y0 = null; const np = $('np');
@@ -590,8 +710,10 @@ $('cSave').onclick = () => {
   localStorage.setItem('b2', JSON.stringify(cfg)); $('dCfg').close(); cargar();
 };
 $('q').oninput = () => pintar();
-$('tAll').onclick = () => { tab = 'all'; enter = true; pintar(); };
-$('tDl').onclick = () => { tab = 'dl'; enter = true; pintar(); };
+$('tAll').onclick = () => { tab = 'all'; openPl = null; enter = true; pintar(); };
+$('tPl').onclick = () => { tab = 'pl'; openPl = null; enter = true; pintar(); };
+$('back').onclick = () => { openPl = null; enter = true; pintar(); scrollTo(0, 0); };
+$('tDl').onclick = () => { tab = 'dl'; openPl = null; enter = true; pintar(); };
 const estado = () => $('off').hidden = navigator.onLine;
 addEventListener('online', () => { estado(); cargar(); }); addEventListener('offline', estado);
 syncCtl(); estado(); if (cfg) skeleton(); cargar(); if (!cfg) abrir();
