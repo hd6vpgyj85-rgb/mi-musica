@@ -181,7 +181,7 @@ dialog[open]::backdrop{animation:kfade .3s}
 @keyframes ksheet{from{transform:translateY(70%);opacity:0}}
 @keyframes kout{to{transform:translateY(40px) scale(.97);opacity:0}}
 @keyframes kburst{from{opacity:.8;transform:scale(.6)}to{opacity:0;transform:scale(1.9)}}
-@keyframes kspin{from{transform:rotate(-200deg) scale(.6)}}
+@keyframes kspin{from{transform:rotate(-360deg) scale(.5)}60%{transform:rotate(14deg) scale(1.25)}}
 @keyframes kpulse{from{transform:scale(.9)}}
 .seg{position:relative}
 .seg button{position:relative;z-index:1}
@@ -196,7 +196,8 @@ li.cur .cv{animation:kpulse .5s cubic-bezier(.34,1.5,.4,1)}
 #npfav{position:relative}
 #npfav.beat svg{animation:kpop .55s cubic-bezier(.34,1.6,.4,1)}
 #npfav.beat::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #ff5a76;animation:kburst .6s ease-out forwards}
-.fx svg{animation:kspin .5s cubic-bezier(.34,1.5,.4,1)}
+.fx svg{animation:kspin .6s cubic-bezier(.3,1.2,.4,1)}
+#mini{touch-action:pan-y}
 #npbg{animation:drift 18s ease-in-out infinite alternate,kfade 1s both}
 @media(max-width:600px){dialog{margin:auto auto calc(10px + env(safe-area-inset-bottom))}}
 dialog[open]{animation:ksheet .5s cubic-bezier(.2,.9,.25,1)}
@@ -218,7 +219,7 @@ dialog.out::backdrop{animation:kfade .22s reverse forwards}
 .pk.sel .chk{animation:kpop .35s cubic-bezier(.34,1.6,.4,1)}
 #pkList{max-height:48vh;overflow:auto;margin-top:10px}
 #pkQ{width:100%;height:40px;padding:0 14px;border-radius:10px;border:0;background:var(--fill);font-size:16px;outline:0;color:var(--ink);margin-top:10px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+html.calm *{animation:none!important;transition:none!important}
 </style>
 </head>
 <body>
@@ -279,6 +280,7 @@ dialog.out::backdrop{animation:kfade .22s reverse forwards}
   <label for="f2">Nombre del bucket</label><input type="text" id="f2" autocapitalize="off" autocorrect="off">
   <label for="f3">keyID</label><input type="text" id="f3" autocapitalize="off" autocorrect="off">
   <label for="f4">applicationKey</label><input type="password" id="f4" autocapitalize="off" autocorrect="off">
+  <label style="display:flex;align-items:center;gap:10px;margin-top:18px;font-size:15px;color:var(--ink)"><input type="checkbox" id="f5" style="width:20px;height:20px;accent-color:var(--acc)"> Reducir animaciones</label>
   <div class="act"><button class="pill" id="cCancel">Cancelar</button><button class="pill pri" id="cSave">Guardar</button></div></dialog>
 
 <script>
@@ -535,7 +537,7 @@ async function setMedia(s) {
   const meta = art => new MediaMetadata({ title: s.title, artist: s.artist || '', album: 'Música', artwork: art });
   navigator.mediaSession.metadata = meta([]);
   const h = (a, f) => { try { navigator.mediaSession.setActionHandler(a, f); } catch {} };
-  h('play', () => au.play()); h('pause', () => au.pause()); h('nexttrack', () => go(1)); h('previoustrack', () => go(-1));
+  h('play', resume); h('pause', () => au.pause()); h('nexttrack', () => go(1)); h('previoustrack', () => go(-1));
   h('seekto', e => { au.currentTime = e.seekTime; });
   const d = await coverData(s);
   if (d && curId === s.id) navigator.mediaSession.metadata = meta([{ src: d, sizes: '512x512', type: 'image/jpeg' }]);
@@ -556,14 +558,15 @@ function syncNp() {
   if (beat === s.id && favs.includes(s.id)) { $('npfav').classList.remove('beat'); void $('npfav').offsetWidth; $('npfav').classList.add('beat'); } beat = null; $('npshuf').classList.toggle('on', shuf); $('nprep').classList.toggle('on', rep > 0); $('nprep').innerHTML = rep === 2 ? I.rep1 : I.rep;
   cover(s).then(u => tint(u));
 }
-$('mplay').onclick = $('play').onclick = () => { if (cur < 0) { queue = view.slice(); reproducir(0); } else au.paused ? au.play() : au.pause(); };
+$('mplay').onclick = $('play').onclick = () => { if (cur < 0) { queue = view.slice(); reproducir(0); } else au.paused ? resume() : au.pause(); };
 $('mnext').onclick = $('next').onclick = () => go(1); $('prev').onclick = () => go(-1);
-$('mopen').onclick = $('mcv').onclick = () => { $('np').style.animation = ''; $('np').style.display = 'flex'; };
+$('mopen').onclick = $('mcv').onclick = () => { if (Date.now() - swipedAt < 400) return; $('np').style.animation = ''; $('np').style.display = 'flex'; };
 $('npclose').onclick = closeNp;
 $('npdl').onclick = () => { const s = queue[cur]; if (s) dl.has(s.id) ? quitar(s) : bajar(s, null); };
-au.onplay = au.onpause = syncCtl;
+au.onplay = au.onpause = () => { syncCtl(); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = au.paused ? 'paused' : 'playing'; };
 au.onended = () => { if (au.src.startsWith('data:')) return; if (rep === 2) { au.currentTime = 0; au.play(); } else if (cur === queue.length - 1 && rep === 0) au.pause(); else go(1); };
 au.ontimeupdate = () => {
+  resumeAt = au.currentTime;
   $('tc').textContent = fmt(au.currentTime); $('td').textContent = fmt(au.duration);
   if (au.duration) { $('seek').value = au.currentTime / au.duration * 1000; const pc = au.currentTime / au.duration * 100 + '%'; $('seek').style.setProperty('--p', pc); $('mini').style.setProperty('--mp', pc); }
 };
@@ -686,7 +689,7 @@ let dirX = 0, navDir = 1, beat = null, plBlob = null, lastTitle = '', inId = nul
 // ---------- Animaciones: cerrar hojas con salida suave ----------
 const _dclose = HTMLDialogElement.prototype.close;
 HTMLDialogElement.prototype.close = function (v) {
-  if (!this.open || this.classList.contains('out') || matchMedia('(prefers-reduced-motion:reduce)').matches) return _dclose.call(this, v);
+  if (!this.open || this.classList.contains('out') || document.documentElement.classList.contains('calm')) return _dclose.call(this, v);
   this.classList.add('out');
   setTimeout(() => { if (this.classList.contains('out')) { _dclose.call(this, v); this.classList.remove('out'); } }, 220);
 };
@@ -694,7 +697,49 @@ function closeNp() {
   const n = $('np'); n.style.animation = 'none'; n.style.transition = 'transform .38s cubic-bezier(.4,0,.2,1)'; n.style.transform = 'translateY(100%)';
   setTimeout(() => { n.style.display = 'none'; n.style.transform = ''; n.style.transition = ''; }, 360);
 }
-function fx(b) { b.classList.add('fx'); setTimeout(() => b.classList.remove('fx'), 520); }
+let swipedAt = 0;
+if (localStorage.getItem('calm') === '1') document.documentElement.classList.add('calm');
+$('f5').onchange = e => { localStorage.setItem('calm', e.target.checked ? '1' : '0'); document.documentElement.classList.toggle('calm', e.target.checked); };
+// ---------- Deslizar el reproductor pequeño: izquierda = siguiente, derecha = anterior ----------
+(() => {
+  const m = $('mini'); let x0 = null, y0 = 0, dx = 0, lock = null, moved = false;
+  const reset = () => { m.style.transition = 'transform .3s cubic-bezier(.2,.9,.25,1),opacity .3s'; m.style.transform = ''; m.style.opacity = ''; };
+  m.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; lock = null; moved = false; m.style.animation = 'none'; m.style.transition = 'none'; }, { passive: true });
+  m.addEventListener('touchmove', e => {
+    if (x0 === null) return;
+    const mx = e.touches[0].clientX - x0, my = e.touches[0].clientY - y0;
+    if (lock === null && (Math.abs(mx) > 8 || Math.abs(my) > 8)) lock = Math.abs(mx) > Math.abs(my) ? 'x' : 'y';
+    if (lock !== 'x') return;
+    dx = mx; moved = true; m.style.transform = `translateX(${dx * .7}px)`; m.style.opacity = 1 - Math.min(.5, Math.abs(dx) / 400);
+  }, { passive: true });
+  m.addEventListener('touchend', () => {
+    if (x0 === null) return; x0 = null;
+    if (moved) swipedAt = Date.now();
+    if (moved && Math.abs(dx) > 60 && queue.length) {
+      const dir = dx < 0 ? 1 : -1;
+      m.style.transition = 'transform .2s ease-in,opacity .2s'; m.style.transform = `translateX(${-dir * 130}px)`; m.style.opacity = 0;
+      setTimeout(() => {
+        go(dir); m.style.transition = 'none'; m.style.transform = `translateX(${dir * 130}px)`;
+        requestAnimationFrame(() => requestAnimationFrame(() => { m.style.transition = 'transform .4s cubic-bezier(.2,.9,.25,1),opacity .4s'; m.style.transform = ''; m.style.opacity = ''; }));
+      }, 200);
+    } else reset();
+  });
+  m.addEventListener('touchcancel', () => { x0 = null; reset(); });
+})();
+let resumeAt = 0;
+if (navigator.audioSession) { try { navigator.audioSession.type = 'playback'; } catch {} }
+// Reanuda tras una interrupción (video, llamada, otra app). Si iOS soltó el audio, recarga la fuente y continúa donde iba.
+function resume() {
+  const t = au.currentTime || resumeAt, p = au.play();
+  if (p && p.catch) p.catch(() => {
+    try { au.load(); au.currentTime = t; } catch {}
+    au.play().catch(() => {
+      const s = queue[cur]; if (!s || dl.has(s.id) || !cfg) return;
+      presign('GET', s.id).then(u => { au.src = u; au.currentTime = t; return au.play(); }).catch(() => {});
+    });
+  });
+}
+function fx(b) { b.classList.add('fx'); setTimeout(() => b.classList.remove('fx'), 640); }
 // ---------- Añadir canciones desde dentro de la playlist ----------
 function updPk() { $('pkGo').textContent = pkSel.size ? 'Añadir (' + pkSel.size + ')' : 'Añadir'; $('pkGo').disabled = !pkSel.size; }
 function drawPick() {
@@ -736,7 +781,16 @@ async function savePl(fn, ok) {
     if (ok) toast(ok); pintar(); syncNp(); return true;
   } catch { toast('No se pudo guardar'); return false; }
 }
-const toggleFav = id => { beat = favs.includes(id) ? null : id; return savePl(l => { l.favs = l.favs.includes(id) ? l.favs.filter(x => x !== id) : [...l.favs, id]; }, favs.includes(id) ? 'Quitada de favoritas' : 'Añadida a favoritas'); };
+let saveQ = Promise.resolve();
+function toggleFav(id) {
+  if (!navigator.onLine || !cfg) return toast('Necesitas conexión para guardar cambios');
+  const add = !favs.includes(id), prev = favs.slice();
+  favs = add ? [...favs, id] : favs.filter(x => x !== id);
+  beat = add ? id : null; localStorage.setItem('pl', JSON.stringify({ playlists, favs }));
+  toast(add ? 'Añadida a favoritas' : 'Quitada de favoritas'); syncNp(); if (tab === 'pl') pintar();
+  saveQ = saveQ.then(() => mutate(l => { l.favs = l.favs || []; const has = l.favs.includes(id); if (add && !has) l.favs.push(id); if (!add && has) l.favs = l.favs.filter(x => x !== id); }))
+    .catch(() => { favs = prev; localStorage.setItem('pl', JSON.stringify({ playlists, favs })); toast('No se pudo guardar el favorito'); syncNp(); if (tab === 'pl') pintar(); });
+}
 $('npfav').onclick = () => { const s = queue[cur]; if (s) toggleFav(s.id); };
 // ---------- Menú de la canción ----------
 function showMenu(title, items) {
@@ -799,7 +853,7 @@ $('nprep').onclick = () => { rep = (rep + 1) % 3; fx($('nprep')); syncNp(); toas
 // ---------- Detalles ----------
 $('npmore').onclick = () => { const s = queue[cur]; if (s) menu(s); };
 addEventListener('scroll', () => { $('nav').classList.toggle('on', scrollY > 44); const k = Math.min(1, Math.max(0, scrollY / 60)), h = document.querySelector('h1'); h.style.opacity = 1 - k * .85; h.style.transform = `scale(${1 - k * .05})`; }, { passive: true });
-addEventListener('keydown', e => { if (e.code === 'Space' && cur >= 0 && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); au.paused ? au.play() : au.pause(); } });
+addEventListener('keydown', e => { if (e.code === 'Space' && cur >= 0 && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); au.paused ? resume() : au.pause(); } });
 let y0 = null; const np = $('np');
 np.addEventListener('touchstart', e => { if (e.target.closest('input')) { y0 = null; return; } y0 = e.touches[0].clientY; np.style.transition = 'none'; np.style.animation = 'none'; }, { passive: true });
 np.addEventListener('touchmove', e => { if (y0 === null) return; const dy = Math.max(0, e.touches[0].clientY - y0); np.style.transform = `translateY(${dy}px) scale(${1 - dy / 2600})`; }, { passive: true });
@@ -812,7 +866,7 @@ np.addEventListener('touchend', e => {
 function skeleton() { $('list').innerHTML = '<li class="sk"><div class="cv"></div><div class="m"><div class="bar" style="width:55%"></div><div class="bar" style="width:32%"></div></div></li>'.repeat(7); }
 // ---------- Ajustes e interfaz ----------
 function abrir() {
-  $('f1').value = cfg?.endpoint || ''; $('f2').value = cfg?.bucket || ''; $('f3').value = cfg?.id || ''; $('f4').value = cfg?.secret || '';
+  $('f1').value = cfg?.endpoint || ''; $('f2').value = cfg?.bucket || ''; $('f3').value = cfg?.id || ''; $('f4').value = cfg?.secret || ''; $('f5').checked = localStorage.getItem('calm') === '1';
   $('dCfg').showModal();
 }
 $('cfgBtn').onclick = abrir; $('cCancel').onclick = () => $('dCfg').close();
