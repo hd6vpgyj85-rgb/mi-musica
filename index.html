@@ -276,6 +276,79 @@ li.sel .chk{background:var(--acc);border-color:var(--acc);animation:kpop .35s cu
 .yr-l{font-size:15px;opacity:.9}
 .yrs{display:flex;gap:8px;overflow-x:auto;margin-bottom:6px}
 #mixTools button{display:block;margin:12px auto 0;color:var(--acc);font-size:15px;font-weight:500}
+/* ---- modo coche ---- */
+#car{position:fixed;inset:0;z-index:30;display:grid;grid-template-columns:minmax(0,40%) 1fr;gap:4vw;align-items:center;padding:calc(env(safe-area-inset-top) + 14px) max(26px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 14px) max(26px,env(safe-area-inset-left));color:#fff;background:#0d0d11;overflow:hidden;animation:kfade .35s}
+#car::before{content:"";position:absolute;inset:-25%;z-index:-1;background:radial-gradient(55% 45% at 25% 18%,var(--n1),transparent 70%),radial-gradient(60% 50% at 80% 85%,var(--n2),transparent 70%);filter:blur(34px);animation:drift 18s ease-in-out infinite alternate}
+#car .cx{position:absolute;top:calc(env(safe-area-inset-top) + 10px);right:max(18px,env(safe-area-inset-right));width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;z-index:2}
+#car .cx svg{width:22px;height:22px}
+#ccv{width:100%;max-height:calc(100vh - 40px);aspect-ratio:1;height:auto;border-radius:18px;font-size:0;box-shadow:0 30px 60px rgba(0,0,0,.5);justify-self:center}
+#ccv svg{width:64px;height:64px}
+#car .cm{display:flex;flex-direction:column;justify-content:center;gap:2.2vh;min-width:0}
+#ct{font-size:clamp(26px,7vh,52px);font-weight:800;letter-spacing:-.02em;line-height:1.1;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#ca{font-size:clamp(18px,4.4vh,30px);color:rgba(255,255,255,.65)}
+#carSeek{position:relative;display:flex;align-items:center;height:56px;touch-action:none;cursor:pointer}
+#carT{position:relative;width:100%;height:10px;border-radius:5px;background:rgba(255,255,255,.28);transition:height .2s}
+#carT::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p,0%);border-radius:inherit;background:#fff}
+#carT::after{content:"";position:absolute;top:50%;left:var(--p,0%);width:0;height:0;border-radius:50%;background:#fff;transform:translate(-50%,-50%);transition:width .2s,height .2s}
+#carSeek.drag #carT{height:18px}#carSeek.drag #carT::after{width:30px;height:30px}
+.ctime{margin-top:-14px}
+.cctl{display:flex;align-items:center;justify-content:center;gap:clamp(22px,6vw,70px)}
+.cctl button{width:clamp(84px,24vh,138px);height:clamp(84px,24vh,138px);border-radius:50%;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center}
+.cctl button svg{width:46%;height:46%;fill:currentColor}
+#cplay{background:#fff!important;color:#0d0d11!important;width:clamp(100px,30vh,168px)!important;height:clamp(100px,30vh,168px)!important}
+.chint{display:none;text-align:center;font-size:14px;color:rgba(255,255,255,.6)}
+@media(orientation:portrait){#car{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;justify-items:center;text-align:center;gap:3vh}#ccv{width:min(72vw,40vh)}.chint{display:block}}
+#npcar{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff}#npcar svg{width:18px;height:18px}
+/* ---- recordatorio, descargas automáticas ---- */
+.remind{background:linear-gradient(135deg,rgba(250,45,72,.13),rgba(123,63,228,.13))}
+.remind .rk{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+.remind .rt{white-space:normal;font-size:15px;line-height:1.3}
+.row-ck{display:flex!important;align-items:center;gap:10px;margin-top:14px!important;font-size:15px!important;color:var(--ink)!important}
+.row-ck input{width:20px;height:20px;accent-color:var(--acc);flex:none}
+dialog select{width:100%;height:44px;padding:0 12px;border-radius:10px;border:0;background:var(--fill);font-size:16px;color:var(--ink);outline:0}
+/* ---- pantalla de tiempo escuchado ---- */
+#sv{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;background:var(--bg);animation:ksheet .45s cubic-bezier(.2,.9,.25,1)}
+.svh{display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 6px) 10px 0}
+.svt{font-weight:700;font-size:17px}
+.svtabs{display:flex;gap:6px;overflow-x:auto;padding:8px 14px;scrollbar-width:none;border-bottom:.5px solid var(--line)}
+.svtabs::-webkit-scrollbar,.pages::-webkit-scrollbar{display:none}
+.svtabs button{flex:none;padding:8px 15px;border-radius:18px;font-weight:600;font-size:14px;color:var(--mute);transition:background .25s,color .25s}
+.svtabs button.on{background:var(--acc);color:#fff}
+.pages{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.pg{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;padding:16px 16px calc(40px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+.pgi{max-width:780px;margin:0 auto}
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:22px 22px 20px;color:#fff;background:linear-gradient(135deg,var(--acc),#7b3fe4 60%,#3a2bb5);box-shadow:0 18px 40px var(--sh)}
+.hero::after{content:"";position:absolute;right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.12)}
+.hero .k{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.hero .n{font-size:clamp(42px,11vw,76px);font-weight:800;letter-spacing:-.04em;line-height:1.02;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.hero .s{opacity:.9;font-size:15px}
+.chips{display:flex;gap:8px;margin:14px 0 6px;overflow-x:auto;scrollbar-width:none}
+.chips button{flex:none;padding:7px 15px;border-radius:16px;background:var(--fill);font-weight:600;font-size:13.5px}
+.chips button.on{background:var(--ink);color:var(--bg)}
+.card2{background:var(--fill);border-radius:22px;padding:16px 14px 12px;margin:8px 0}
+.chart.thin{gap:3px}.chart.thin i{border-radius:3px}
+.chart i{background:linear-gradient(var(--acc),#7b3fe4)}
+.chart div{cursor:pointer}
+.chv{text-align:center;font-size:13px;color:var(--mute);margin-top:10px;min-height:18px}
+.stgrid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important}
+.ringc{display:flex;align-items:center;gap:16px;background:var(--fill);border-radius:22px;padding:14px 18px;margin:8px 0}
+.ringc b{display:block;font-size:22px;letter-spacing:-.02em}.ringc span{display:block;font-size:13px;color:var(--mute)}
+.lnk{color:var(--acc);font-weight:600;font-size:13.5px;margin-top:4px}
+.top1{display:flex;gap:16px;align-items:center;padding:16px;border-radius:24px;color:#fff;background:linear-gradient(135deg,var(--acc),#7b3fe4);box-shadow:0 16px 36px var(--sh);margin-bottom:6px}
+.top1 .cv{width:100px;height:100px;border-radius:16px}
+.top1 .k{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.top1 .t{font-size:20px;font-weight:700}.top1 .a{color:rgba(255,255,255,.85)}
+.rbar{height:5px;border-radius:3px;background:var(--fill);margin-top:7px;overflow:hidden}
+.rbar u{display:block;height:100%;border-radius:3px;background:var(--acc);transform-origin:left;animation:kgrowx .9s cubic-bezier(.2,.9,.25,1) backwards}
+@keyframes kgrowx{from{transform:scaleX(0)}}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;flex:none}
+.hm{display:grid;grid-template-columns:repeat(26,1fr);grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:3px;margin:10px 0}
+.hm i{display:block;aspect-ratio:1;border-radius:4px;background:var(--fill);cursor:pointer;animation:kfade .5s backwards;animation-delay:calc(var(--c) * 16ms)}
+.hm i.l{background:var(--acc);opacity:var(--o)}
+.hm i.fut{visibility:hidden}
+.hmleg{display:flex;align-items:center;gap:4px;justify-content:flex-end;font-size:12px;color:var(--mute)}
+.hmleg i{width:12px;height:12px;border-radius:3px;background:var(--acc);display:block}
+@media(min-width:900px){.hero .n{font-size:84px}}
 html.calm *{animation:none!important;transition:none!important}
 </style>
 </head>
@@ -294,8 +367,8 @@ html.calm *{animation:none!important;transition:none!important}
   <label class="search"><svg class="s" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Buscar en tu música" autocomplete="off"></label>
   <div class="seg"><i id="segI"></i><button id="tAll" class="on">Todas</button><button id="tPl">Playlists</button><button id="tDl">Descargadas</button></div>
   <div id="resume" class="resume" hidden></div>
+  <div id="remind" class="resume remind" hidden></div>
   <section id="recentPlayed" hidden><h2 class="sec">Recién escuchadas</h2><div class="rail" id="rp"></div></section>
-  <section id="recent" hidden><h2 class="sec">Recién añadidas</h2><div class="rail" id="rc"></div></section>
   <div id="plHead" hidden><div class="cv" id="plCv" role="button" aria-label="Cambiar foto de la playlist"></div><div class="plh"><div id="plMeta"></div><button class="pill" id="plAdd">Añadir canciones</button><button class="pill" id="plDl"></button></div></div>
   <div class="quick"><button id="pAll"></button><button id="pShuf"></button></div>
   <div class="sortrow"><button id="selBtn">Seleccionar</button><button id="sortBtn"></button></div>
@@ -316,10 +389,26 @@ html.calm *{animation:none!important;transition:none!important}
   <div id="npbg"></div>
   <button class="grab" id="npclose" aria-label="Cerrar"><span></span></button>
   <div class="cv" id="npc"></div>
-  <div class="ttl"><div><h2 id="nt"></h2><div class="a" id="na"></div></div><button id="npfav" aria-label="Favorita"></button><button id="npmore" aria-label="Más opciones"></button></div>
+  <div class="ttl"><div><h2 id="nt"></h2><div class="a" id="na"></div></div><button id="npcar" aria-label="Modo coche"></button><button id="npfav" aria-label="Favorita"></button><button id="npmore" aria-label="Más opciones"></button></div>
   <div class="scr"><div id="seek" role="slider" aria-label="Posición" tabindex="0"><div id="seekT"></div></div><div class="time"><span id="tc">0:00</span><span id="td">0:00</span></div></div>
   <div class="ctls"><button class="sm" id="prev" aria-label="Anterior"></button><button class="sm" id="play" aria-label="Reproducir"></button><button class="sm" id="next" aria-label="Siguiente"></button></div>
   <div class="row3"><button id="npshuf" aria-label="Aleatorio"></button><button id="npdl"></button><button id="nprep" aria-label="Repetir"></button><button id="npq" aria-label="Cola"></button></div>
+</section>
+<section id="car" hidden aria-label="Modo coche">
+  <button class="cx" id="cx" aria-label="Salir del modo coche"></button>
+  <div class="cv" id="ccv"></div>
+  <div class="cm">
+    <div><div id="ct"></div><div id="ca"></div></div>
+    <div id="carSeek" role="slider" aria-label="Posición" tabindex="0"><div id="carT"></div></div>
+    <div class="time ctime"><span id="ctc">0:00</span><span id="ctd">0:00</span></div>
+    <div class="cctl"><button id="cprev" aria-label="Anterior"></button><button id="cplay" aria-label="Reproducir"></button><button id="cnext" aria-label="Siguiente"></button></div>
+    <div class="chint">Gira tu teléfono para usar el modo coche completo</div>
+  </div>
+</section>
+<section id="sv" hidden aria-label="Tiempo escuchado">
+  <header class="svh"><button class="ib" id="svx" aria-label="Cerrar"></button><div class="svt">Tu tiempo</div><button class="ib" id="svmore" aria-label="Más"></button></header>
+  <nav class="svtabs" id="svtabs"><button class="on">Resumen</button><button>Canciones</button><button>Artistas</button><button>Calendario</button><button>Tu año</button></nav>
+  <div class="pages" id="svp"><div class="pg" id="pg0"></div><div class="pg" id="pg1"></div><div class="pg" id="pg2"></div><div class="pg" id="pg3"></div><div class="pg" id="pg4"><div class="pgi"><div id="yrBody"></div></div></div></div>
 </section>
 <div id="toast" class="glass" role="status"></div>
 <div id="selbar" class="glass" hidden><button id="selAll">Todas</button><span id="selN">0 seleccionadas</span><button class="pill pri" id="selAct" disabled>Acciones</button><button id="selDone">Listo</button></div>
@@ -332,9 +421,7 @@ html.calm *{animation:none!important;transition:none!important}
 <dialog id="dMenu" class="glass" style="padding:14px 8px"><div id="mTitle"></div><div id="mItems"></div></dialog>
 <dialog id="dPl" class="glass"><h3 id="plTitle">Nueva playlist</h3><div style="display:flex;justify-content:center;margin:12px 0 2px"><div class="cv" id="plPic" role="button" aria-label="Elegir foto" style="width:112px;height:112px;border-radius:14px;cursor:pointer"></div></div><label for="plName">Nombre</label><input type="text" id="plName" maxlength="60"><div class="act"><button class="pill" id="plCancel">Cancelar</button><button class="pill pri" id="plSave">Guardar</button></div></dialog>
 <dialog id="dPick" class="glass"><h3>Añadir canciones</h3><input type="search" id="pkQ" placeholder="Buscar en tu música" autocomplete="off"><div id="pkList"></div><div class="act"><button class="pill" id="pkCancel">Cancelar</button><button class="pill pri" id="pkGo" disabled>Añadir</button></div></dialog>
-<dialog id="dStats" class="glass"><h3>Tu música en números</h3><div id="stBody"></div><div class="act"><button class="pill" id="stYear">Tu año en música</button><button class="pill bad" id="stReset">Borrar</button><button class="pill pri" id="stClose">Cerrar</button></div></dialog>
 <dialog id="dQueue" class="glass"><h3>Cola de reproducción</h3><div id="qBody"></div><div class="act"><button class="pill" id="qClear">Limpiar lo que sigue</button><button class="pill pri" id="qClose">Cerrar</button></div></dialog>
-<dialog id="dYear" class="glass"><div id="yrBody"></div><div class="act"><button class="pill pri" id="yrClose">Cerrar</button></div></dialog>
 <dialog id="dUp" class="glass"><h3>Subir canciones</h3><p>Revisa el nombre, el artista y la portada de cada una.</p><div id="upRows"></div>
   <div class="act"><button class="pill" id="upCancel">Cancelar</button><button class="pill pri" id="upGo">Subir todo</button></div></dialog>
 
@@ -348,8 +435,22 @@ html.calm *{animation:none!important;transition:none!important}
   <label for="f3">keyID</label><input type="text" id="f3" autocapitalize="off" autocorrect="off">
   <label for="f4">applicationKey</label><input type="password" id="f4" autocapitalize="off" autocorrect="off">
   <label style="display:flex;align-items:center;gap:10px;margin-top:18px;font-size:15px;color:var(--ink)"><input type="checkbox" id="f5" style="width:20px;height:20px;accent-color:var(--acc)"> Reducir animaciones</label>
+  <h4 class="sh" style="margin:22px 0 0">Descargas automáticas</h4>
+  <label class="row-ck"><input type="checkbox" id="aOn"> Mantener música descargada sola</label>
+  <div id="aBox" hidden>
+    <label for="aGb">Espacio máximo en este dispositivo</label>
+    <select id="aGb"><option value="1">1 GB</option><option value="2">2 GB</option><option value="5">5 GB</option><option value="10">10 GB</option></select>
+    <label class="row-ck"><input type="checkbox" id="aFav"> Mis favoritas</label>
+    <label class="row-ck"><input type="checkbox" id="aTop"> Lo que más escucho</label>
+    <label class="row-ck"><input type="checkbox" id="aMix"> Mix para ti</label>
+    <label class="row-ck"><input type="checkbox" id="aAsk"> Preguntar antes de descargar</label>
+    <p id="aInfo" style="margin:12px 0 4px;font-size:13px"></p>
+    <button class="pill" id="aNow" type="button">Sincronizar ahora</button>
+    <p style="margin:10px 0 0;font-size:12px">La app revisa esto cuando está abierta. iPhone no permite hacerlo en segundo plano ni saber si estás en wifi.</p>
+  </div>
+  <label class="row-ck"><input type="checkbox" id="rOn"> Recordatorios cariñosos</label>
   <div id="stor"></div>
-  <p style="margin:16px 0 0;font-size:12px">Versión 11</p>
+  <p style="margin:16px 0 0;font-size:12px">Versión 12</p>
   <div class="act"><button class="pill" id="cCancel">Cancelar</button><button class="pill pri" id="cSave">Guardar</button></div></dialog>
 
 <script>
@@ -479,7 +580,7 @@ async function cargar() {
   const files = await tx('f', 'readonly', s => s.getAll());
   dl = new Map(files.map(f => [f.id, f.blob.size]));
   files.forEach(f => { if (!songs.find(s => s.id === f.id)) songs.push({ id: f.id, title: f.title, artist: f.artist, size: f.blob.size, cover: false }); });
-  pintar(err); cloudLoad(); purgeTrash();
+  pintar(err); cloudLoad(); purgeTrash(); setTimeout(autoSync, 3500);
 }
 function pintar(err) {
   const an = enter; enter = false; const dx = dirX; dirX = 0;
@@ -489,7 +590,7 @@ function pintar(err) {
   if (lastTitle !== ttl) { lastTitle = ttl; const h = document.querySelector('h1'); h.classList.remove('swap'); void h.offsetWidth; h.classList.add('swap'); }
   $('back').hidden = !(tab === 'pl' && openPl); $('plTools').hidden = !(tab === 'pl' && openPl && openPl !== 'favs' && openPl !== 'mix'); $('mixTools').hidden = !(tab === 'pl' && openPl === 'mix');
   const t = $('q').value.toLowerCase();
-  renderResume(tab === 'all' && !t);
+  renderResume(tab === 'all' && !t); renderRemind(tab === 'all' && !t);
   let base = songs;
   if (tab === 'dl') base = songs.filter(s => dl.has(s.id));
   if (tab === 'pl' && openPl) { const ids = openPl === 'favs' ? favs : openPl === 'mix' ? mixIds() : playlists.find(p => p.id === openPl).songs; base = ids.map(id => songs.find(s => s.id === id)).filter(Boolean); }
@@ -514,7 +615,7 @@ function pintar(err) {
   $('sortBtn').textContent = 'Ordenar: ' + ['Añadidas', 'A–Z', 'Artista', 'Más escuchadas'][sortMode];
   $('sortBtn').parentElement.hidden = (tab === 'pl' && !openPl) || !view.length; $('sortBtn').hidden = tab === 'pl'; $('selBtn').textContent = selMode ? 'Cancelar' : 'Seleccionar';
   if (tab === 'pl' && !openPl) {
-    $('recent').hidden = true; document.querySelector('.quick').hidden = true; $('rmAll').hidden = true;
+    document.querySelector('.quick').hidden = true; $('rmAll').hidden = true;
     $('info').textContent = err || playlists.length + (playlists.length === 1 ? ' playlist' : ' playlists');
     const LL = $('list'); LL.innerHTML = '';
     [['__new', 'Nueva playlist', null], ['favs', 'Favoritas', favs], ['mix', 'Mix para ti', mixIds()], ...playlists.map(p => [p.id, p.name, p.songs, p])].forEach(([id, name, ids, pl], i) => {
@@ -532,15 +633,6 @@ function pintar(err) {
     });
     return;
   }
-  const rec = tab === 'all' && !t ? songs.slice().sort((a, b) => (b.added || 0) - (a.added || 0)).slice(0, 12) : [];
-  $('recent').hidden = !rec.length; $('rc').innerHTML = '';
-  rec.forEach((s, i) => {
-    const c = document.createElement('div'); c.className = 'card' + (an ? ' in' : ''); c.style.setProperty('--i', Math.min(i, 8)); c.style.setProperty('--dx', dx + 'px');
-    c.innerHTML = '<div class="cv"></div><div class="t"></div><div class="a"></div>';
-    c.querySelector('.t').textContent = s.title; c.querySelector('.a').textContent = s.artist || 'Artista desconocido';
-    setCv(c.querySelector('.cv'), s); c.onclick = () => { shuf = false; queue = rec.slice(); reproducir(i); };
-    $('rc').appendChild(c);
-  });
   const S2 = tab === 'all' && !t ? allStats().songs : {};
   const rpl = tab === 'all' && !t ? songs.filter(x => (S2[x.id] || {}).last).sort((a, b) => S2[b.id].last - S2[a.id].last).slice(0, 10) : [];
   $('recentPlayed').hidden = !rpl.length; $('rp').innerHTML = '';
@@ -632,8 +724,8 @@ async function setMedia(s) {
 const go = d => { navDir = d > 0 ? 1 : -1; return queue.length && reproducir((cur + d + queue.length) % queue.length); };
 function syncCtl() {
   const ic = au.paused ? I.play : I.pause; document.body.classList.toggle('playing', !au.paused);
-  $('mplay').innerHTML = $('play').innerHTML = ic;
-  $('mnext').innerHTML = $('next').innerHTML = I.next; $('prev').innerHTML = I.prev;
+  $('mplay').innerHTML = $('play').innerHTML = $('cplay').innerHTML = ic;
+  $('mnext').innerHTML = $('next').innerHTML = $('cnext').innerHTML = I.next; $('prev').innerHTML = $('cprev').innerHTML = I.prev;
 }
 function syncNp() {
   const s = queue[cur]; $('mini').style.display = s ? 'flex' : 'none'; syncCtl(); if (!s) return;
@@ -643,7 +735,7 @@ function syncNp() {
   $('npdl').innerHTML = dl.has(s.id) ? I.check + ' Descargada · quitar' : I.down + ' Descargar';
   $('npfav').classList.toggle('on', favs.includes(s.id));
   if (beat === s.id && favs.includes(s.id)) { $('npfav').classList.remove('beat'); void $('npfav').offsetWidth; $('npfav').classList.add('beat'); } beat = null; $('npshuf').classList.toggle('on', shuf); $('nprep').classList.toggle('on', rep > 0); $('nprep').innerHTML = rep === 2 ? I.rep1 : I.rep;
-  if ($('dQueue').open) drawQueue();
+  if ($('dQueue').open) drawQueue(); if (carOn) syncCar();
   cover(s).then(u => tint(u));
 }
 $('mplay').onclick = $('play').onclick = () => { if (cur < 0) { queue = view.slice(); reproducir(0); } else au.paused ? resume() : au.pause(); };
@@ -659,8 +751,9 @@ au.ontimeupdate = () => {
   const pc = au.currentTime / au.duration * 100 + '%'; $('mini').style.setProperty('--mp', pc);
   if (scrubbing) return;
   $('tc').textContent = fmt(au.currentTime); $('td').textContent = fmt(au.duration); $('seek').style.setProperty('--p', pc);
+  if (carOn) { $('carSeek').style.setProperty('--p', pc); $('ctc').textContent = fmt(au.currentTime); $('ctd').textContent = fmt(au.duration); }
 };
-au.addEventListener('loadstart', () => { $('seek').style.setProperty('--p', '0%'); $('tc').textContent = '0:00'; $('td').textContent = '0:00'; });
+au.addEventListener('loadstart', () => { $('carSeek').style.setProperty('--p', '0%'); $('seek').style.setProperty('--p', '0%'); $('tc').textContent = '0:00'; $('td').textContent = '0:00'; });
 
 // ---------- Subir canciones ----------
 let pend = [];
@@ -722,7 +815,7 @@ $('eDel').onclick = () => { const x = ed; $('dEdit').close(); deleteSongs([x]); 
 
 // ---------- Color según la portada ----------
 function tint(u) {
-  const st = $('np').style, reset = () => { st.removeProperty('--n1'); st.removeProperty('--n2'); };
+  const st = { setProperty: (k, v) => { $('np').style.setProperty(k, v); $('car').style.setProperty(k, v); }, removeProperty: k => { $('np').style.removeProperty(k); $('car').style.removeProperty(k); } }, reset = () => { st.removeProperty('--n1'); st.removeProperty('--n2'); };
   if (!u) return reset();
   const im = new Image(); im.crossOrigin = 'anonymous';
   im.onload = () => {
@@ -838,33 +931,7 @@ function statRow(rank, title, sub, song) {
   if (song !== undefined) { const c = r.querySelector('.cv'); if (song) setCv(c, song); else c.innerHTML = I.note; }
   return r;
 }
-function renderStats() {
-  const ST = allStats();
-  saveStats();
-  const days = ST.days, now = new Date(), kd = n => { const d = new Date(now); d.setDate(d.getDate() - n); return dayKey(d); };
-  const sum = n => { let t = 0; for (let i = 0; i < n; i++) t += days[kd(i)] || 0; return t; };
-  const total = Object.values(days).reduce((a, b) => a + b, 0);
-  let streak = 0; for (let i = 0; i < 730; i++) { if ((days[kd(i)] || 0) >= 60) streak++; else if (i) break; }
-  const week = [...Array(7)].map((_, i) => { const d = new Date(now); d.setDate(d.getDate() - (6 - i)); return { l: 'DLMMJVS'[d.getDay()], v: days[dayKey(d)] || 0 }; });
-  const mx = Math.max(1, ...week.map(w => w.v)), b = $('stBody');
-  b.innerHTML = `<div class="stbig">${fmtDur(total)}</div><div class="stsub">escuchados en total · ${ST.plays} ${ST.plays === 1 ? 'reproducción' : 'reproducciones'}</div>
-  <div class="stgrid"><div class="stc"><b>${fmtDur(sum(1))}</b><span>Hoy</span></div><div class="stc"><b>${fmtDur(sum(7))}</b><span>Últimos 7 días</span></div><div class="stc"><b>${fmtDur(sum(30))}</b><span>Últimos 30 días</span></div><div class="stc"><b>${streak} ${streak === 1 ? 'día' : 'días'}</b><span>Racha seguida</span></div></div>
-  <h4 class="sh">Esta semana</h4><div class="chart">${week.map((w, i) => `<div><i style="--h:${Math.round(w.v / mx * 100)};--i:${i}"></i><em>${w.l}</em></div>`).join('')}</div>`;
-  const rows = Object.entries(ST.songs).sort((a, c) => c[1].sec - a[1].sec).slice(0, 5);
-  const art = {}; Object.values(ST.songs).forEach(e => { const k = e.a || 'Artista desconocido'; art[k] = (art[k] || 0) + e.sec; });
-  const topA = Object.entries(art).sort((a, c) => c[1] - a[1]).slice(0, 5);
-  if (rows.length) {
-    b.insertAdjacentHTML('beforeend', '<h4 class="sh">Canciones más escuchadas</h4>');
-    rows.forEach(([id, e], i) => b.appendChild(statRow(i + 1, e.t || 'Canción', `${fmtDur(e.sec)} · ${e.plays} ${e.plays === 1 ? 'vez' : 'veces'}`, songs.find(x => x.id === id) || null)));
-    b.insertAdjacentHTML('beforeend', '<h4 class="sh">Artistas más escuchados</h4>');
-    topA.forEach(([n, sec], i) => b.appendChild(statRow(i + 1, n, fmtDur(sec))));
-  } else b.insertAdjacentHTML('beforeend', '<div class="empty" style="padding:24px 0 4px">Escucha algo y aquí verás tu tiempo, tus canciones más escuchadas y tu racha.</div>');
-  { const devs = Object.values((cloud && cloud.devices) || {}).map(d => d.name); if (devs.length > 1) b.insertAdjacentHTML('beforeend', '<div class="stsub" style="margin-top:14px">Suma de: ' + devs.join(', ') + '</div>'); }
-}
-$('stBtn').onclick = openStats; $('stClose').onclick = () => $('dStats').close();
-$('stReset').onclick = () => { if (!confirm('¿Borrar las estadísticas de este dispositivo? Las de tus otros dispositivos se conservan.')) return; stats = { songs: {}, days: {}, plays: 0, ys: {} }; dirty = true; saveStats(); renderStats(); syncCloud(true).then(renderStats); };
-$('stYear').onclick = () => openYear();
-$('yrClose').onclick = () => $('dYear').close();
+$('stBtn').onclick = () => svOpen();
 let scrubbing = false;
 // ---------- Barra de progreso: arrastra hacia los lados para adelantar o atrasar ----------
 (() => {
@@ -1066,9 +1133,9 @@ async function downloadMany(list) {
   for (let i = 0; i < todo.length; i++) { toast(`Descargando ${i + 1} de ${todo.length}…`); if (await bajar(todo[i], null, true)) ok++; }
   pintar(); syncNp(); toast(ok === todo.length ? (ok === 1 ? 'Canción descargada ✓' : ok + ' canciones descargadas ✓') : `${ok} de ${todo.length} descargadas`);
 }
-async function quitarMany(list) {
+async function quitarMany(list, quiet) {
   for (const x of list) { if (!dl.has(x.id)) continue; await tx('f', 'readwrite', st => st.delete(x.id)); await tx('c', 'readwrite', st => st.delete(x.id)); dl.delete(x.id); cc.delete(x.id); }
-  pintar(); syncNp(); toast('Descargas quitadas');
+  pintar(); syncNp(); if (!quiet) toast('Descargas quitadas');
 }
 $('plDl').onclick = () => {
   const miss = view.filter(x => !dl.has(x.id));
@@ -1179,7 +1246,6 @@ function mergeStats(list) {
   return o;
 }
 const allStats = () => mergeStats([stats, ...Object.entries((cloud && cloud.devices) || {}).filter(([k]) => k !== devId).map(([, v]) => v.stats).filter(Boolean)]);
-function openStats() { saveStats(); renderStats(); if (!$('dStats').open) $('dStats').showModal(); syncCloud(true).then(() => { if ($('dStats').open) renderStats(); }); }
 
 // ---------- Tu año en música ----------
 const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -1206,7 +1272,7 @@ function openYear(y) {
     b.insertAdjacentHTML('beforeend', '<h4 class="sh">Tus 5 canciones</h4>'); ys.slice(0, 5).forEach(([id, e], i) => b.appendChild(statRow(i + 1, e.t || 'Canción', fmtDur(e.sec), songs.find(x => x.id === id) || null)));
     b.insertAdjacentHTML('beforeend', '<h4 class="sh">Tus artistas</h4>'); topA.slice(0, 5).forEach(([n, sec], i) => b.appendChild(statRow(i + 1, n, fmtDur(sec))));
   } else b.insertAdjacentHTML('beforeend', '<div class="empty" style="padding:20px 0">Aún no hay suficiente música escuchada en ' + y + '.</div>');
-  if (!$('dYear').open) $('dYear').showModal(); countUp($('yrN'), hrs, dec);
+  svYear = y; countUp($('yrN'), hrs, dec);
 }
 
 // ---------- Medidor de almacenamiento (en Ajustes) ----------
@@ -1217,6 +1283,193 @@ async function renderStorage() {
   <div class="meter"><div class="mr"><b>Este dispositivo</b><span>${mb(loc)} descargados${est && est.quota ? ' · cuota ' + gb(est.quota) : ''}</span></div></div>` + (warn ? '<p class="warnp">Te estás acercando al límite gratis de 10 GB.</p>' : '');
   requestAnimationFrame(() => requestAnimationFrame(() => { const u = $('stor').querySelector('u'); if (u) u.style.width = pct + '%'; }));
 }
+let carOn = false, wl = null, auto = Object.assign({ on: false, gb: 2, fav: true, top: true, mix: false, ask: true, rem: true }, JSON.parse(localStorage.getItem('auto') || '{}')), autoBusy = false;
+Object.assign(I, { car: S('<path d="M5 17v-5l2-5h10l2 5v5M5 17h14M5 17v2M19 17v2"/><path d="M7 13h.01M17 13h.01"/>') });
+$('npcar').innerHTML = I.car; $('cx').innerHTML = I.x; $('svx').innerHTML = I.x; $('svmore').innerHTML = I.more;
+
+// ---------- Modo coche ----------
+async function wake(on) { try { if (on) wl = await navigator.wakeLock.request('screen'); else if (wl) { await wl.release(); wl = null; } } catch {} }
+function syncCar() { const x = queue[cur]; if (!x) return; $('ct').textContent = x.title; $('ca').textContent = x.artist || 'Artista desconocido'; setCv($('ccv'), x); }
+function openCar() { if (cur < 0) return toast('Primero elige una canción'); carOn = true; $('car').hidden = false; syncCar(); syncCtl(); wake(true); }
+function closeCar() { carOn = false; $('car').hidden = true; wake(false); }
+$('npcar').onclick = openCar; $('cx').onclick = closeCar;
+$('cplay').onclick = () => $('play').onclick(); $('cnext').onclick = () => go(1); $('cprev').onclick = () => go(-1);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && carOn) wake(true); });
+function bindScrub(el, tcEl) {
+  let pid = null, left = 0, w = 1;
+  const frac = e => Math.min(1, Math.max(0, (e.clientX - left) / w));
+  const show = f => { el.style.setProperty('--p', f * 100 + '%'); tcEl.textContent = fmt(f * (au.duration || 0)); };
+  el.addEventListener('pointerdown', e => { if (!au.duration) return; pid = e.pointerId; const r = el.getBoundingClientRect(); left = r.left; w = r.width || 1; scrubbing = true; el.classList.add('drag'); try { el.setPointerCapture(pid); } catch {} show(frac(e)); e.stopPropagation(); });
+  el.addEventListener('pointermove', e => { if (e.pointerId === pid) show(frac(e)); });
+  const end = e => { if (e.pointerId !== pid) return; pid = null; if (e.type !== 'pointercancel' && au.duration) { au.currentTime = frac(e) * au.duration; lastT = au.currentTime; } scrubbing = false; el.classList.remove('drag'); };
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+}
+bindScrub($('carSeek'), $('ctc'));
+
+// ---------- Descargas automáticas ----------
+const ago = ms => { const m = Math.round(ms / 60000); return m < 1 ? 'hace un momento' : m < 60 ? 'hace ' + m + ' min' : m < 1440 ? 'hace ' + Math.round(m / 60) + ' h' : 'hace ' + Math.round(m / 1440) + ' d'; };
+function autoPlanPure(all, fv, SS, mix, a) {
+  const lim = a.gb * 1073741824, order = [], push = ids => ids.forEach(id => { if (!order.includes(id)) order.push(id); });
+  if (a.fav) push(fv);
+  if (a.top) push(Object.entries(SS).sort((x, y) => y[1].sec - x[1].sec).slice(0, 40).map(e => e[0]));
+  if (a.mix) push(mix);
+  const target = new Set(); let used = 0;
+  for (const id of order) { const x = all.find(z => z.id === id); if (!x) continue; const sz = x.size || 0; if (used + sz > lim) continue; used += sz; target.add(id); }
+  return { target, used };
+}
+function renderAutoInfo() {
+  const ids = JSON.parse(localStorage.getItem('autoIds') || '[]').filter(id => dl.has(id)), bytes = ids.reduce((a, id) => a + (dl.get(id) || 0), 0), at = +localStorage.getItem('autoAt') || 0;
+  $('aInfo').textContent = auto.on ? `${ids.length} canciones descargadas automáticamente (${mb(bytes)})` + (at ? ' · revisado ' + ago(Date.now() - at) : '') : '';
+}
+function fillAuto() { $('aOn').checked = auto.on; $('aGb').value = String(auto.gb); $('aFav').checked = auto.fav; $('aTop').checked = auto.top; $('aMix').checked = auto.mix; $('aAsk').checked = auto.ask; $('rOn').checked = auto.rem; $('aBox').hidden = !auto.on; renderAutoInfo(); }
+function saveAuto() {
+  const was = auto.on; auto = { on: $('aOn').checked, gb: +$('aGb').value, fav: $('aFav').checked, top: $('aTop').checked, mix: $('aMix').checked, ask: $('aAsk').checked, rem: $('rOn').checked };
+  localStorage.setItem('auto', JSON.stringify(auto)); $('aBox').hidden = !auto.on; if (auto.on && !was) autoSync(true); renderAutoInfo(); pintar();
+}
+['aOn', 'aGb', 'aFav', 'aTop', 'aMix', 'aAsk', 'rOn'].forEach(id => { $(id).onchange = saveAuto; });
+$('aNow').onclick = () => autoSync(true);
+async function autoSync(manual) {
+  if (!auto.on || autoBusy || !cfg || !navigator.onLine || !songs.length) return;
+  if (!manual && Date.now() < +(localStorage.getItem('autoNo') || 0)) return;
+  autoBusy = true;
+  try {
+    const { target } = autoPlanPure(songs, favs, allStats().songs, auto.mix ? mixIds() : [], auto), ids = new Set(JSON.parse(localStorage.getItem('autoIds') || '[]'));
+    const todo = songs.filter(x => target.has(x.id) && !dl.has(x.id)), drop = [...ids].filter(id => !target.has(id) && dl.has(id) && id !== curId);
+    if (todo.length) {
+      const bytes = todo.reduce((a, x) => a + (x.size || 0), 0), c = navigator.connection && navigator.connection.type, wifi = c === 'wifi' || c === 'ethernet';
+      if (auto.ask && !wifi && !manual && !confirm(`¿Descargar ${todo.length} ${todo.length === 1 ? 'canción' : 'canciones'} (${mb(bytes)}) para escucharlas sin internet?\n\nEn iPhone no puedo saber si estás en wifi.`)) { localStorage.setItem('autoNo', String(Date.now() + 864e5)); return; }
+      let ok = 0;
+      for (let i = 0; i < todo.length; i++) { toast(`Descargas automáticas ${i + 1} de ${todo.length}…`); if (await bajar(todo[i], null, true)) { ids.add(todo[i].id); ok++; } }
+      pintar(); syncNp(); toast(ok + (ok === 1 ? ' canción descargada sola' : ' canciones descargadas solas'));
+    }
+    if (drop.length) { await quitarMany(drop.map(id => songs.find(z => z.id === id)).filter(Boolean), true); drop.forEach(id => ids.delete(id)); }
+    [...ids].forEach(id => { if (!dl.has(id)) ids.delete(id); });
+    localStorage.setItem('autoIds', JSON.stringify([...ids])); localStorage.setItem('autoAt', String(Date.now()));
+  } finally { autoBusy = false; renderAutoInfo(); }
+}
+setInterval(() => autoSync(), 15 * 60000);
+
+// ---------- Recordatorios cariñosos ----------
+function remPick() {
+  if (auto.rem === false) return null;
+  const SS = allStats().songs, now = Date.now(), M = 30 * 864e5, dis = JSON.parse(localStorage.getItem('remDis') || '{}'), c = [];
+  songs.forEach(x => {
+    if ((dis[x.id] || 0) > now - M) return; const e = SS[x.id];
+    if (e && e.last && now - e.last > M && (e.sec >= 120 || favs.includes(x.id))) c.push({ x, kind: 'miss', t: e.last });
+    else if (!(e && e.last) && x.added && now - x.added > 14 * 864e5) c.push({ x, kind: 'new', t: x.added });
+  });
+  if (!c.length) return null;
+  const miss = c.filter(z => z.kind === 'miss'), pool = miss.length ? miss : c, rnd = prng(hashStr(dayKey() + 'rem'));
+  return { ...pool[Math.floor(rnd() * pool.length)], v: Math.floor(rnd() * 2) };
+}
+function remText(r) {
+  const days = Math.floor((Date.now() - r.t) / 864e5), t = r.x.title;
+  if (r.kind === 'miss') { const m = Math.floor(days / 30), when = m >= 12 ? 'más de un año' : m <= 1 ? 'un mes' : m + ' meses'; return r.v ? `Hace ${when} que no suena “${t}”. Te extrañaba.` : `¿Te acuerdas de “${t}”? Hace ${when} que no la escuchas.`; }
+  const w = Math.max(2, Math.floor(days / 7)); return r.v ? `“${t}” lleva ${w} semanas esperándote.` : `Subiste “${t}” hace ${w} semanas y aún no suena. ¿Le damos play?`;
+}
+function renderRemind(show) {
+  const el = $('remind'), r = show && $('resume').hidden ? remPick() : null;
+  if (!r) { el.hidden = true; return; }
+  el.hidden = false;
+  el.innerHTML = '<div class="cv"></div><div class="m"><div class="a rk">Un recuerdo para ti</div><div class="t rt"></div></div><button class="sm" aria-label="Reproducir">' + I.play + '</button><button class="sm mu" aria-label="Ahora no">' + I.x + '</button>';
+  el.querySelector('.rt').textContent = remText(r); setCv(el.querySelector('.cv'), r.x);
+  const [bp, bx] = el.querySelectorAll('button'), play = () => { shuf = false; queue = [r.x, ...sortSongs(songs).filter(z => z.id !== r.x.id)]; reproducir(0); };
+  el.onclick = play; bp.onclick = e => { e.stopPropagation(); play(); };
+  bx.onclick = e => { e.stopPropagation(); const d = JSON.parse(localStorage.getItem('remDis') || '{}'); d[r.x.id] = Date.now(); localStorage.setItem('remDis', JSON.stringify(d)); el.hidden = true; };
+}
+
+// ---------- Pantalla de tiempo escuchado (por páginas) ----------
+const DOW = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'], fechaCorta = d => DOW[d.getDay()] + ' ' + d.getDate() + ' ' + MES[d.getMonth()].slice(0, 3);
+function svSeries(days, per, now) {
+  const at = n => { const d = new Date(now); d.setDate(d.getDate() - n); return d; };
+  if (per === 'sem') return [...Array(7)].map((_, i) => { const d = at(6 - i); return { l: 'DLMMJVS'[d.getDay()], v: days[dayKey(d)] || 0, t: fechaCorta(d) }; });
+  if (per === 'mes') return [...Array(30)].map((_, i) => { const d = at(29 - i); return { l: i % 5 === 4 || i === 0 ? String(d.getDate()) : '', v: days[dayKey(d)] || 0, t: fechaCorta(d) }; });
+  const sumM = (y, m) => { const pre = y + '-' + String(m + 1).padStart(2, '0'); let t = 0; for (const k in days) if (k.startsWith(pre)) t += days[k]; return t; };
+  if (per === 'año') return [...Array(12)].map((_, m) => ({ l: 'EFMAMJJASOND'[m], v: sumM(now.getFullYear(), m), t: MES[m] + ' ' + now.getFullYear() }));
+  const keys = Object.keys(days).sort(); if (!keys.length) return [];
+  const f = new Date(keys[0] + 'T12:00:00'); let n = (now.getFullYear() - f.getFullYear()) * 12 + now.getMonth() - f.getMonth() + 1; n = Math.max(1, Math.min(24, n));
+  return [...Array(n)].map((_, i) => { const d = new Date(now.getFullYear(), now.getMonth() - (n - 1 - i), 1); return { l: 'EFMAMJJASOND'[d.getMonth()], v: sumM(d.getFullYear(), d.getMonth()), t: MES[d.getMonth()] + ' ' + d.getFullYear() }; });
+}
+function svTotal(days, per, now) {
+  if (per === 'todo') return Object.values(days).reduce((a, b) => a + b, 0);
+  if (per === 'año') { const y = String(now.getFullYear()); return Object.entries(days).filter(([k]) => k.startsWith(y)).reduce((a, [, v]) => a + v, 0); }
+  const n = per === 'sem' ? 7 : 30; let t = 0; for (let i = 0; i < n; i++) { const d = new Date(now); d.setDate(d.getDate() - i); t += days[dayKey(d)] || 0; } return t;
+}
+function hmCells(days, now) {
+  const start = new Date(now); start.setDate(start.getDate() - (25 * 7 + now.getDay())); const out = [];
+  for (let i = 0; i < 26 * 7; i++) { const d = new Date(start); d.setDate(start.getDate() + i); const k = dayKey(d); out.push({ k, d, v: days[k] || 0, fut: d > now && k !== dayKey(now) }); }
+  return out;
+}
+let svPer = 'sem', svScope = 'year', svIdx = 0, svYear = null;
+const mkEl = h => { const d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstElementChild; };
+const calm = () => document.documentElement.classList.contains('calm');
+function animNum(el, n, f) { if (calm()) { el.textContent = f(n); return; } const t0 = performance.now(), step = t => { const k = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - k, 3); el.textContent = f(n * e); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+const streakOf = (days, now) => { let st = 0; for (let i = 0; i < 730; i++) { const d = new Date(now); d.setDate(d.getDate() - i); if ((days[dayKey(d)] || 0) >= 60) st++; else if (i) break; } return st; };
+function svSummary(ST, now) {
+  const days = ST.days, per = svPer, tot = svTotal(days, per, now), ser = svSeries(days, per, now), mx = Math.max(1, ...ser.map(x => x.v));
+  const today = days[dayKey(now)] || 0, goalM = +localStorage.getItem('goal') || 60, fr = Math.min(1, today / (goalM * 60));
+  const act = Object.entries(days).filter(([, v]) => v >= 60), best = act.slice().sort((a, b) => b[1] - a[1])[0], all = Object.values(days).reduce((a, b) => a + b, 0), avg = act.length ? all / act.length : 0, st = streakOf(days, now);
+  const L = { sem: 'Últimos 7 días', mes: 'Últimos 30 días', año: 'Este año', todo: 'Desde siempre' }[per], NM = { sem: 'Semana', mes: 'Mes', año: 'Año', todo: 'Todo' };
+  const w = mkEl('<div class="pgi"></div>');
+  w.innerHTML = `<div class="hero"><div class="k">${L}</div><div class="n" id="svN">0</div><div class="s">${ST.plays} ${ST.plays === 1 ? 'reproducción' : 'reproducciones'} en total</div></div>
+  <div class="chips">${Object.keys(NM).map(p => `<button data-p="${p}" class="${p === per ? 'on' : ''}">${NM[p]}</button>`).join('')}</div>
+  <div class="card2"><div class="chart ${ser.length > 12 ? 'thin' : ''}">${ser.map((x, i) => `<div data-t="${x.t}" data-v="${fmtDur(x.v)}"><i style="--h:${Math.round(x.v / mx * 100)};--i:${i}"></i><em>${x.l}</em></div>`).join('')}</div><div class="chv" id="chv">Toca una barra para ver el detalle</div></div>
+  <div class="ringc"><svg viewBox="0 0 80 80" width="84" height="84"><circle cx="40" cy="40" r="34" fill="none" stroke="rgba(120,120,128,.25)" stroke-width="9"/><circle id="svR" cx="40" cy="40" r="34" fill="none" stroke="var(--acc)" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 214" transform="rotate(-90 40 40)" style="transition:stroke-dasharray 1.1s cubic-bezier(.2,.9,.25,1)"/></svg><div><b>${fmtDur(today)}</b><span>Hoy · meta de ${goalM} min</span><button class="lnk" id="svGoal">Cambiar meta</button></div></div>
+  <div class="stgrid"><div class="stc"><b>${st} ${st === 1 ? 'día' : 'días'}</b><span>Racha seguida</span></div><div class="stc"><b>${fmtDur(avg)}</b><span>Promedio por día con música</span></div><div class="stc"><b>${best ? fmtDur(best[1]) : '—'}</b><span>${best ? 'Tu mejor día · ' + fechaCorta(new Date(best[0] + 'T12:00:00')) : 'Tu mejor día'}</span></div><div class="stc"><b>${act.length}</b><span>Días con música</span></div></div>`;
+  $('pg0').innerHTML = ''; $('pg0').appendChild(w); animNum($('svN'), tot, fmtDur);
+  requestAnimationFrame(() => requestAnimationFrame(() => $('svR').setAttribute('stroke-dasharray', (fr * 213.6).toFixed(1) + ' 214')));
+  w.querySelectorAll('.chips button').forEach(b => { b.onclick = () => { svPer = b.dataset.p; svRender(); }; });
+  w.querySelectorAll('.chart div').forEach(d => { d.onclick = () => { $('chv').textContent = d.dataset.t + ' · ' + d.dataset.v; }; });
+  $('svGoal').onclick = () => showMenu('Meta diaria de música', [30, 60, 90, 120].map(m => [m + ' minutos', () => { localStorage.setItem('goal', m); svRender(); }]));
+}
+function svScopeChips(w) {
+  w.insertAdjacentHTML('afterbegin', `<div class="chips"><button data-s="year" class="${svScope === 'year' ? 'on' : ''}">Este año</button><button data-s="all" class="${svScope === 'all' ? 'on' : ''}">Siempre</button></div>`);
+  w.querySelectorAll('.chips button').forEach(b => { b.onclick = () => { svScope = b.dataset.s; svRender(); }; });
+}
+function svSongs(ST) {
+  const cy = String(new Date().getFullYear()), src = svScope === 'year' ? Object.entries(ST.ys[cy] || {}) : Object.entries(ST.songs);
+  const top = src.map(([id, e]) => ({ id, sec: e.sec, t: e.t, n: e.plays })).sort((a, b) => b.sec - a.sec).slice(0, 10), mx = top[0] ? top[0].sec : 1, w = mkEl('<div class="pgi"></div>');
+  if (!top.length) w.innerHTML = '<div class="empty">Escucha algo y tus canciones más escuchadas aparecerán aquí.</div>';
+  else {
+    const t1 = mkEl('<div class="top1"><div class="cv"></div><div class="m"><div class="k">Tu número 1</div><div class="t"></div><div class="a"></div></div></div>'), sg = songs.find(x => x.id === top[0].id);
+    t1.querySelector('.t').textContent = top[0].t || 'Canción'; t1.querySelector('.a').textContent = fmtDur(top[0].sec) + ' escuchados'; if (sg) setCv(t1.querySelector('.cv'), sg); else t1.querySelector('.cv').innerHTML = I.note;
+    w.appendChild(t1);
+    top.slice(1).forEach((e, i) => { const r = statRow(i + 2, e.t || 'Canción', fmtDur(e.sec) + (e.n ? ` · ${e.n} ${e.n === 1 ? 'vez' : 'veces'}` : ''), songs.find(x => x.id === e.id) || null); r.querySelector('.m').insertAdjacentHTML('beforeend', `<div class="rbar"><u style="width:${Math.round(e.sec / mx * 100)}%"></u></div>`); w.appendChild(r); });
+  }
+  svScopeChips(w); $('pg1').innerHTML = ''; $('pg1').appendChild(w);
+}
+function svArtists(ST) {
+  const cy = String(new Date().getFullYear()), src = svScope === 'year' ? Object.values(ST.ys[cy] || {}) : Object.values(ST.songs), art = {};
+  src.forEach(e => { const k = e.a || 'Artista desconocido'; art[k] = (art[k] || 0) + e.sec; });
+  const top = Object.entries(art).sort((a, b) => b[1] - a[1]).slice(0, 10), mx = top[0] ? top[0][1] : 1, w = mkEl('<div class="pgi"></div>');
+  if (!top.length) w.innerHTML = '<div class="empty">Tus artistas más escuchados aparecerán aquí.</div>';
+  top.forEach(([n, sec], i) => {
+    const r = mkEl('<div class="strow"><span class="rk"></span><div class="av"></div><div class="m"><div class="t"></div><div class="a"></div><div class="rbar"><u></u></div></div></div>');
+    r.querySelector('.rk').textContent = i + 1; r.querySelector('.av').textContent = n.trim()[0].toUpperCase(); r.querySelector('.av').style.background = `hsl(${hashStr(n) % 360} 62% 48%)`;
+    r.querySelector('.t').textContent = n; r.querySelector('.a').textContent = fmtDur(sec); r.querySelector('u').style.width = Math.round(sec / mx * 100) + '%'; w.appendChild(r);
+  });
+  svScopeChips(w); $('pg2').innerHTML = ''; $('pg2').appendChild(w);
+}
+function svCalendar(ST, now) {
+  const cells = hmCells(ST.days, now), act = cells.filter(c => !c.fut && c.v >= 60), best = act.slice().sort((a, b) => b.v - a.v)[0], lv = v => v < 60 ? 0 : v < 600 ? .35 : v < 1800 ? .55 : v < 3600 ? .78 : 1, w = mkEl('<div class="pgi"></div>');
+  w.innerHTML = `<h4 class="sh" style="margin:6px 0 0">Últimas 26 semanas</h4><div class="card2"><div class="hm">${cells.map((c, i) => `<i class="${c.fut ? 'fut' : lv(c.v) ? 'l' : ''}" style="--c:${Math.floor(i / 7)};--o:${lv(c.v)}" data-t="${fechaCorta(c.d)}" data-v="${fmtDur(c.v)}"></i>`).join('')}</div><div class="chv" id="hmv">Toca un día para ver cuánto escuchaste</div><div class="hmleg">Menos <i style="opacity:.35"></i><i style="opacity:.55"></i><i style="opacity:.78"></i><i></i> Más</div></div>
+  <div class="stgrid"><div class="stc"><b>${act.length}</b><span>Días con música</span></div><div class="stc"><b>${best ? fmtDur(best.v) : '—'}</b><span>${best ? 'Mejor día · ' + fechaCorta(best.d) : 'Mejor día'}</span></div><div class="stc"><b>${streakOf(ST.days, now)}</b><span>Racha actual (días)</span></div></div>`;
+  w.querySelectorAll('.hm i').forEach(i => { i.onclick = () => { $('hmv').textContent = i.dataset.t + ' · ' + i.dataset.v; }; });
+  $('pg3').innerHTML = ''; $('pg3').appendChild(w);
+}
+function svRender() { const ST = allStats(), now = new Date(); svSummary(ST, now); svSongs(ST); svArtists(ST); svCalendar(ST, now); if (svIdx === 4) openYear(svYear); }
+function svGo(i) { const p = $('svp'); p.scrollTo({ left: i * p.clientWidth, behavior: calm() ? 'auto' : 'smooth' }); }
+function svOpen() { saveStats(); svIdx = 0; $('sv').hidden = false; document.body.style.overflow = 'hidden'; $('svp').scrollLeft = 0; svTabsOn(0); svRender(); syncCloud(true).then(() => { if (!$('sv').hidden) svRender(); }); }
+function svClose() { $('sv').hidden = true; document.body.style.overflow = ''; }
+const SVT = [...document.querySelectorAll('#svtabs button')], svTabsOn = i => SVT.forEach((b, j) => b.classList.toggle('on', j === i));
+SVT.forEach((b, i) => { b.onclick = () => svGo(i); });
+$('svp').addEventListener('scroll', () => { const p = $('svp'), i = Math.round(p.scrollLeft / (p.clientWidth || 1)); if (i !== svIdx && i >= 0 && i < SVT.length) { svIdx = i; svTabsOn(i); SVT[i].scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); if (i === 4) openYear(svYear); } }, { passive: true });
+$('svx').onclick = svClose;
+$('sv').addEventListener('keydown', e => { if (e.key === 'ArrowRight') svGo(Math.min(SVT.length - 1, svIdx + 1)); else if (e.key === 'ArrowLeft') svGo(Math.max(0, svIdx - 1)); else if (e.key === 'Escape') svClose(); });
+$('svmore').onclick = () => showMenu('Tiempo escuchado', [
+  ['Sincronizar ahora', () => syncCloud(true).then(svRender)],
+  ['Borrar estadísticas de este dispositivo', () => { if (!confirm('¿Borrar las estadísticas de este dispositivo? Las de tus otros dispositivos se conservan.')) return; stats = { songs: {}, days: {}, plays: 0, ys: {} }; dirty = true; saveStats(); svRender(); syncCloud(true).then(svRender); }, true]
+]);
 let resumeAt = 0;
 if (navigator.audioSession) { try { navigator.audioSession.type = 'playback'; } catch {} }
 // Reanuda tras una interrupción (video, llamada, otra app). Si iOS soltó el audio, recarga la fuente y continúa donde iba.
@@ -1368,7 +1621,7 @@ np.addEventListener('touchend', e => {
 function skeleton() { $('list').innerHTML = '<li class="sk"><div class="cv"></div><div class="m"><div class="bar" style="width:55%"></div><div class="bar" style="width:32%"></div></div></li>'.repeat(7); }
 // ---------- Ajustes e interfaz ----------
 function abrir() {
-  $('f1').value = cfg?.endpoint || ''; $('f2').value = cfg?.bucket || ''; $('f3').value = cfg?.id || ''; $('f4').value = cfg?.secret || ''; $('f5').checked = localStorage.getItem('calm') === '1'; renderStorage();
+  $('f1').value = cfg?.endpoint || ''; $('f2').value = cfg?.bucket || ''; $('f3').value = cfg?.id || ''; $('f4').value = cfg?.secret || ''; $('f5').checked = localStorage.getItem('calm') === '1'; renderStorage(); fillAuto();
   $('dCfg').showModal();
 }
 $('cfgBtn').onclick = abrir; $('cCancel').onclick = () => $('dCfg').close();
