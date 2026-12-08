@@ -1,5 +1,5 @@
 // Guarda la app para que abra sin internet. Las canciones van en IndexedDB.
-const C = 'musica-v16', SHELL = ['./', 'manifest.webmanifest', 'icon.png'];
+const C = 'musica-v17', SHELL = ['./', 'manifest.webmanifest', 'icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', e => e.waitUntil(clients.claim()));
 self.addEventListener('fetch', e => {

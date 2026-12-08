@@ -161,6 +161,22 @@ dialog[open]::backdrop{animation:kfade .3s}
 #back{position:absolute;left:6px;bottom:4px}
 .sortrow{display:flex;justify-content:flex-end;margin:8px 0 0}
 .sortrow button{font-size:14px;font-weight:600;color:var(--acc)}
+#plHead.ar #plCv{border-radius:50%;cursor:default;color:#fff;font-size:54px;font-weight:800;background:linear-gradient(135deg,hsl(var(--hue) 72% 55%),hsl(calc(var(--hue) + 45) 62% 32%));animation:kpop .6s cubic-bezier(.34,1.5,.4,1),karp 3s ease-in-out .6s infinite}
+#plHead.ar #plCv::after{display:none}
+@keyframes karp{50%{box-shadow:0 0 0 12px hsla(var(--hue),70%,55%,.16)}}
+li .cv.avr{border-radius:50%;color:#fff;font-size:21px;font-weight:700;background:linear-gradient(135deg,hsl(var(--hue) 70% 56%),hsl(calc(var(--hue) + 40) 60% 36%))}
+li.in .cv.avr{animation:kpop .5s cubic-bezier(.34,1.5,.4,1) backwards;animation-delay:calc(var(--i) * 40ms + .1s)}
+.mine{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:7px;background:rgba(250,45,72,.12);color:var(--acc);font-size:11px;font-weight:700;vertical-align:2px}
+#arTools button{display:block;margin:12px auto 0;font-size:15px;font-weight:500;color:var(--bad)}
+#arPrev{margin-top:14px;min-height:20px}
+input::-webkit-calendar-picker-indicator{display:none!important}
+#arPrev.still *{animation:none!important}
+#arPrev .hd{display:flex;align-items:center;gap:8px;margin:0 2px 6px;font-size:14px;font-weight:600;color:var(--ink);animation:kfup .35s cubic-bezier(.2,.9,.25,1)}
+#arPrev .hd b{display:grid;place-items:center;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:var(--acc);color:#fff;font-size:13px;animation:kpop .45s cubic-bezier(.34,1.6,.4,1)}
+#arPrev .pk{animation:kin .4s cubic-bezier(.2,.9,.25,1) backwards;animation-delay:calc(var(--i) * 30ms)}
+#arPrev .pk .a s{text-decoration:line-through;opacity:.6}
+#arPrev .pk .a em{font-style:normal;color:var(--acc)}
+#arPrev .nada{padding:8px 2px;font-size:14px;color:var(--mute)}
 #plTools button{display:block;margin:12px auto 0;font-size:15px;font-weight:500;color:var(--acc)}
 #plTools #plDel{color:var(--bad)}
 .chev{flex:none;color:var(--mute);display:grid}.chev svg{width:18px;height:18px;fill:none}
@@ -200,7 +216,7 @@ dialog[open]::backdrop{animation:kfade .3s}
 .seg{position:relative}
 .seg button{position:relative;z-index:1}
 .seg button.on{background:none!important;box-shadow:none!important}
-#segI{position:absolute;top:2px;bottom:2px;left:2px;width:calc((100% - 4px)/3);border-radius:7px;background:var(--bg);box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04);transition:transform .45s cubic-bezier(.34,1.3,.4,1)}
+#segI{position:absolute;top:2px;bottom:2px;left:2px;width:calc((100% - 4px)/4);border-radius:7px;background:var(--bg);box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04);transition:transform .45s cubic-bezier(.34,1.3,.4,1)}
 @media(prefers-color-scheme:dark){#segI{background:#636366}}
 li:has(.m:active),li:has(.cv:active){background:var(--fill)}
 li.cur .cv{animation:kpulse .5s cubic-bezier(.34,1.5,.4,1)}
@@ -562,7 +578,7 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
   <p id="hi" class="hi"></p>
   <div id="off" hidden>Sin conexión · solo descargadas</div>
   <label class="search"><svg class="s" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Buscar en tu música" autocomplete="off"></label>
-  <div class="seg"><i id="segI"></i><button id="tAll" class="on">Todas</button><button id="tPl">Playlists</button><button id="tDl">Descargadas</button></div>
+  <div class="seg"><i id="segI"></i><button id="tAll" class="on">Todas</button><button id="tPl">Playlists</button><button id="tAr">Artistas</button><button id="tDl">Descargas</button></div>
   <div id="resume" class="resume" hidden></div>
   <div id="remind" class="resume remind" hidden></div>
   <section id="recentPlayed" hidden><h2 class="sec">Recién escuchadas</h2><div class="rail" id="rp"></div></section>
@@ -572,6 +588,7 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
   <ul id="list"></ul>
   <footer><div id="info"></div><button id="rmAll" hidden>Quitar todas las descargas</button>
     <div id="mixTools" hidden><button id="mixNew">Renovar mix</button></div>
+    <div id="arTools" hidden><button id="arDel">Quitar artista</button></div>
     <div id="plTools" hidden><button id="plRen">Editar nombre y foto</button><button id="plDel">Eliminar playlist</button></div>
     <button class="love" id="love" aria-label="Hecho con amor">Hecho con <b class="heart">♥</b></button></footer>
 </main>
@@ -623,8 +640,12 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
 <dialog id="dUp" class="glass"><h3>Subir canciones</h3><p>Revisa el nombre, el artista y la portada de cada una.</p><div id="upRows"></div>
   <div class="act"><button class="pill" id="upCancel">Cancelar</button><button class="pill pri" id="upGo">Subir todo</button></div></dialog>
 
+<dialog id="dAr" class="glass"><h3>Agregar artista</h3><p>Escribe su nombre y juntaré solito todas sus canciones.</p><label for="arName">Nombre del artista</label><input type="text" id="arName" maxlength="60" autocomplete="off" list="arList"><div id="arPrev"></div>
+  <div class="act"><button class="pill" id="arCancel">Cancelar</button><button class="pill pri" id="arSave" disabled>Agregar</button></div></dialog>
+<datalist id="arList"></datalist>
+
 <dialog id="dEdit" class="glass"><h3>Editar canción</h3>
-  <div class="urow" style="border:0"><div class="cv" id="ecv"></div><div class="f"><input type="text" id="et" placeholder="Nombre"><input type="text" id="ea" placeholder="Artista"><small>Toca la portada para cambiarla</small></div></div>
+  <div class="urow" style="border:0"><div class="cv" id="ecv"></div><div class="f"><input type="text" id="et" placeholder="Nombre"><input type="text" id="ea" placeholder="Artista" list="arList"><small>Toca la portada para cambiarla</small></div></div>
   <div class="act"><button class="pill bad" id="eDel">Eliminar de la nube</button><button class="pill" id="eCancel">Cancelar</button><button class="pill pri" id="eSave">Guardar</button></div></dialog>
 
 <dialog id="dCfg" class="glass"><h3>Conectar con Backblaze</h3><p>Usa una clave con permiso de lectura y escritura.</p>
@@ -648,7 +669,7 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
   </div>
   <label class="row-ck"><input type="checkbox" id="rOn"> Recordatorios cariñosos</label>
   <div id="stor"></div>
-  <p style="margin:16px 0 0;font-size:12px">Versión 16 · Hecho con <b class="heart" style="font-weight:400">♥</b></p>
+  <p style="margin:16px 0 0;font-size:12px">Versión 17 · Hecho con <b class="heart" style="font-weight:400">♥</b></p>
   <div class="act"><button class="pill" id="cCancel">Cancelar</button><button class="pill pri" id="cSave">Guardar</button></div></dialog>
 
 <script>
@@ -770,9 +791,9 @@ async function tagsID3(file) {
 
 // ---------- Biblioteca ----------
 async function cargar() {
-  let err = ''; { const c = JSON.parse(localStorage.getItem('pl') || '{}'); playlists = c.playlists || []; favs = c.favs || []; }
+  let err = ''; { const c = JSON.parse(localStorage.getItem('pl') || '{}'); playlists = c.playlists || []; favs = c.favs || []; artists = c.artists || []; }
   if (cfg && navigator.onLine) {
-    try { const L = await loadLib(); songs = L.songs; trash = L.trash || []; playlists = L.playlists || []; favs = L.favs || []; localStorage.setItem('lib', JSON.stringify(songs)); localStorage.setItem('pl', JSON.stringify({ playlists, favs })); }
+    try { const L = await loadLib(); songs = L.songs; trash = L.trash || []; playlists = L.playlists || []; favs = L.favs || []; artists = L.artists || []; localStorage.setItem('lib', JSON.stringify(songs)); localStorage.setItem('pl', JSON.stringify({ playlists, favs, artists })); }
     catch (e) { err = 'No se pudo leer el bucket (' + e.message + '). Revisa Ajustes.'; songs = JSON.parse(localStorage.getItem('lib') || '[]'); }
   } else songs = JSON.parse(localStorage.getItem('lib') || '[]');
   const files = await tx('f', 'readonly', s => s.getAll());
@@ -783,24 +804,33 @@ async function cargar() {
 function pintar(err) {
   const an = enter; enter = false; const dx = dirX; dirX = 0;
   if (openPl && openPl !== 'favs' && openPl !== 'mix' && !playlists.find(p => p.id === openPl)) openPl = null;
-  const ttl = tab === 'pl' ? (openPl ? (openPl === 'favs' ? 'Favoritas' : openPl === 'mix' ? 'Mix para ti' : playlists.find(p => p.id === openPl).name) : 'Playlists') : 'Biblioteca';
+  const arts = tab === 'ar' ? allArtists() : null;
+  if (openAr && !(arts || allArtists()).find(a => a.name === openAr)) openAr = null;
+  const ttl = tab === 'ar' ? openAr || 'Artistas' : tab === 'pl' ? (openPl ? (openPl === 'favs' ? 'Favoritas' : openPl === 'mix' ? 'Mix para ti' : playlists.find(p => p.id === openPl).name) : 'Playlists') : 'Biblioteca';
   document.querySelector('h1').textContent = ttl; $('navt').textContent = ttl; $('hi').hidden = ttl !== 'Biblioteca';
   if (lastTitle !== ttl) { lastTitle = ttl; const h = document.querySelector('h1'); h.classList.remove('swap'); void h.offsetWidth; h.classList.add('swap'); }
-  $('back').hidden = !(tab === 'pl' && openPl); $('plTools').hidden = !(tab === 'pl' && openPl && openPl !== 'favs' && openPl !== 'mix'); $('mixTools').hidden = !(tab === 'pl' && openPl === 'mix');
+  $('back').hidden = !(tab === 'pl' && openPl) && !(tab === 'ar' && openAr); $('arTools').hidden = !(tab === 'ar' && openAr && arts.find(a => a.name === openAr).man); $('plTools').hidden = !(tab === 'pl' && openPl && openPl !== 'favs' && openPl !== 'mix'); $('mixTools').hidden = !(tab === 'pl' && openPl === 'mix');
   const t = $('q').value.toLowerCase();
   renderResume(tab === 'all' && !t); renderRemind(tab === 'all' && !t);
   let base = songs;
   if (tab === 'dl') base = songs.filter(s => dl.has(s.id));
+  if (tab === 'ar' && openAr) base = artistSongs(openAr);
   if (tab === 'pl' && openPl) { const ids = openPl === 'favs' ? favs : openPl === 'mix' ? mixIds() : playlists.find(p => p.id === openPl).songs; base = ids.map(id => songs.find(s => s.id === id)).filter(Boolean); }
   view = base.filter(s => (s.title + ' ' + s.artist).toLowerCase().includes(t));
   if (!(tab === 'pl' && openPl)) view = sortSongs(view);
   const total = [...dl.values()].reduce((a, b) => a + b, 0);
   $('info').textContent = err || (songs.length ? `${songs.length} canciones` + (dl.size ? ` · ${dl.size} descargadas (${mb(total)})` : '') : '');
   $('rmAll').hidden = !dl.size || tab === 'pl';
-  if (tab === 'pl' && openPl) $('info').textContent = err || view.length + (view.length === 1 ? ' canción' : ' canciones');
-  $('tAll').classList.toggle('on', tab === 'all'); $('tDl').classList.toggle('on', tab === 'dl'); $('tPl').classList.toggle('on', tab === 'pl');
-  $('segI').style.transform = `translateX(${['all', 'pl', 'dl'].indexOf(tab) * 100}%)`;
-  $('plHead').hidden = !(tab === 'pl' && openPl);
+  if ((tab === 'pl' && openPl) || (tab === 'ar' && openAr)) $('info').textContent = err || view.length + (view.length === 1 ? ' canción' : ' canciones');
+  $('tAll').classList.toggle('on', tab === 'all'); $('tDl').classList.toggle('on', tab === 'dl'); $('tPl').classList.toggle('on', tab === 'pl'); $('tAr').classList.toggle('on', tab === 'ar');
+  $('segI').style.transform = `translateX(${['all', 'pl', 'ar', 'dl'].indexOf(tab) * 100}%)`;
+  $('plHead').hidden = !(tab === 'pl' && openPl) && !(tab === 'ar' && openAr); $('plHead').classList.toggle('ar', tab === 'ar');
+  if (tab === 'ar' && openAr) {
+    const cv = $('plCv'), ss = allStats().songs, sec = base.reduce((a, x) => a + ((ss[x.id] || {}).sec || 0), 0);
+    cv.style.background = ''; cv.style.backgroundImage = ''; cv.style.setProperty('--hue', hashStr(openAr) % 360); cv.textContent = svInitial(openAr);
+    $('plAdd').hidden = true; $('plMeta').textContent = base.length + (base.length === 1 ? ' canción' : ' canciones') + (sec >= 60 ? ' · ' + fmtDur(sec) + ' escuchados' : '');
+    const miss = view.filter(x => !dl.has(x.id)).length; $('plDl').hidden = !view.length; $('plDl').innerHTML = miss ? I.down + ' Descargar todo (' + miss + ')' : I.check + ' Descargadas';
+  }
   if (tab === 'pl' && openPl) {
     const cv = $('plCv'), pl = openPl === 'favs' || openPl === 'mix' ? null : playlists.find(p => p.id === openPl);
     cv.style.background = ''; cv.style.backgroundImage = ''; cv.style.cursor = pl ? 'pointer' : 'default';
@@ -811,7 +841,28 @@ function pintar(err) {
     const miss = view.filter(x => !dl.has(x.id)).length; $('plDl').hidden = !view.length; $('plDl').innerHTML = miss ? I.down + ' Descargar todo (' + miss + ')' : I.check + ' Descargada';
   }
   $('sortBtn').textContent = 'Ordenar: ' + ['Añadidas', 'A–Z', 'Artista', 'Más escuchadas'][sortMode];
-  $('sortBtn').parentElement.hidden = (tab === 'pl' && !openPl) || !view.length; $('sortBtn').hidden = tab === 'pl'; $('selBtn').textContent = selMode ? 'Cancelar' : 'Seleccionar';
+  $('sortBtn').parentElement.hidden = (tab === 'pl' && !openPl) || (tab === 'ar' && !openAr) || !view.length; $('sortBtn').hidden = tab === 'pl'; $('selBtn').textContent = selMode ? 'Cancelar' : 'Seleccionar';
+  if (tab === 'ar' && !openAr) {
+    document.querySelector('.quick').hidden = true; $('rmAll').hidden = true; $('recentPlayed').hidden = true;
+    const list = arts.filter(a => norm(a.name).includes(norm(t)));
+    $('info').textContent = err || arts.length + (arts.length === 1 ? ' artista' : ' artistas');
+    const LL = $('list'); LL.innerHTML = '';
+    [{ name: '__new' }, ...list].forEach((a, i) => {
+      const li = document.createElement('li'); li.className = an ? 'in' : ''; li.style.cssText = `--i:${Math.min(i, 12)};--dx:${dx}px;cursor:pointer`;
+      li.innerHTML = '<div class="cv"></div><div class="m"><div class="t"></div><div class="a"></div></div>' + (a.name === '__new' ? '' : '<div class="chev">' + I.chev + '</div>');
+      const cv = li.querySelector('.cv');
+      if (a.name === '__new') { cv.style.background = 'var(--fill)'; cv.style.color = 'var(--acc)'; cv.innerHTML = I.plus; li.querySelector('.t').textContent = 'Agregar artista'; li.querySelector('.t').style.color = 'var(--acc)'; li.querySelector('.a').textContent = 'Junta sus canciones por su nombre'; li.onclick = () => newAr(); }
+      else {
+        cv.className = 'cv avr'; cv.style.setProperty('--hue', hashStr(a.name) % 360); cv.textContent = svInitial(a.name);
+        li.querySelector('.t').textContent = a.name; if (a.man) li.querySelector('.t').insertAdjacentHTML('beforeend', '<span class="mine">Tuyo</span>');
+        li.querySelector('.a').textContent = a.songs.length ? a.songs.length + (a.songs.length === 1 ? ' canción' : ' canciones') : 'Sin canciones todavía';
+        li.onclick = () => { openAr = a.name; $('q').value = ''; enter = true; dirX = 1; pintar(); scrollTo(0, 0); };
+      }
+      LL.appendChild(li);
+    });
+    if (t && !list.length) LL.insertAdjacentHTML('beforeend', '<div class="empty"><h3>Sin resultados</h3><p>Agrégalo con “Agregar artista”.</p></div>');
+    return;
+  }
   if (tab === 'pl' && !openPl) {
     document.querySelector('.quick').hidden = true; $('rmAll').hidden = true;
     $('info').textContent = err || playlists.length + (playlists.length === 1 ? ' playlist' : ' playlists');
@@ -965,10 +1016,11 @@ $('addBtn').onclick = () => !cfg ? abrir() : matchMedia('(pointer:fine)').matche
 $('fileIn').onchange = e => { const l = [...e.target.files].map(f => ({ f, dir: '' })); e.target.value = ''; addFiles(l); };
 $('dirIn').onchange = e => { const l = [...e.target.files].map(f => ({ f, dir: (f.webkitRelativePath || '').replace(/[^/]*$/, '') })); e.target.value = ''; addFiles(l); };
 function drawUp() {
+  allArtists();
   const R = $('upRows'); R.innerHTML = '';
   pend.forEach((p, i) => {
     const r = document.createElement('div'); r.className = 'urow'; r.style.setProperty('--i', Math.min(i, 10));
-    r.innerHTML = '<div class="cv"></div><div class="f"><input type="text" placeholder="Nombre"><input type="text" placeholder="Artista"><small></small></div>';
+    r.innerHTML = '<div class="cv"></div><div class="f"><input type="text" placeholder="Nombre"><input type="text" placeholder="Artista" list="arList"><small></small></div>';
     const cv = r.querySelector('.cv'), [a, b] = r.querySelectorAll('input'); p.st = r.querySelector('small'); p.row = r;
     a.value = p.title; b.value = p.artist; a.oninput = () => p.title = a.value; b.oninput = () => p.artist = b.value;
     p.st.textContent = mb(p.file.size) + (p.cover ? '' : ' · toca la portada para elegir imagen');
@@ -995,7 +1047,7 @@ $('upGo').onclick = async () => {
 // ---------- Editar / eliminar ----------
 let ed = null, edCover = null;
 function editar(s) {
-  ed = s; edCover = null; $('et').value = s.title; $('ea').value = s.artist; setCv($('ecv'), s);
+  allArtists(); ed = s; edCover = null; $('et').value = s.title; $('ea').value = s.artist; setCv($('ecv'), s);
   $('ecv').onclick = () => pickImg(async f => { edCover = await toCover(f); showBlob($('ecv'), edCover); });
   $('dEdit').showModal();
 }
@@ -1043,7 +1095,7 @@ $('pShuf').onclick = () => {
 };
 
 let enter = true, popId = null, lastNp = null;
-let playlists = [], favs = [], openPl = null, sortMode = +(localStorage.getItem('sort') || 0), shuf = false, rep = 0, origQ = null, plMode = null, plPend = null;
+let playlists = [], favs = [], artists = [], openAr = null, openPl = null, sortMode = +(localStorage.getItem('sort') || 0), shuf = false, rep = 0, origQ = null, plMode = null, plPend = null;
 Object.assign(I, {
   chev: S('<path d="M9 5l7 7-7 7"/>'), plus: S('<path d="M12 5v14M5 12h14"/>'),
   heart: S('<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0112 7.3a4.3 4.3 0 017.5 2.5C19.5 15.4 12 20 12 20z"/>'),
@@ -1251,7 +1303,9 @@ async function addFiles(out) {
     if (have.has(f.size + '|' + title.toLowerCase())) { dup++; continue; }
     let cv = t.cover ? await toCover(t.cover).catch(() => null) : null;
     if (!cv && covers[dir]) cv = await toCover(covers[dir]).catch(() => null);
-    pend.push({ file: f, title, artist: t.artist || n.artist, cover: cv });
+    let artist = t.artist || n.artist, ttl = title;
+    if (!artist) { const m = artists.map(a => a.name).sort((a, b) => b.length - a.length).find(a => hasName(ttl, a)); if (m) { artist = m; ttl = cleanTitle(ttl, m); } }
+    pend.push({ file: f, title: ttl, artist, cover: cv });
   }
   if (!pend.length) return toast(dup ? 'Esas canciones ya estaban en tu biblioteca' : 'Nada que subir');
   const incoming = pend.reduce((a, q) => a + q.file.size, 0);
@@ -1604,7 +1658,7 @@ function playIds(ids, msg) {
   if (q.length === 1) q.push(...sortSongs(songs).filter(z => z.id !== q[0].id));
   shuf = false; queue = q; reproducir(0); if (msg) toast(msg);
 }
-const svArtist = n => { if (n === 'Artista desconocido') return; svClose(); $('q').value = n; tab = 'all'; openPl = null; enter = true; pintar(); toast('Canciones de ' + n); };
+const svArtist = n => { if (n === 'Artista desconocido') return; svClose(); goArtist(n); };
 const svInitial = n => ([...n.trim()][0] || '?').toUpperCase();
 function svRow(rank, title, sub, frac, o = {}) {
   const r = mkEl(`<div class="strow rv"><span class="rk${rank < 4 ? ' r' + rank : ''}">${rank}</span><div class="${o.av ? 'av' : 'cv'}"></div><div class="m"><div class="t"></div><div class="a"></div>${frac != null ? `<div class="rbar"><u style="width:${(frac * 100).toFixed(1)}%"></u></div>` : ''}</div>${o.go ? `<span class="go">${I.play}</span>` : ''}</div>`);
@@ -1895,7 +1949,7 @@ async function savePl(fn, ok) {
   if (!navigator.onLine || !cfg) { toast('Necesitas conexión para guardar cambios'); return false; }
   try {
     const L = await mutate(l => { l.playlists = l.playlists || []; l.favs = l.favs || []; fn(l); });
-    playlists = L.playlists; favs = L.favs; localStorage.setItem('pl', JSON.stringify({ playlists, favs }));
+    playlists = L.playlists; favs = L.favs; artists = L.artists || artists; localStorage.setItem('pl', JSON.stringify({ playlists, favs, artists }));
     if (ok) toast(ok); pintar(); syncNp(); return true;
   } catch { toast('No se pudo guardar'); return false; }
 }
@@ -1922,7 +1976,8 @@ Object.assign(I, {
   mSync: S('<path d="M20 11a8 8 0 00-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0014.5 4.5L20 16M20 20v-4h-4"/>'),
   mFile: S('<path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5"/>'),
   mFolder: S('<path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>'),
-  mClock: S('<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>')
+  mClock: S('<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>'),
+  mUser: S('<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0115 0"/>')
 });
 function showMenu(title, items, song) {
   const h = $('mHead'); h.classList.toggle('plain', !song);
@@ -1950,6 +2005,8 @@ function menu(s) {
     favs.includes(s.id) ? ['Quitar de favoritas', () => toggleFav(s.id), false, I.mHeartX] : ['Añadir a favoritas', () => toggleFav(s.id), false, I.heart]
   ];
   if (tab === 'pl' && openPl && openPl !== 'favs') items.push(['Quitar de esta playlist', () => savePl(l => { const q = l.playlists.find(x => x.id === openPl); if (q) q.songs = q.songs.filter(x => x !== s.id); }, 'Quitada de la playlist'), true, I.mListX]);
+  const sa = splitArt(s.artist)[0];
+  if (sa && !(tab === 'ar' && openAr && norm(openAr) === norm(sa))) items.push(['Ir a ' + sa, () => goArtist(sa), false, I.mUser]);
   items.push(['Editar información', () => editar(s), false, I.mEdit]);
   showMenu(s.title, items, s);
 }
@@ -1985,6 +2042,76 @@ $('plDel').onclick = async () => {
     openPl = null; dirX = -1; pintar();
     toast('Playlist eliminada', { label: 'Deshacer', fn: () => savePl(l => { if (!l.playlists.find(x => x.id === q.id)) l.playlists.push(q); }, 'Playlist restaurada') });
   }
+};
+// ---------- Artistas: agrégalos a mano y sus canciones llegan por su nombre ----------
+const norm = t => (t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const hasName = (txt, n) => { const k = norm(n); return k.length > 1 && (' ' + norm(txt) + ' ').includes(' ' + k + ' '); };
+const splitArt = a => (a || '').split(/\s*(?:,|&|\/|;|\+|\bfeat\.?|\bft\.?|\bfeaturing\b)\s*/i).map(x => x.trim()).filter(Boolean);
+const artistSongs = n => songs.filter(x => hasName(x.artist, n) || hasName(x.title, n));
+function allArtists() {
+  const m = new Map(), add = (n, man) => { const k = norm(n); if (k.length < 2) return; const x = m.get(k); if (x) { if (man) { x.man = true; x.name = n; } } else m.set(k, { name: n, man }); };
+  artists.forEach(a => add(a.name, true)); songs.forEach(x => splitArt(x.artist).forEach(n => add(n, false)));
+  const L = [...m.values()].map(a => ({ ...a, songs: artistSongs(a.name) })).filter(a => a.man || a.songs.length).sort((a, b) => a.name.localeCompare(b.name, 'es'));
+  $('arList').innerHTML = ''; L.forEach(a => { const o = document.createElement('option'); o.value = a.name; $('arList').appendChild(o); });
+  return L;
+}
+function cleanTitle(t, n) {
+  const e = n.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '[\\s_]+'), S = '[\\s_]*[-–—:|~][\\s_]*', R = (x, f = 'i') => new RegExp(x, f);
+  const r = t.replace(R('^\\s*' + e + S), '').replace(R(S + e + '\\s*$'), '').replace(R('\\s*[(\\[]\\s*' + e + '\\s*[)\\]]'), '').replace(R('\\s+(?:by|de)\\s+' + e + '\\s*$'), '').replace(R('^\\s*' + e + '\\s+'), '').replace(R('\\s+' + e + '\\s*$'), '').replace(/^[\s_\-–—:|~]+|[\s_\-–—:|~]+$/g, '').trim();
+  return r || t;
+}
+function goArtist(n) { if ($('np').style.display === 'flex') closeNp(); tab = 'ar'; openAr = n; openPl = null; $('q').value = ''; enter = true; dirX = 1; if (!allArtists().find(a => a.name === n)) { const a = allArtists().find(a => norm(a.name) === norm(n)); openAr = a ? a.name : null; } pintar(); scrollTo(0, 0); }
+let arOff = new Set();
+function arPreview() {
+  const n = $('arName').value.trim(), P = $('arPrev'), dup = artists.find(a => norm(a.name) === norm(n));
+  $('arSave').disabled = norm(n).length < 2 || !!dup;
+  if (norm(n).length < 2) { P.innerHTML = ''; P.dataset.k = ''; return; }
+  if (dup) { P.innerHTML = '<div class="nada">Ya tienes a este artista.</div>'; return; }
+  const list = artistSongs(n); P.classList.toggle('still', P.dataset.k === norm(n)); P.dataset.k = norm(n);
+  P.innerHTML = list.length ? `<div class="hd"><b>${list.length}</b>${list.length === 1 ? 'canción encontrada' : 'canciones encontradas'}</div>` : '<div class="nada">Aún no encuentro canciones con ese nombre. Se irán sumando solas cuando subas sus canciones.</div>';
+  list.slice(0, 60).forEach((x, i) => {
+    const nv = !(x.artist || '').trim(), nt = nv ? cleanTitle(x.title, n) : x.title, on = nv && !arOff.has(x.id);
+    const r = document.createElement('div'); r.className = 'pk' + (on ? ' sel' : '') + (nv ? '' : ' dis'); r.style.setProperty('--i', Math.min(i, 14));
+    r.innerHTML = `<div class="cv"></div><div class="m"><div class="t"></div><div class="a"></div></div>${nv ? `<div class="chk">${on ? I.check : ''}</div>` : ''}`;
+    r.querySelector('.t').textContent = on ? nt : x.title; setCv(r.querySelector('.cv'), x);
+    const a = r.querySelector('.a');
+    if (!nv) a.textContent = 'Ya es de ' + x.artist;
+    else if (on && nt !== x.title) { a.innerHTML = '<s></s>'; a.firstChild.textContent = x.title; }
+    else if (on) { a.innerHTML = '<em>Se le pondrá el artista</em>'; }
+    else a.textContent = 'Se dejará como está';
+    if (nv) r.onclick = () => { if (arOff.has(x.id)) arOff.delete(x.id); else arOff.add(x.id); arPreview(); };
+    P.appendChild(r);
+  });
+}
+function newAr() { if (!navigator.onLine || !cfg) return toast('Necesitas conexión para guardar cambios'); arOff = new Set(); $('arName').value = ''; $('arPrev').innerHTML = ''; $('arPrev').dataset.k = ''; $('arSave').disabled = true; $('dAr').showModal(); setTimeout(() => $('arName').focus(), 60); }
+$('arName').oninput = arPreview;
+$('arName').onkeydown = e => { if (e.key === 'Enter' && !$('arSave').disabled) $('arSave').click(); };
+$('arCancel').onclick = () => $('dAr').close();
+$('arSave').onclick = async () => {
+  const n0 = $('arName').value.trim().replace(/\s+/g, ' '), ex = allArtists().find(a => norm(a.name) === norm(n0)), n = ex ? ex.name : n0; if (norm(n).length < 2) return;
+  if (!navigator.onLine || !cfg) return toast('Necesitas conexión para guardar cambios');
+  const fix = artistSongs(n).filter(x => !(x.artist || '').trim() && !arOff.has(x.id)).map(x => x.id), btn = $('arSave'); btn.disabled = true;
+  try {
+    await mutate(l => {
+      l.artists = l.artists || []; if (!l.artists.find(a => norm(a.name) === norm(n))) l.artists.push({ id: 'a' + Date.now().toString(36), name: n, added: Date.now() });
+      l.songs.forEach(x => { if (fix.includes(x.id) && !(x.artist || '').trim()) { x.artist = n; x.title = cleanTitle(x.title, n); } });
+    });
+    $('dAr').close(); const c = centro(btn); hearts(c.x, c.y, 10);
+    await cargar(); tab = 'ar'; openAr = n; enter = true; dirX = 1; pintar(); scrollTo(0, 0); syncNp();
+    toast(fix.length ? `${n} agregado · ${fix.length} ${fix.length === 1 ? 'canción ordenada' : 'canciones ordenadas'}` : n + ' agregado');
+  } catch (e) { toast('No se pudo guardar'); }
+  btn.disabled = false;
+};
+$('arDel').onclick = async () => {
+  const a = artists.find(x => x.name === openAr); if (!a) return;
+  if (!navigator.onLine || !cfg) return toast('Necesitas conexión para guardar cambios');
+  if (!confirm('¿Quitar a ' + a.name + ' de tus artistas? Sus canciones se quedan en tu biblioteca.')) return;
+  try {
+    await mutate(l => { l.artists = (l.artists || []).filter(x => x.id !== a.id); });
+    artists = artists.filter(x => x.id !== a.id); localStorage.setItem('pl', JSON.stringify({ playlists, favs, artists }));
+    openAr = null; dirX = -1; enter = true; pintar();
+    toast('Artista quitado', { label: 'Deshacer', fn: async () => { try { await mutate(l => { l.artists = l.artists || []; if (!l.artists.find(x => x.id === a.id)) l.artists.push(a); }); artists.push(a); localStorage.setItem('pl', JSON.stringify({ playlists, favs, artists })); pintar(); toast('Artista restaurado'); } catch { toast('No se pudo guardar'); } } });
+  } catch { toast('No se pudo guardar'); }
 };
 // ---------- Aleatorio y repetir ----------
 $('npshuf').onclick = () => {
@@ -2026,10 +2153,11 @@ $('cSave').onclick = () => {
   localStorage.setItem('b2', JSON.stringify(cfg)); $('dCfg').close(); cargar();
 };
 $('q').oninput = () => pintar();
-$('tAll').onclick = () => { dirX = -1; tab = 'all'; openPl = null; enter = true; pintar(); };
-$('tPl').onclick = () => { dirX = tab === 'dl' ? -1 : 1; tab = 'pl'; openPl = null; enter = true; pintar(); };
-$('back').onclick = () => { openPl = null; enter = true; dirX = -1; pintar(); scrollTo(0, 0); };
-$('tDl').onclick = () => { dirX = 1; tab = 'dl'; openPl = null; enter = true; pintar(); };
+$('tAll').onclick = () => { dirX = -1; tab = 'all'; openPl = null; openAr = null; enter = true; pintar(); };
+$('tPl').onclick = () => { dirX = tab === 'all' ? 1 : -1; tab = 'pl'; openPl = null; openAr = null; enter = true; pintar(); };
+$('tAr').onclick = () => { dirX = tab === 'dl' ? -1 : 1; tab = 'ar'; openPl = null; openAr = null; enter = true; pintar(); };
+$('back').onclick = () => { openPl = null; openAr = null; enter = true; dirX = -1; pintar(); scrollTo(0, 0); };
+$('tDl').onclick = () => { dirX = 1; tab = 'dl'; openPl = null; openAr = null; enter = true; pintar(); };
 const estado = () => $('off').hidden = navigator.onLine;
 addEventListener('online', () => { estado(); cargar(); }); addEventListener('offline', estado);
 // ---------- Detalles con cariño ----------
