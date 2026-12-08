@@ -588,7 +588,7 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
   <ul id="list"></ul>
   <footer><div id="info"></div><button id="rmAll" hidden>Quitar todas las descargas</button>
     <div id="mixTools" hidden><button id="mixNew">Renovar mix</button></div>
-    <div id="arTools" hidden><button id="arDel">Quitar artista</button></div>
+    <div id="arTools" hidden><button id="arDel">Eliminar artista</button></div>
     <div id="plTools" hidden><button id="plRen">Editar nombre y foto</button><button id="plDel">Eliminar playlist</button></div>
     <button class="love" id="love" aria-label="Hecho con amor">Hecho con <b class="heart">♥</b></button></footer>
 </main>
@@ -669,7 +669,7 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
   </div>
   <label class="row-ck"><input type="checkbox" id="rOn"> Recordatorios cariñosos</label>
   <div id="stor"></div>
-  <p style="margin:16px 0 0;font-size:12px">Versión 17 · Hecho con <b class="heart" style="font-weight:400">♥</b></p>
+  <p style="margin:16px 0 0;font-size:12px">Versión 18 · Hecho con <b class="heart" style="font-weight:400">♥</b></p>
   <div class="act"><button class="pill" id="cCancel">Cancelar</button><button class="pill pri" id="cSave">Guardar</button></div></dialog>
 
 <script>
@@ -791,9 +791,9 @@ async function tagsID3(file) {
 
 // ---------- Biblioteca ----------
 async function cargar() {
-  let err = ''; { const c = JSON.parse(localStorage.getItem('pl') || '{}'); playlists = c.playlists || []; favs = c.favs || []; artists = c.artists || []; }
+  let err = ''; { const c = JSON.parse(localStorage.getItem('pl') || '{}'); playlists = c.playlists || []; favs = c.favs || []; artists = c.artists || []; hiddenAr = c.hiddenAr || []; }
   if (cfg && navigator.onLine) {
-    try { const L = await loadLib(); songs = L.songs; trash = L.trash || []; playlists = L.playlists || []; favs = L.favs || []; artists = L.artists || []; localStorage.setItem('lib', JSON.stringify(songs)); localStorage.setItem('pl', JSON.stringify({ playlists, favs, artists })); }
+    try { const L = await loadLib(); songs = L.songs; trash = L.trash || []; playlists = L.playlists || []; favs = L.favs || []; artists = L.artists || []; hiddenAr = L.hiddenAr || []; localStorage.setItem('lib', JSON.stringify(songs)); cachePl(); }
     catch (e) { err = 'No se pudo leer el bucket (' + e.message + '). Revisa Ajustes.'; songs = JSON.parse(localStorage.getItem('lib') || '[]'); }
   } else songs = JSON.parse(localStorage.getItem('lib') || '[]');
   const files = await tx('f', 'readonly', s => s.getAll());
@@ -809,7 +809,7 @@ function pintar(err) {
   const ttl = tab === 'ar' ? openAr || 'Artistas' : tab === 'pl' ? (openPl ? (openPl === 'favs' ? 'Favoritas' : openPl === 'mix' ? 'Mix para ti' : playlists.find(p => p.id === openPl).name) : 'Playlists') : 'Biblioteca';
   document.querySelector('h1').textContent = ttl; $('navt').textContent = ttl; $('hi').hidden = ttl !== 'Biblioteca';
   if (lastTitle !== ttl) { lastTitle = ttl; const h = document.querySelector('h1'); h.classList.remove('swap'); void h.offsetWidth; h.classList.add('swap'); }
-  $('back').hidden = !(tab === 'pl' && openPl) && !(tab === 'ar' && openAr); $('arTools').hidden = !(tab === 'ar' && openAr && arts.find(a => a.name === openAr).man); $('plTools').hidden = !(tab === 'pl' && openPl && openPl !== 'favs' && openPl !== 'mix'); $('mixTools').hidden = !(tab === 'pl' && openPl === 'mix');
+  $('back').hidden = !(tab === 'pl' && openPl) && !(tab === 'ar' && openAr); $('arTools').hidden = !(tab === 'ar' && openAr); $('plTools').hidden = !(tab === 'pl' && openPl && openPl !== 'favs' && openPl !== 'mix'); $('mixTools').hidden = !(tab === 'pl' && openPl === 'mix');
   const t = $('q').value.toLowerCase();
   renderResume(tab === 'all' && !t); renderRemind(tab === 'all' && !t);
   let base = songs;
@@ -849,13 +849,14 @@ function pintar(err) {
     const LL = $('list'); LL.innerHTML = '';
     [{ name: '__new' }, ...list].forEach((a, i) => {
       const li = document.createElement('li'); li.className = an ? 'in' : ''; li.style.cssText = `--i:${Math.min(i, 12)};--dx:${dx}px;cursor:pointer`;
-      li.innerHTML = '<div class="cv"></div><div class="m"><div class="t"></div><div class="a"></div></div>' + (a.name === '__new' ? '' : '<div class="chev">' + I.chev + '</div>');
+      li.innerHTML = '<div class="cv"></div><div class="m"><div class="t"></div><div class="a"></div></div>' + (a.name === '__new' ? '' : '<button class="sm mu" aria-label="Más opciones">' + I.more + '</button>');
       const cv = li.querySelector('.cv');
       if (a.name === '__new') { cv.style.background = 'var(--fill)'; cv.style.color = 'var(--acc)'; cv.innerHTML = I.plus; li.querySelector('.t').textContent = 'Agregar artista'; li.querySelector('.t').style.color = 'var(--acc)'; li.querySelector('.a').textContent = 'Junta sus canciones por su nombre'; li.onclick = () => newAr(); }
       else {
         cv.className = 'cv avr'; cv.style.setProperty('--hue', hashStr(a.name) % 360); cv.textContent = svInitial(a.name);
         li.querySelector('.t').textContent = a.name; if (a.man) li.querySelector('.t').insertAdjacentHTML('beforeend', '<span class="mine">Tuyo</span>');
         li.querySelector('.a').textContent = a.songs.length ? a.songs.length + (a.songs.length === 1 ? ' canción' : ' canciones') : 'Sin canciones todavía';
+        li.dataset.ar = a.name; li.querySelector('.mu').onclick = e => { e.stopPropagation(); arMenu(a.name); };
         li.onclick = () => { openAr = a.name; $('q').value = ''; enter = true; dirX = 1; pintar(); scrollTo(0, 0); };
       }
       LL.appendChild(li);
@@ -1095,7 +1096,7 @@ $('pShuf').onclick = () => {
 };
 
 let enter = true, popId = null, lastNp = null;
-let playlists = [], favs = [], artists = [], openAr = null, openPl = null, sortMode = +(localStorage.getItem('sort') || 0), shuf = false, rep = 0, origQ = null, plMode = null, plPend = null;
+let playlists = [], favs = [], artists = [], hiddenAr = [], openAr = null, openPl = null, sortMode = +(localStorage.getItem('sort') || 0), shuf = false, rep = 0, origQ = null, plMode = null, plPend = null;
 Object.assign(I, {
   chev: S('<path d="M9 5l7 7-7 7"/>'), plus: S('<path d="M12 5v14M5 12h14"/>'),
   heart: S('<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0112 7.3a4.3 4.3 0 017.5 2.5C19.5 15.4 12 20 12 20z"/>'),
@@ -1949,7 +1950,7 @@ async function savePl(fn, ok) {
   if (!navigator.onLine || !cfg) { toast('Necesitas conexión para guardar cambios'); return false; }
   try {
     const L = await mutate(l => { l.playlists = l.playlists || []; l.favs = l.favs || []; fn(l); });
-    playlists = L.playlists; favs = L.favs; artists = L.artists || artists; localStorage.setItem('pl', JSON.stringify({ playlists, favs, artists }));
+    playlists = L.playlists; favs = L.favs; artists = L.artists || artists; hiddenAr = L.hiddenAr || hiddenAr; cachePl();
     if (ok) toast(ok); pintar(); syncNp(); return true;
   } catch { toast('No se pudo guardar'); return false; }
 }
@@ -1958,11 +1959,11 @@ function toggleFav(id, pt) {
   if (!navigator.onLine || !cfg) return toast('Necesitas conexión para guardar cambios');
   const add = !favs.includes(id), prev = favs.slice();
   favs = add ? [...favs, id] : favs.filter(x => x !== id);
-  beat = add ? id : null; localStorage.setItem('pl', JSON.stringify({ playlists, favs }));
+  beat = add ? id : null; cachePl();
   if (add) { const o = pt || ($('np').style.display === 'flex' ? centro($('npfav')) : { x: innerWidth / 2, y: 40 }); hearts(o.x, o.y, 10); }
   toast(add ? 'Añadida a favoritas' : 'Quitada de favoritas'); syncNp(); if (tab === 'pl') pintar();
   saveQ = saveQ.then(() => mutate(l => { l.favs = l.favs || []; const has = l.favs.includes(id); if (add && !has) l.favs.push(id); if (!add && has) l.favs = l.favs.filter(x => x !== id); }))
-    .catch(() => { favs = prev; localStorage.setItem('pl', JSON.stringify({ playlists, favs })); toast('No se pudo guardar el favorito'); syncNp(); if (tab === 'pl') pintar(); });
+    .catch(() => { favs = prev; cachePl(); toast('No se pudo guardar el favorito'); syncNp(); if (tab === 'pl') pintar(); });
 }
 $('npfav').onclick = () => { const s = queue[cur]; if (s) toggleFav(s.id); };
 // ---------- Menú de la canción ----------
@@ -1977,7 +1978,8 @@ Object.assign(I, {
   mFile: S('<path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5"/>'),
   mFolder: S('<path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>'),
   mClock: S('<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>'),
-  mUser: S('<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0115 0"/>')
+  mUser: S('<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0115 0"/>'),
+  mUserX: S('<circle cx="10" cy="8.5" r="3.8"/><path d="M3 20a7 7 0 0111.5-5.4M16.5 15.5l4 4M20.5 15.5l-4 4"/>')
 });
 function showMenu(title, items, song) {
   const h = $('mHead'); h.classList.toggle('plain', !song);
@@ -2006,7 +2008,7 @@ function menu(s) {
   ];
   if (tab === 'pl' && openPl && openPl !== 'favs') items.push(['Quitar de esta playlist', () => savePl(l => { const q = l.playlists.find(x => x.id === openPl); if (q) q.songs = q.songs.filter(x => x !== s.id); }, 'Quitada de la playlist'), true, I.mListX]);
   const sa = splitArt(s.artist)[0];
-  if (sa && !(tab === 'ar' && openAr && norm(openAr) === norm(sa))) items.push(['Ir a ' + sa, () => goArtist(sa), false, I.mUser]);
+  if (sa && allArtists().some(a => norm(a.name) === norm(sa)) && !(tab === 'ar' && openAr && norm(openAr) === norm(sa))) items.push(['Ir a ' + sa, () => goArtist(sa), false, I.mUser]);
   items.push(['Editar información', () => editar(s), false, I.mEdit]);
   showMenu(s.title, items, s);
 }
@@ -2050,7 +2052,7 @@ const splitArt = a => (a || '').split(/\s*(?:,|&|\/|;|\+|\bfeat\.?|\bft\.?|\bfea
 const artistSongs = n => songs.filter(x => hasName(x.artist, n) || hasName(x.title, n));
 function allArtists() {
   const m = new Map(), add = (n, man) => { const k = norm(n); if (k.length < 2) return; const x = m.get(k); if (x) { if (man) { x.man = true; x.name = n; } } else m.set(k, { name: n, man }); };
-  artists.forEach(a => add(a.name, true)); songs.forEach(x => splitArt(x.artist).forEach(n => add(n, false)));
+  artists.forEach(a => add(a.name, true)); songs.forEach(x => splitArt(x.artist).forEach(n => { if (!hiddenAr.includes(norm(n))) add(n, false); }));
   const L = [...m.values()].map(a => ({ ...a, songs: artistSongs(a.name) })).filter(a => a.man || a.songs.length).sort((a, b) => a.name.localeCompare(b.name, 'es'));
   $('arList').innerHTML = ''; L.forEach(a => { const o = document.createElement('option'); o.value = a.name; $('arList').appendChild(o); });
   return L;
@@ -2093,7 +2095,7 @@ $('arSave').onclick = async () => {
   const fix = artistSongs(n).filter(x => !(x.artist || '').trim() && !arOff.has(x.id)).map(x => x.id), btn = $('arSave'); btn.disabled = true;
   try {
     await mutate(l => {
-      l.artists = l.artists || []; if (!l.artists.find(a => norm(a.name) === norm(n))) l.artists.push({ id: 'a' + Date.now().toString(36), name: n, added: Date.now() });
+      l.hiddenAr = (l.hiddenAr || []).filter(k => k !== norm(n)); l.artists = l.artists || []; if (!l.artists.find(a => norm(a.name) === norm(n))) l.artists.push({ id: 'a' + Date.now().toString(36), name: n, added: Date.now() });
       l.songs.forEach(x => { if (fix.includes(x.id) && !(x.artist || '').trim()) { x.artist = n; x.title = cleanTitle(x.title, n); } });
     });
     $('dAr').close(); const c = centro(btn); hearts(c.x, c.y, 10);
@@ -2102,17 +2104,41 @@ $('arSave').onclick = async () => {
   } catch (e) { toast('No se pudo guardar'); }
   btn.disabled = false;
 };
-$('arDel').onclick = async () => {
-  const a = artists.find(x => x.name === openAr); if (!a) return;
+const cachePl = () => localStorage.setItem('pl', JSON.stringify({ playlists, favs, artists, hiddenAr }));
+const ownSongs = n => songs.filter(x => splitArt(x.artist).some(y => norm(y) === norm(n)));
+function arMenu(n) {
+  const own = ownSongs(n), c = own.length;
+  showMenu(n, [
+    ...(openAr === n ? [] : [['Ver sus canciones', () => goArtist(n), false, I.mUser]]),
+    ['Eliminar artista', () => delAr(n, false), true, I.mTrash],
+    ...(c ? [[`Eliminar y borrarlo de ${c} ${c === 1 ? 'canción' : 'canciones'}`, () => delAr(n, true), true, I.mUserX]] : [])
+  ]);
+}
+async function delAr(n, strip) {
   if (!navigator.onLine || !cfg) return toast('Necesitas conexión para guardar cambios');
-  if (!confirm('¿Quitar a ' + a.name + ' de tus artistas? Sus canciones se quedan en tu biblioteca.')) return;
+  const k = norm(n), orig = artists.find(x => norm(x.name) === k), prev = {}, li = document.querySelector(`#list li[data-ar="${CSS.escape(n)}"]`);
+  if (li && !calm()) li.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(-40px) scale(.96)' }], { duration: 280, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
   try {
-    await mutate(l => { l.artists = (l.artists || []).filter(x => x.id !== a.id); });
-    artists = artists.filter(x => x.id !== a.id); localStorage.setItem('pl', JSON.stringify({ playlists, favs, artists }));
-    openAr = null; dirX = -1; enter = true; pintar();
-    toast('Artista quitado', { label: 'Deshacer', fn: async () => { try { await mutate(l => { l.artists = l.artists || []; if (!l.artists.find(x => x.id === a.id)) l.artists.push(a); }); artists.push(a); localStorage.setItem('pl', JSON.stringify({ playlists, favs, artists })); pintar(); toast('Artista restaurado'); } catch { toast('No se pudo guardar'); } } });
-  } catch { toast('No se pudo guardar'); }
-};
+    await mutate(l => {
+      l.artists = (l.artists || []).filter(x => norm(x.name) !== k); l.hiddenAr = l.hiddenAr || [];
+      if (strip) l.songs.forEach(x => { const ps = splitArt(x.artist); if (ps.some(y => norm(y) === k)) { prev[x.id] = x.artist; x.artist = ps.filter(y => norm(y) !== k).join(', '); } });
+      else if (!l.hiddenAr.includes(k)) l.hiddenAr.push(k);
+    });
+    if (openAr && norm(openAr) === k) { openAr = null; dirX = -1; }
+    enter = true; await cargar(); syncNp();
+    toast(n + ' eliminado', { label: 'Deshacer', fn: async () => {
+      try {
+        await mutate(l => {
+          l.hiddenAr = (l.hiddenAr || []).filter(x => x !== k); l.artists = l.artists || [];
+          if (orig && !l.artists.find(x => norm(x.name) === k)) l.artists.push(orig);
+          l.songs.forEach(x => { if (prev[x.id] !== undefined) x.artist = prev[x.id]; });
+        });
+        enter = true; await cargar(); syncNp(); toast(n + ' está de vuelta ♥');
+      } catch { toast('No se pudo guardar'); }
+    } });
+  } catch { if (li) li.getAnimations().forEach(x => x.cancel()); toast('No se pudo guardar'); }
+}
+$('arDel').onclick = () => { if (openAr) arMenu(openAr); };
 // ---------- Aleatorio y repetir ----------
 $('npshuf').onclick = () => {
   if (cur < 0) return; shuf = !shuf; fx($('npshuf'));
