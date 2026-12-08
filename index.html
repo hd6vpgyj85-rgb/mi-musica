@@ -110,7 +110,7 @@ body.playing #npc{transform:scale(1)}
 .ctls{display:flex;align-items:center;gap:36px;margin:14px 0 auto}
 .ctls .sm{width:64px;height:64px;color:#fff}.ctls .sm svg{width:38px;height:38px}
 #play{width:84px!important;height:84px!important}#play svg{width:52px!important;height:52px!important}
-#npdl{margin-top:12px;padding:10px 18px;border-radius:20px;background:rgba(255,255,255,.16);font-weight:600;font-size:14px;display:flex;gap:8px;align-items:center}
+#npdl{margin-top:12px;padding:10px 18px;border-radius:20px;background:rgba(255,255,255,.16);font-weight:600;font-size:14px;display:flex;gap:8px;align-items:center;white-space:nowrap}
 #npdl svg{width:18px;height:18px}
 #toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 12px);transform:translate(-50%,-90px);z-index:60;padding:10px 18px;border-radius:22px;font-size:14px;font-weight:600;max-width:90vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 10px 30px var(--sh);transition:transform .45s cubic-bezier(.34,1.4,.4,1)}
 #toast.on{transform:translate(-50%,0)}
@@ -249,12 +249,21 @@ h4.sh{margin:20px 0 6px;font-size:17px}
 .strow .rk{width:18px;text-align:center;font-weight:700;color:var(--mute);font-size:15px}
 .strow .cv{width:44px;height:44px;border-radius:7px}
 #np{touch-action:none}
-#seek{position:relative;display:flex;align-items:center;height:40px;margin:-10px 0;touch-action:none;cursor:pointer}
-#seekT{position:relative;width:100%;height:6px;border-radius:3px;background:rgba(255,255,255,.28);transition:height .2s cubic-bezier(.34,1.4,.4,1)}
-#seekT::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p,0%);border-radius:inherit;background:#fff}
-#seekT::after{content:"";position:absolute;top:50%;left:var(--p,0%);width:0;height:0;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 2px 10px rgba(0,0,0,.4);transition:width .2s cubic-bezier(.34,1.6,.4,1),height .2s cubic-bezier(.34,1.6,.4,1)}
-#seek.drag #seekT{height:14px}
-#seek.drag #seekT::after{width:22px;height:22px}
+#seek{position:relative;height:48px;margin:-6px 0 -2px;touch-action:none;cursor:pointer;outline-offset:6px;border-radius:8px}
+#wave{position:absolute;left:0;right:0;top:50%;height:30px;transform:translateY(-50%);transition:height .4s cubic-bezier(.34,1.4,.4,1)}
+#seek.drag #wave{height:42px}
+.wv{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between}
+.wv i{display:block;flex:none;width:3px;height:calc(var(--h,.4) * 100%);min-height:3px;border-radius:2px;background:rgba(255,255,255,.24);transform:scaleY(var(--k,1));transition:height .8s cubic-bezier(.34,1.3,.4,1),transform .5s cubic-bezier(.34,1.5,.4,1) calc(var(--i) * 5ms);animation:kwv .7s cubic-bezier(.34,1.4,.4,1) backwards;animation-delay:calc(var(--i) * 9ms)}
+.wv.top{clip-path:inset(0 calc(100% - var(--p,0%)) 0 0)}
+.wv.top i{background:#fff;box-shadow:0 0 6px rgba(255,255,255,.35)}
+body:not(.playing) #wave{--k:.5}
+@keyframes kwv{from{transform:scaleY(0)}}
+#ph{position:absolute;top:50%;left:var(--p,0%);width:4px;height:46px;margin-left:-2px;border-radius:2px;background:#fff;box-shadow:0 0 14px rgba(255,255,255,.8);opacity:0;transform:translateY(-50%) scaleY(.3);transition:transform .3s cubic-bezier(.34,1.6,.4,1),opacity .2s}
+#seek.drag #ph{opacity:1;transform:translateY(-50%) scaleY(1)}
+#bub{position:absolute;bottom:calc(100% + 2px);left:clamp(24px,var(--p,0%),calc(100% - 24px));padding:5px 11px;border-radius:11px;background:#fff;color:#0d0d11;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none;box-shadow:0 8px 20px rgba(0,0,0,.35);opacity:0;transform:translate(-50%,10px) scale(.6);transition:transform .35s cubic-bezier(.34,1.6,.4,1),opacity .2s}
+#seek.drag #bub{opacity:1;transform:translate(-50%,0) scale(1)}
+.time span{transition:color .3s}
+#td{padding:6px 0 6px 16px;margin:-6px 0;cursor:pointer}
 #seek.drag~.time{color:#fff}
 #toast{display:flex;align-items:center;gap:14px}
 #toast span{overflow:hidden;text-overflow:ellipsis}
@@ -417,9 +426,6 @@ body.playing .heart{animation-duration:.85s}
 .chips button.tap,.svtabs button.tap,.sortrow button.tap,.love.tap{animation:kpop .4s cubic-bezier(.34,1.6,.4,1)}
 @media(hover:hover){#addBtn:hover svg{transform:rotate(90deg)}#cfgBtn:hover svg{transform:rotate(180deg)}#stBtn:hover svg{animation:kbars .55s cubic-bezier(.34,1.5,.4,1);transform-origin:bottom}#back:hover svg{transform:translateX(-3px)}.pill.pri:hover::after{animation:kshine .8s ease-out}.love:hover{background:var(--fill)}.love:hover .heart{animation-duration:.7s}.quick button:hover svg{transform:scale(1.12)}.quick svg{transition:transform .35s cubic-bezier(.34,1.6,.4,1)}}
 dialog input[type=checkbox]:checked{animation:kpop .35s cubic-bezier(.34,1.6,.4,1)}
-@keyframes kring{0%{box-shadow:0 0 0 0 rgba(255,255,255,.45)}100%{box-shadow:0 0 0 26px rgba(255,255,255,0)}}
-body.playing #cplay{animation:kring 2.2s ease-out infinite}
-body.playing #play{animation:kring 2.6s ease-out infinite}
 .mi{animation:kfup .4s cubic-bezier(.2,.9,.25,1) backwards;animation-delay:calc(var(--i,0) * 35ms + 60ms)}
 .urow{animation:kfup .5s cubic-bezier(.2,.9,.25,1) backwards;animation-delay:calc(var(--i,0) * 50ms)}
 .urow.done small{animation:kpop .45s cubic-bezier(.34,1.6,.4,1)}
@@ -485,7 +491,7 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
   <button class="grab" id="npclose" aria-label="Cerrar"><span></span></button>
   <div class="cv" id="npc"></div>
   <div class="ttl"><div><h2 id="nt"></h2><div class="a" id="na"></div></div><button id="npcar" aria-label="Modo coche"></button><button id="npfav" aria-label="Favorita"></button><button id="npmore" aria-label="Más opciones"></button></div>
-  <div class="scr"><div id="seek" role="slider" aria-label="Posición" tabindex="0"><div id="seekT"></div></div><div class="time"><span id="tc">0:00</span><span id="td">0:00</span></div></div>
+  <div class="scr"><div id="seek" role="slider" aria-label="Posición" tabindex="0"><div id="wave"><div class="wv"></div><div class="wv top"></div><i id="ph"></i></div><div id="bub">0:00</div></div><div class="time"><span id="tc">0:00</span><span id="td" role="button" aria-label="Cambiar entre duración y tiempo restante">0:00</span></div></div>
   <div class="ctls"><button class="sm" id="prev" aria-label="Anterior"></button><button class="sm" id="play" aria-label="Reproducir"></button><button class="sm" id="next" aria-label="Siguiente"></button></div>
   <div class="row3"><button id="npshuf" aria-label="Aleatorio"></button><button id="npdl"></button><button id="nprep" aria-label="Repetir"></button><button id="npq" aria-label="Cola"></button></div>
 </section>
@@ -545,7 +551,7 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
   </div>
   <label class="row-ck"><input type="checkbox" id="rOn"> Recordatorios cariñosos</label>
   <div id="stor"></div>
-  <p style="margin:16px 0 0;font-size:12px">Versión 14 · Hecho con <b class="heart" style="font-weight:400">♥</b></p>
+  <p style="margin:16px 0 0;font-size:12px">Versión 15 · Hecho con <b class="heart" style="font-weight:400">♥</b></p>
   <div class="act"><button class="pill" id="cCancel">Cancelar</button><button class="pill pri" id="cSave">Guardar</button></div></dialog>
 
 <script>
@@ -826,7 +832,7 @@ function syncNp() {
   const s = queue[cur]; $('mini').style.display = s ? 'flex' : 'none'; syncCtl(); if (!s) return;
   if (lastNp !== s.id) { lastNp = s.id; [$('nt'), $('na'), $('mt'), $('ma')].forEach(e => { e.style.setProperty('--sx', navDir * 22 + 'px'); e.classList.remove('swap'); void e.offsetWidth; e.classList.add('swap'); }); $('npc').classList.remove('pop'); void $('npc').offsetWidth; $('npc').classList.add('pop'); navDir = 1; }
   $('mt').textContent = $('nt').textContent = s.title; $('ma').textContent = $('na').textContent = s.artist || 'Artista desconocido';
-  setCv($('mcv'), s); setCv($('npc'), s);
+  setCv($('mcv'), s); setCv($('npc'), s); drawWave(s);
   $('npdl').innerHTML = dl.has(s.id) ? I.check + ' Descargada · quitar' : I.down + ' Descargar';
   $('npfav').classList.toggle('on', favs.includes(s.id));
   if (beat === s.id && favs.includes(s.id)) { $('npfav').classList.remove('beat'); void $('npfav').offsetWidth; $('npfav').classList.add('beat'); } beat = null; $('npshuf').classList.toggle('on', shuf); $('nprep').classList.toggle('on', rep > 0); $('nprep').innerHTML = rep === 2 ? I.rep1 : I.rep;
@@ -845,7 +851,7 @@ au.ontimeupdate = () => {
   if (!au.duration) return;
   const pc = au.currentTime / au.duration * 100 + '%'; $('mini').style.setProperty('--mp', pc);
   if (scrubbing) return;
-  $('tc').textContent = fmt(au.currentTime); $('td').textContent = fmt(au.duration); $('seek').style.setProperty('--p', pc);
+  paintTimes(au.currentTime); $('seek').style.setProperty('--p', pc);
   if (carOn) { $('carSeek').style.setProperty('--p', pc); $('ctc').textContent = fmt(au.currentTime); $('ctd').textContent = fmt(au.duration); }
 };
 au.addEventListener('loadstart', () => { $('carSeek').style.setProperty('--p', '0%'); $('seek').style.setProperty('--p', '0%'); $('tc').textContent = '0:00'; $('td').textContent = '0:00'; });
@@ -1032,7 +1038,7 @@ let scrubbing = false;
 (() => {
   const el = $('seek'); let pid = null, left = 0, w = 1;
   const frac = e => Math.min(1, Math.max(0, (e.clientX - left) / w));
-  const show = f => { el.style.setProperty('--p', f * 100 + '%'); $('tc').textContent = fmt(f * (au.duration || 0)); };
+  const show = f => { el.style.setProperty('--p', f * 100 + '%'); paintTimes(f * (au.duration || 0)); $('bub').textContent = fmt(f * (au.duration || 0)); };
   el.addEventListener('pointerdown', e => {
     if (!au.duration) return; pid = e.pointerId; const r = el.getBoundingClientRect(); left = r.left; w = r.width || 1;
     scrubbing = true; el.classList.add('drag'); try { el.setPointerCapture(pid); } catch {} show(frac(e)); e.stopPropagation();
@@ -1800,6 +1806,47 @@ function saludo() {
   $('hi').innerHTML = t.split(' ').map((w, i) => `<span style="--i:${i}">${w}</span>`).join(' ');
 }
 saludo();
+// ---------- Onda de la canción y tiempos ----------
+const WF = 56;
+let waveId = null, remT = localStorage.getItem('remT') === '1', rafP = 0;
+function seededWave(id) {
+  const r = prng(hashStr(id)); let v = .5;
+  return Array.from({ length: WF }, (_, i) => { v = Math.min(1, Math.max(.22, v + (r() - .5) * .38)); return +(v * (i < 3 || i > WF - 4 ? .55 : 1)).toFixed(3); });
+}
+function waveHtml(h) { return h.map((v, i) => `<i style="--h:${v};--i:${i}"></i>`).join(''); }
+function drawWave(s) {
+  if (waveId === s.id) return; waveId = s.id;
+  let c = null; try { c = JSON.parse(localStorage.getItem('wf:' + s.id) || 'null'); } catch {}
+  const html = waveHtml(c || seededWave(s.id));
+  document.querySelectorAll('#wave .wv').forEach(w => { w.innerHTML = html; });
+  if (!c && dl.has(s.id)) setTimeout(() => peaks(s).then(n => { if (n && waveId === s.id) document.querySelectorAll('#wave .wv').forEach(w => [...w.children].forEach((b, i) => b.style.setProperty('--h', n[i]))); }).catch(() => {}), 1500);
+}
+async function peaks(s) {
+  const f = await tx('f', 'readonly', st => st.get(s.id)); if (!f) return null;
+  const AC = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!AC) return null;
+  let ctx; try { ctx = new AC(1, 8000, 8000); } catch { ctx = new AC(1, 22050, 22050); }
+  const data = await f.blob.arrayBuffer();
+  const ab = await new Promise((ok, no) => { const p = ctx.decodeAudioData(data, ok, no); if (p && p.catch) p.catch(no); });
+  const d = ab.getChannelData(0), step = Math.max(1, Math.floor(d.length / WF)), jump = Math.max(1, Math.floor(step / 400)), out = [];
+  for (let i = 0; i < WF; i++) { let sum = 0, n = 0; for (let j = i * step; j < (i + 1) * step && j < d.length; j += jump) { sum += d[j] * d[j]; n++; } out.push(Math.sqrt(sum / (n || 1))); }
+  const mx = Math.max(...out) || 1, res = out.map(v => +(.18 + .82 * Math.pow(v / mx, .8)).toFixed(3));
+  try { localStorage.setItem('wf:' + s.id, JSON.stringify(res)); } catch {}
+  return res;
+}
+function paintTimes(t) {
+  const d = au.duration || 0; $('tc').textContent = fmt(t);
+  $('td').textContent = d ? (remT ? '-' + fmt(Math.max(0, d - t)) : fmt(d)) : '0:00';
+}
+$('td').onclick = () => {
+  remT = !remT; localStorage.setItem('remT', remT ? '1' : '0'); paintTimes(au.currentTime);
+  const e = $('td'); e.style.setProperty('--sx', (remT ? 14 : -14) + 'px'); e.classList.remove('swap'); void e.offsetWidth; e.classList.add('swap');
+};
+function tickP() {
+  rafP = 0; if (au.paused) return;
+  if (!scrubbing && au.duration && $('np').style.display === 'flex') $('seek').style.setProperty('--p', au.currentTime / au.duration * 100 + '%');
+  rafP = requestAnimationFrame(tickP);
+}
+au.addEventListener('play', () => { if (!rafP) rafP = requestAnimationFrame(tickP); });
 syncCtl(); estado(); if (cfg) skeleton(); cargar(); if (!cfg) abrir();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </script>
