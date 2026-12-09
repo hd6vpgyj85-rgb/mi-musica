@@ -201,7 +201,9 @@ body.vis #addBtn,body.vis .adm,body.vis #drop{display:none!important}
 .vst i{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;color:#fff;background:var(--acc)}
 .vst b{color:var(--ink);font-weight:600}
 .vin{margin:10px 0 0;font-size:13px;line-height:1.45;color:var(--mute);word-break:break-all;animation:kqvi .35s cubic-bezier(.2,.8,.2,1)}
-.vin.ok{color:#2fb36a}.vin.bad{color:var(--bad)}
+.vin.ok{color:#2fb36a}
+.vbt{display:flex;gap:8px;flex-wrap:wrap}
+.vin{white-space:pre-wrap}.vin.bad{color:var(--bad)}
 @keyframes kqvi{from{opacity:0;transform:translateY(4px)}}
 .chev{flex:none;color:var(--mute);display:grid}.chev svg{width:18px;height:18px;fill:none}
 #dMenu{padding:8px 10px 12px}
@@ -1612,8 +1614,8 @@ dialog.geo.full .gm-seg button.on{background:color-mix(in srgb,var(--bg) 90%,tra
   <label class="row-ck"><input type="checkbox" id="rOn"> Recordatorios cariñosos</label>
   <div id="stor"></div>
   <button class="pill adm" id="dupBtn" type="button" style="margin-top:12px">Buscar canciones repetidas</button>
-  <div class="adm vsec" id="visSec"><h4 class="sh" style="margin:22px 0 0">Visitantes</h4><p class="xfh">Comparte tu música para que otras personas solo puedan escucharla. Nadie más podrá subir, editar ni borrar canciones.</p><div class="vst"><p><i>1</i><span>En Backblaze, abre tu bucket y cambia <b>Files in Bucket are</b> a <b>Public</b>.</span></p><p><i>2</i><span>Comparte el enlace de abajo, o escribe tu endpoint y bucket en <b>public.json</b> del repositorio para que el sitio abra así para todos.</span></p></div><button class="pill" id="visLink" type="button">Copiar enlace para visitantes</button><p class="vin" id="visInfo" hidden></p></div>
-  <p style="margin:16px 0 0;font-size:12px">Versión 31 · Hecho con <b class="heart" style="font-weight:400">♥</b></p>
+  <div class="adm vsec" id="visSec"><h4 class="sh" style="margin:22px 0 0">Visitantes</h4><p class="xfh">Comparte tu música para que otras personas solo puedan escucharla. Nadie más podrá subir, editar ni borrar canciones.</p><div class="vst"><p><i>1</i><span>En Backblaze entra a <b>Application Keys</b> → <b>Add a New Application Key</b>. Elige solo tu bucket y en <b>Type of Access</b> marca <b>Read Only</b>.</span></p><p><i>2</i><span>Pega aquí esa clave de solo lectura. Con ella se puede escuchar, pero nunca subir ni borrar.</span></p></div><label for="vk1">keyID de solo lectura</label><input type="text" id="vk1" autocapitalize="off" autocorrect="off"><label for="vk2">applicationKey de solo lectura</label><input type="text" id="vk2" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="vst"><p><i>3</i><span>Comparte el enlace, o copia <b>public.json</b> y pégalo en el repositorio para que el sitio abra así para todos.</span></p></div><div class="vbt"><button class="pill" id="visLink" type="button">Copiar enlace</button><button class="pill" id="visJson" type="button">Copiar public.json</button></div><p class="vin" id="visInfo" hidden></p></div>
+  <p style="margin:16px 0 0;font-size:12px">Versión 32 · Hecho con <b class="heart" style="font-weight:400">♥</b></p>
   <div class="act"><button class="pill" id="cCancel">Cancelar</button><button class="pill pri" id="cSave">Guardar</button></div></dialog>
 
 <script>
@@ -1626,8 +1628,8 @@ const I = {
   more: P('<circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/>'),
   note: P('<path d="M9 17V6l10-2v11M9 17a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0zm10-2a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z" fill="none" stroke="currentColor" stroke-width="1.8"/>')
 };
-{ const q = new URLSearchParams(location.search).get('v'); if (q) { try { const [endpoint, bucket] = decodeURIComponent(escape(atob(q.replace(/-/g, '+').replace(/_/g, '/')))).split('|'); if (endpoint && bucket) localStorage.setItem('b2pub', JSON.stringify({ endpoint, bucket })); } catch {} history.replaceState(null, '', location.pathname + location.hash); } }
-const pubCfg = () => { const p = JSON.parse(localStorage.getItem('b2pub') || 'null'); return p && p.endpoint && p.bucket ? { endpoint: p.endpoint, bucket: p.bucket, pub: true } : null; };
+{ const q = new URLSearchParams(location.search).get('v'); if (q) { try { const [endpoint, bucket, id, secret] = decodeURIComponent(escape(atob(q.replace(/-/g, '+').replace(/_/g, '/')))).split('|'); if (endpoint && bucket) localStorage.setItem('b2pub', JSON.stringify({ endpoint, bucket, id: id || '', secret: secret || '' })); } catch {} history.replaceState(null, '', location.pathname + location.hash); } }
+const pubCfg = () => { const p = JSON.parse(localStorage.getItem('b2pub') || 'null'); return p && p.endpoint && p.bucket ? { endpoint: p.endpoint, bucket: p.bucket, id: p.id || '', secret: p.secret || '', pub: true } : null; };
 let cfg = JSON.parse(localStorage.getItem('b2') || 'null') || pubCfg();
 const RO = 'solo-lectura', roMsg = 'Solo quien administra la música puede cambiar esto', VIS = () => !!(cfg && cfg.pub);
 const errMsg = (e, d) => e && e.message === RO ? roMsg : d;
@@ -1637,7 +1639,7 @@ const pubUrl = (c, key) => `https://${c.endpoint}/${c.bucket}${key ? '/' + key.s
 async function pubFetch() {
   try {
     const r = await fetch('public.json', { cache: 'no-store' }); const j = r.ok ? await r.json() : null;
-    if (j && j.endpoint && j.bucket) { const was = localStorage.getItem('b2pub'), nw = JSON.stringify({ endpoint: cleanHost(j.endpoint), bucket: String(j.bucket).trim() }); localStorage.setItem('b2pub', nw); return was !== nw; }
+    if (j && j.endpoint && j.bucket) { const was = localStorage.getItem('b2pub'), nw = JSON.stringify({ endpoint: cleanHost(j.endpoint), bucket: String(j.bucket).trim(), id: String(j.keyID || '').trim(), secret: String(j.applicationKey || '').trim() }); localStorage.setItem('b2pub', nw); return was !== nw; }
   } catch {}
   return false;
 }
@@ -1652,16 +1654,16 @@ const te = new TextEncoder();
 const enc = s => encodeURIComponent(s).replace(/[!'()*]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase());
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 const hmac = async (k, d) => crypto.subtle.sign('HMAC', await crypto.subtle.importKey('raw', k, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']), te.encode(d));
-async function presign(method, key, extra = {}, expires = 21600) {
-  if (cfg.pub) { if (method !== 'GET') throw new Error(RO); return pubUrl(cfg, key); }
-  const host = cfg.endpoint, region = host.split('.')[1];
+async function presign(method, key, extra = {}, expires = 21600, c = cfg) {
+  if (c.pub) { if (method !== 'GET') throw new Error(RO); if (!c.secret) return pubUrl(c, key); }
+  const host = c.endpoint, region = host.split('.')[1];
   const now = new Date().toISOString().replace(/[:-]|\.\d{3}/g, ''), date = now.slice(0, 8), scope = `${date}/${region}/s3/aws4_request`;
-  const p = { 'X-Amz-Algorithm': 'AWS4-HMAC-SHA256', 'X-Amz-Credential': `${cfg.id}/${scope}`, 'X-Amz-Date': now, 'X-Amz-Expires': String(expires), 'X-Amz-SignedHeaders': 'host', ...extra };
+  const p = { 'X-Amz-Algorithm': 'AWS4-HMAC-SHA256', 'X-Amz-Credential': `${c.id}/${scope}`, 'X-Amz-Date': now, 'X-Amz-Expires': String(expires), 'X-Amz-SignedHeaders': 'host', ...extra };
   const qs = Object.keys(p).sort().map(k => enc(k) + '=' + enc(p[k])).join('&');
-  const path = '/' + cfg.bucket + (key ? '/' + key.split('/').map(enc).join('/') : '');
+  const path = '/' + c.bucket + (key ? '/' + key.split('/').map(enc).join('/') : '');
   const canon = `${method}\n${path}\n${qs}\nhost:${host}\n\nhost\nUNSIGNED-PAYLOAD`;
   const sts = `AWS4-HMAC-SHA256\n${now}\n${scope}\n${hex(await crypto.subtle.digest('SHA-256', te.encode(canon)))}`;
-  let k = await hmac(te.encode('AWS4' + cfg.secret), date);
+  let k = await hmac(te.encode('AWS4' + c.secret), date);
   k = await hmac(k, region); k = await hmac(k, 's3'); k = await hmac(k, 'aws4_request');
   return `https://${host}${path}?${qs}&X-Amz-Signature=${hex(await hmac(k, sts))}`;
 }
@@ -4214,7 +4216,7 @@ np.addEventListener('touchend', e => {
 function skeleton() { $('list').innerHTML = '<li class="sk"><div class="cv"></div><div class="m"><div class="bar" style="width:55%"></div><div class="bar" style="width:32%"></div></div></li>'.repeat(7); }
 // ---------- Ajustes e interfaz ----------
 function abrir() {
-  const v = VIS(); $('cVis').hidden = !v; $('cAdm').hidden = v; $('visInfo').hidden = true;
+  const v = VIS(); $('cVis').hidden = !v; $('cAdm').hidden = v; $('visInfo').hidden = true; { const k = JSON.parse(localStorage.getItem('visKey') || '{}'); $('vk1').value = k.id || ''; $('vk2').value = k.secret || ''; }
   $('f1').value = cfg?.endpoint || ''; $('f2').value = cfg?.bucket || ''; $('f3').value = cfg?.id || ''; $('f4').value = cfg?.secret || ''; $('f5').checked = localStorage.getItem('calm') === '1'; renderStorage(); fillAuto(); drawThemes();
   $('dCfg').showModal();
 }
@@ -4226,13 +4228,37 @@ $('cSave').onclick = () => {
   cfg = n; localStorage.setItem('b2', JSON.stringify(cfg)); setVis(); $('dCfg').close(); cargar();
 };
 $('cAdmBtn').onclick = () => { $('cVis').hidden = true; const a = $('cAdm'); a.hidden = false; if (!calm()) a.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' }); $('f3').focus(); };
+const visKey = () => ({ id: $('vk1').value.trim(), secret: $('vk2').value.trim() });
+async function visCheck() {
+  const info = $('visInfo'), k = visKey(); info.hidden = false; info.className = 'vin'; info.textContent = 'Comprobando…';
+  if (!!k.id !== !!k.secret) { info.className = 'vin bad'; info.textContent = 'Pega el keyID y el applicationKey de la clave de solo lectura.'; return null; }
+  localStorage.setItem('visKey', JSON.stringify(k));
+  const c = { endpoint: cfg.endpoint, bucket: cfg.bucket, id: k.id, secret: k.secret, pub: true };
+  let ok = false; try { const r = await fetch(await presign('GET', 'library.json', {}, 600, c), { cache: 'no-store' }); ok = r.ok; } catch {}
+  if (!ok) { info.className = 'vin bad'; info.textContent = k.id ? 'Esa clave no puede leer tu bucket. Revisa que sea de este bucket y que la copiaste completa.' : 'Pega una clave de solo lectura (o haz público tu bucket) para que los visitantes puedan escuchar.'; return null; }
+  if (k.id) {
+    let w = false; try { const r = await fetch(await presign('PUT', 'visit-check.txt', {}, 600, { ...c, pub: false }), { method: 'PUT', body: 'x' }); w = r.ok; } catch {}
+    if (w) { fetch(await presign('DELETE', 'visit-check.txt', {}, 600, { ...c, pub: false }), { method: 'DELETE' }).catch(() => {}); info.className = 'vin bad'; info.textContent = 'Cuidado: esa clave también puede escribir. Crea una nueva con Type of Access en Read Only.'; return null; }
+  }
+  return c;
+}
+const copyTxt = async t => { try { await navigator.clipboard.writeText(t); return true; } catch { return false; } };
 $('visLink').onclick = async () => {
-  if (!cfg || cfg.pub) return; const b = $('visLink'), info = $('visInfo'); b.disabled = true; info.hidden = false; info.className = 'vin'; info.textContent = 'Comprobando que tu bucket sea público…';
-  let ok = false; try { const r = await fetch(pubUrl(cfg, 'library.json'), { cache: 'no-store' }); ok = r.ok; } catch {}
-  const link = location.origin + location.pathname + '?v=' + btoa(unescape(encodeURIComponent(cfg.endpoint + '|' + cfg.bucket))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-  let copied = false; try { await navigator.clipboard.writeText(link); copied = true; } catch {}
-  info.className = 'vin ' + (ok ? 'ok' : 'bad');
-  info.textContent = (ok ? 'Tu música ya es visible para visitantes. ' : 'Tu bucket todavía es privado: los visitantes no podrán escuchar hasta que lo cambies a Public. ') + (copied ? 'Enlace copiado.' : link);
+  if (!cfg || cfg.pub) return; const b = $('visLink'); b.disabled = true;
+  const c = await visCheck();
+  if (c) {
+    const link = location.origin + location.pathname + '?v=' + btoa(unescape(encodeURIComponent([c.endpoint, c.bucket, c.id, c.secret].join('|')))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    $('visInfo').className = 'vin ok'; $('visInfo').textContent = 'Todo listo: los visitantes pueden escuchar y no pueden cambiar nada. ' + (await copyTxt(link) ? 'Enlace copiado.' : link);
+  }
+  b.disabled = false;
+};
+$('visJson').onclick = async () => {
+  if (!cfg || cfg.pub) return; const b = $('visJson'); b.disabled = true;
+  const c = await visCheck();
+  if (c) {
+    const j = JSON.stringify({ endpoint: c.endpoint, bucket: c.bucket, keyID: c.id, applicationKey: c.secret }, null, 2);
+    $('visInfo').className = 'vin ok'; $('visInfo').textContent = (await copyTxt(j) ? 'Copiado. En GitHub abre public.json, toca el lápiz, reemplaza todo y guarda: ' : 'Pega esto en public.json: ') + j;
+  }
   b.disabled = false;
 };
 $('q').oninput = () => pintar();

@@ -1,4 +1,6 @@
 {
   "endpoint": "",
-  "bucket": ""
+  "bucket": "",
+  "keyID": "",
+  "applicationKey": ""
 }
