@@ -189,6 +189,53 @@ input::-webkit-calendar-picker-indicator{display:none!important}
 #arPrev .nada{padding:8px 2px;font-size:14px;color:var(--mute)}
 #plTools button{display:block;margin:12px auto 0;font-size:15px;font-weight:500;color:var(--acc)}
 #plTools #plDel{color:var(--bad)}
+dialog textarea{width:100%;padding:11px 14px;border-radius:10px;border:0;background:var(--fill);font:inherit;font-size:17px;line-height:1.35;color:var(--ink);outline:0;resize:none}
+.rq-card{display:flex;align-items:center;gap:14px;width:calc(100% - 32px);margin:18px 16px 4px;padding:14px 16px;border-radius:16px;text-align:left;color:var(--ink);background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 12%,transparent),color-mix(in srgb,var(--acc2) 10%,transparent));animation:kqrqin .5s cubic-bezier(.2,.8,.2,1) both;transition:transform .25s cubic-bezier(.34,1.5,.4,1)}
+.rq-card:active{transform:scale(.97)}
+.rq-ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--acc),var(--acc2))}
+.rq-ic svg{width:22px;height:22px;animation:kqrqb 2.6s ease-in-out infinite}
+.rq-tx{flex:1;min-width:0;display:grid;gap:2px}.rq-tx b{font-size:15.5px}.rq-tx small{font-size:13px;color:var(--mute)}
+.rq-ch{width:18px;height:18px;color:var(--mute)}
+@keyframes kqrqin{from{opacity:0;transform:translateY(10px)}}
+@keyframes kqrqb{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+.rq-cb{display:block;margin:16px auto 0}
+.rq-hero{position:relative;height:92px;display:grid;place-items:center;margin:0 0 6px}
+.rq-disc,.rq-ok{grid-area:1/1;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 12px 30px -10px var(--acc);transition:transform .5s cubic-bezier(.34,1.5,.4,1),opacity .35s}
+.rq-disc svg{width:30px;height:30px}.rq-ok svg{width:34px;height:34px;stroke-width:2.6;stroke-dasharray:24;stroke-dashoffset:24}
+.rq-ok{background:#2fb36a;box-shadow:0 12px 30px -10px #2fb36a;transform:scale(.3);opacity:0}
+.rq-hero i{position:absolute;left:50%;top:50%;font-style:normal;font-size:18px;color:var(--acc);opacity:0;animation:kqrqf 3.6s ease-in infinite}
+.rq-hero i:nth-child(1){margin-left:-46px;animation-delay:0s}.rq-hero i:nth-child(2){margin-left:30px;animation-delay:1.2s}.rq-hero i:nth-child(3){margin-left:-8px;animation-delay:2.4s}
+@keyframes kqrqf{0%{opacity:0;transform:translateY(10px) rotate(-10deg)}20%{opacity:.9}100%{opacity:0;transform:translateY(-46px) rotate(14deg)}}
+.rq.sent .rq-disc{transform:translateY(-30px) scale(.4);opacity:0}
+.rq.sent .rq-ok{transform:scale(1);opacity:1}
+.rq.sent .rq-ok svg{animation:kqrqk .45s .2s ease-out forwards}
+.rq.sent .rq-hero i{animation:none;opacity:0}
+@keyframes kqrqk{to{stroke-dashoffset:0}}
+#rqMine h4{margin:20px 2px 8px;font-size:13px;font-weight:600;color:var(--mute)}
+.rq-me{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:12px;background:var(--fill);text-align:left;color:var(--ink);animation:kqrqin .4s calc(var(--i)*50ms) both}
+.rq-me+.rq-me{margin-top:6px}
+.rq-mt{flex:1;min-width:0;display:grid}.rq-mt b{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rq-mt small{font-size:12px;color:var(--mute)}
+.rq-me em{font-style:normal;font-size:12px;font-weight:600;color:var(--mute)}.rq-me.ok em{color:#2fb36a}
+#cfgBtn.rq::after{content:'';position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 2px var(--bg);animation:kqrqd 2.2s ease-in-out infinite}
+@keyframes kqrqd{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+.inb-row{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;margin:0 0 18px;border-radius:14px;background:var(--fill);text-align:left;color:var(--ink);transition:transform .25s cubic-bezier(.34,1.5,.4,1)}
+.inb-row:active{transform:scale(.98)}
+.inb-row:focus:not(:focus-visible),.inb-x button:focus:not(:focus-visible),dialog textarea:focus:not(:focus-visible){outline:none}
+.inb-ic{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--acc);background:var(--bg)}.inb-ic svg{width:20px;height:20px}
+.inb-rt{flex:1;display:grid}.inb-rt b{font-size:15px}.inb-rt small{font-size:12.5px;color:var(--mute)}
+.inb-row em{font-style:normal;min-width:24px;height:24px;padding:0 7px;border-radius:12px;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--mute);background:var(--bg)}
+.inb-row.nw em{color:#fff;background:var(--acc)}.inb-row.nw .inb-rt small{color:var(--acc);font-weight:600}
+.inb{display:grid;gap:10px;margin-top:12px}
+.inb-i{position:relative;display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:16px;background:var(--fill);overflow:hidden;animation:kqrqin .45s calc(var(--i)*45ms) cubic-bezier(.2,.8,.2,1) both}
+.inb-i.nw::before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:var(--acc)}
+.inb-a{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;color:#fff;font-size:19px;font-weight:700;background:linear-gradient(135deg,var(--acc),var(--acc2))}
+.inb-m{flex:1;min-width:0}.inb-m b{display:block;font-size:16px;line-height:1.25}.inb-m span{display:block;font-size:14px;color:var(--mute)}
+.inb-m q{display:block;margin-top:7px;padding:8px 10px;border-radius:10px;background:var(--bg);font-size:14px;line-height:1.4}
+.inb-m small{display:block;margin-top:6px;font-size:12px;color:var(--mute)}
+.inb-ok{display:inline-block;margin-top:6px;padding:3px 8px;border-radius:8px;font-style:normal;font-size:12px;font-weight:600;color:#2fb36a;background:color-mix(in srgb,#2fb36a 14%,transparent)}
+.inb-x{display:flex;flex-direction:column;gap:6px}
+.inb-x button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--acc);transition:transform .2s cubic-bezier(.34,1.6,.4,1)}
+.inb-x button:active{transform:scale(.88)}.inb-x svg{width:18px;height:18px}.inb-dn{color:#2fb36a!important}
 body.vis #addBtn,body.vis .adm,body.vis #drop{display:none!important}
 .vx{text-align:center;padding:6px 0 4px}
 .vx-b{width:64px;height:64px;margin:4px auto 14px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--acc),#ff6b8a);box-shadow:0 10px 28px -8px var(--acc);animation:kqvx 3.2s ease-in-out infinite}
@@ -1470,6 +1517,7 @@ dialog.geo.full .gm-seg button.on{background:color-mix(in srgb,var(--bg) 90%,tra
   <div class="sortrow"><button id="selBtn">Seleccionar</button><button id="sortBtn"></button></div>
   <div class="alvw" id="alVw" hidden role="group" aria-label="Vista de álbumes"><i></i><button data-v="0" aria-label="Cuadrícula"></button><button data-v="1" aria-label="Estantería"></button><button data-v="2" aria-label="Línea del tiempo"></button></div>
   <ul id="list"></ul>
+  <button id="rqCard" class="rq-card" type="button" hidden><span class="rq-ic"><svg viewBox="0 0 24 24" class="s"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span><span class="rq-tx"><b>¿Falta alguna canción?</b><small>Pídela y quien administra la música la puede publicar</small></span><svg viewBox="0 0 24 24" class="s rq-ch"><path d="M9 6l6 6-6 6"/></svg></button>
   <footer><div id="info"></div><button id="rmAll" hidden>Quitar todas las descargas</button>
     <div id="mixTools" hidden><button id="mixNew">Renovar mix</button></div>
     <div id="arTools" hidden><button id="arDel">Eliminar artista</button></div>
@@ -1576,12 +1624,14 @@ dialog.geo.full .gm-seg button.on{background:color-mix(in srgb,var(--bg) 90%,tra
   <div class="act"><button class="pill" id="arCancel">Cancelar</button><button class="pill pri" id="arSave" disabled>Agregar</button></div></dialog>
 <datalist id="arList"></datalist>
 
+<dialog id="dRq" class="glass rq"><div class="rq-hero" aria-hidden="true"><i>♪</i><i>♫</i><i>♪</i><div class="rq-disc"><svg viewBox="0 0 24 24" class="s"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></div><div class="rq-ok"><svg viewBox="0 0 24 24" class="s"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div><h3>Pide una canción</h3><p>Dinos qué te gustaría escuchar. Quien administra la música lo verá y la podrá publicar.</p><label for="rqT">Canción</label><input type="text" id="rqT" maxlength="80" autocomplete="off"><label for="rqA">Artista</label><input type="text" id="rqA" maxlength="80" autocomplete="off"><label for="rqN">Tu nombre (opcional)</label><input type="text" id="rqN" maxlength="40" autocomplete="name"><label for="rqM">Mensaje (opcional)</label><textarea id="rqM" maxlength="200" rows="2"></textarea><div id="rqMine"></div><div class="act"><button class="pill" id="rqCancel" type="button">Cancelar</button><button class="pill pri" id="rqSend" type="button">Enviar pedido</button></div></dialog>
+<dialog id="dInb" class="glass"><h3>Pedidos</h3><p id="inbSub"></p><div class="inb" id="inbList"></div><div class="act"><button class="pill" id="inbClose" type="button">Cerrar</button></div></dialog>
 <dialog id="dEdit" class="glass"><h3>Editar canción</h3>
   <div class="urow" style="border:0"><div class="cv" id="ecv"></div><div class="f"><input type="text" id="et" placeholder="Nombre"><input type="text" id="ea" placeholder="Artista" list="arList"><small>Toca la portada para cambiarla</small></div></div>
   <div class="act"><button class="pill bad" id="eDel">Eliminar de la nube</button><button class="pill" id="eCancel">Cancelar</button><button class="pill pri" id="eSave">Guardar</button></div></dialog>
 
-<dialog id="dCfg" class="glass"><div id="cVis" class="vx" hidden><div class="vx-b"><svg viewBox="0 0 24 24" class="s"><path d="M3 18v-6a9 9 0 0118 0v6"/><path d="M21 19a2 2 0 01-2 2h-1v-6h3zM3 19a2 2 0 002 2h1v-6H3z"/></svg></div><h3>Estás escuchando</h3><p>La música de este sitio la publica quien lo administra. Tú puedes escucharla, descargarla para oírla sin internet y guardar tus favoritas y playlists en este dispositivo.</p><button class="lnk" id="cAdmBtn" type="button">Soy quien administra</button></div>
-  <div id="cAdm"><h3>Conectar con Backblaze</h3><p>Usa una clave con permiso de lectura y escritura.</p>
+<dialog id="dCfg" class="glass"><div id="cVis" class="vx" hidden><div class="vx-b"><svg viewBox="0 0 24 24" class="s"><path d="M3 18v-6a9 9 0 0118 0v6"/><path d="M21 19a2 2 0 01-2 2h-1v-6h3zM3 19a2 2 0 002 2h1v-6H3z"/></svg></div><h3>Estás escuchando</h3><p>La música de este sitio la publica quien lo administra. Tú puedes escucharla, descargarla para oírla sin internet y guardar tus favoritas y playlists en este dispositivo.</p><button class="pill pri rq-cb" id="cRq" type="button" hidden>Pedir una canción</button><button class="lnk" id="cAdmBtn" type="button">Soy quien administra</button></div>
+  <div id="cAdm"><button id="inbRow" class="inb-row" type="button" hidden><span class="inb-ic"><svg viewBox="0 0 24 24" class="s"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/></svg></span><span class="inb-rt"><b>Pedidos de visitantes</b><small id="inbRowS"></small></span><em id="inbN"></em></button><h3>Conectar con Backblaze</h3><p>Usa una clave con permiso de lectura y escritura.</p>
   <label for="f1">Endpoint (ej: s3.us-west-004.backblazeb2.com)</label><input type="text" id="f1" autocapitalize="off" autocorrect="off">
   <label for="f2">Nombre del bucket</label><input type="text" id="f2" autocapitalize="off" autocorrect="off">
   <label for="f3">keyID</label><input type="text" id="f3" autocapitalize="off" autocorrect="off">
@@ -1614,8 +1664,8 @@ dialog.geo.full .gm-seg button.on{background:color-mix(in srgb,var(--bg) 90%,tra
   <label class="row-ck"><input type="checkbox" id="rOn"> Recordatorios cariñosos</label>
   <div id="stor"></div>
   <button class="pill adm" id="dupBtn" type="button" style="margin-top:12px">Buscar canciones repetidas</button>
-  <div class="adm vsec" id="visSec"><h4 class="sh" style="margin:22px 0 0">Visitantes</h4><p class="xfh">Comparte tu música para que otras personas solo puedan escucharla. Nadie más podrá subir, editar ni borrar canciones.</p><div class="vst"><p><i>1</i><span>En Backblaze entra a <b>Application Keys</b> → <b>Add a New Application Key</b>. Elige solo tu bucket y en <b>Type of Access</b> marca <b>Read Only</b>.</span></p><p><i>2</i><span>Pega aquí esa clave de solo lectura. Con ella se puede escuchar, pero nunca subir ni borrar.</span></p></div><label for="vk1">keyID de solo lectura</label><input type="text" id="vk1" autocapitalize="off" autocorrect="off"><label for="vk2">applicationKey de solo lectura</label><input type="text" id="vk2" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="vst"><p><i>3</i><span>Comparte el enlace, o copia <b>public.json</b> y pégalo en el repositorio para que el sitio abra así para todos.</span></p></div><div class="vbt"><button class="pill" id="visLink" type="button">Copiar enlace</button><button class="pill" id="visJson" type="button">Copiar public.json</button></div><p class="vin" id="visInfo" hidden></p></div>
-  <p style="margin:16px 0 0;font-size:12px">Versión 32 · Hecho con <b class="heart" style="font-weight:400">♥</b></p>
+  <div class="adm vsec" id="visSec"><h4 class="sh" style="margin:22px 0 0">Visitantes</h4><p class="xfh">Comparte tu música para que otras personas solo puedan escucharla. Nadie más podrá subir, editar ni borrar canciones.</p><div class="vst"><p><i>1</i><span>En Backblaze entra a <b>Application Keys</b> → <b>Add a New Application Key</b>. Elige solo tu bucket y en <b>Type of Access</b> marca <b>Read Only</b>.</span></p><p><i>2</i><span>Pega aquí esa clave de solo lectura. Con ella se puede escuchar, pero nunca subir ni borrar.</span></p></div><label for="vk1">keyID de solo lectura</label><input type="text" id="vk1" autocapitalize="off" autocorrect="off"><label for="vk2">applicationKey de solo lectura</label><input type="text" id="vk2" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="vst"><p><i>3</i><span>Opcional, para recibir pedidos: crea otra clave con <b>Solo escritura</b> y en <b>Prefijo del nombre del archivo</b> escribe <b>pedidos/</b>. Pégala aquí.</span></p></div><label for="vk3">keyID para pedidos</label><input type="text" id="vk3" autocapitalize="off" autocorrect="off"><label for="vk4">applicationKey para pedidos</label><input type="text" id="vk4" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="vst"><p><i>4</i><span>Comparte el enlace, o copia <b>public.json</b> y pégalo en el repositorio para que el sitio abra así para todos.</span></p></div><div class="vbt"><button class="pill" id="visLink" type="button">Copiar enlace</button><button class="pill" id="visJson" type="button">Copiar public.json</button></div><p class="vin" id="visInfo" hidden></p></div>
+  <p style="margin:16px 0 0;font-size:12px">Versión 33 · Hecho con <b class="heart" style="font-weight:400">♥</b></p>
   <div class="act"><button class="pill" id="cCancel">Cancelar</button><button class="pill pri" id="cSave">Guardar</button></div></dialog>
 
 <script>
@@ -1628,10 +1678,11 @@ const I = {
   more: P('<circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/>'),
   note: P('<path d="M9 17V6l10-2v11M9 17a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0zm10-2a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z" fill="none" stroke="currentColor" stroke-width="1.8"/>')
 };
-{ const q = new URLSearchParams(location.search).get('v'); if (q) { try { const [endpoint, bucket, id, secret] = decodeURIComponent(escape(atob(q.replace(/-/g, '+').replace(/_/g, '/')))).split('|'); if (endpoint && bucket) localStorage.setItem('b2pub', JSON.stringify({ endpoint, bucket, id: id || '', secret: secret || '' })); } catch {} history.replaceState(null, '', location.pathname + location.hash); } }
-const pubCfg = () => { const p = JSON.parse(localStorage.getItem('b2pub') || 'null'); return p && p.endpoint && p.bucket ? { endpoint: p.endpoint, bucket: p.bucket, id: p.id || '', secret: p.secret || '', pub: true } : null; };
+{ const q = new URLSearchParams(location.search).get('v'); if (q) { try { const [endpoint, bucket, id, secret, rid, rsec] = decodeURIComponent(escape(atob(q.replace(/-/g, '+').replace(/_/g, '/')))).split('|'); if (endpoint && bucket) localStorage.setItem('b2pub', JSON.stringify({ endpoint, bucket, id: id || '', secret: secret || '', rid: rid || '', rsec: rsec || '' })); } catch {} history.replaceState(null, '', location.pathname + location.hash); } }
+const pubCfg = () => { const p = JSON.parse(localStorage.getItem('b2pub') || 'null'); return p && p.endpoint && p.bucket ? { endpoint: p.endpoint, bucket: p.bucket, id: p.id || '', secret: p.secret || '', rid: p.rid || '', rsec: p.rsec || '', pub: true } : null; };
 let cfg = JSON.parse(localStorage.getItem('b2') || 'null') || pubCfg();
 const RO = 'solo-lectura', roMsg = 'Solo quien administra la música puede cambiar esto', VIS = () => !!(cfg && cfg.pub);
+const reqOn = () => !!(VIS() && cfg.rid && cfg.rsec), RQP = 'pedidos/';
 const errMsg = (e, d) => e && e.message === RO ? roMsg : d;
 const setVis = () => document.body.classList.toggle('vis', VIS());
 const cleanHost = h => String(h || '').trim().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
@@ -1639,7 +1690,7 @@ const pubUrl = (c, key) => `https://${c.endpoint}/${c.bucket}${key ? '/' + key.s
 async function pubFetch() {
   try {
     const r = await fetch('public.json', { cache: 'no-store' }); const j = r.ok ? await r.json() : null;
-    if (j && j.endpoint && j.bucket) { const was = localStorage.getItem('b2pub'), nw = JSON.stringify({ endpoint: cleanHost(j.endpoint), bucket: String(j.bucket).trim(), id: String(j.keyID || '').trim(), secret: String(j.applicationKey || '').trim() }); localStorage.setItem('b2pub', nw); return was !== nw; }
+    if (j && j.endpoint && j.bucket) { const was = localStorage.getItem('b2pub'), nw = JSON.stringify({ endpoint: cleanHost(j.endpoint), bucket: String(j.bucket).trim(), id: String(j.keyID || '').trim(), secret: String(j.applicationKey || '').trim(), rid: String(j.reqKeyID || '').trim(), rsec: String(j.reqKey || '').trim() }); localStorage.setItem('b2pub', nw); return was !== nw; }
   } catch {}
   return false;
 }
@@ -1782,7 +1833,7 @@ async function cargar() {
   const files = await tx('f', 'readonly', s => s.getAll());
   dl = new Map(files.map(f => [f.id, f.blob.size]));
   files.forEach(f => { if (!songs.find(s => s.id === f.id)) songs.push({ id: f.id, title: f.title, artist: f.artist, size: f.blob.size, cover: false }); });
-  setVis(); pintar(err); cloudLoad(); if (!VIS()) purgeTrash(); setTimeout(autoSync, 3500); if (!VIS()) setTimeout(scanAlbums, 4500); setTimeout(checkAch, 1500);
+  setVis(); pintar(err); cloudLoad(); inbLoad(); if (!VIS()) purgeTrash(); setTimeout(autoSync, 3500); if (!VIS()) setTimeout(scanAlbums, 4500); setTimeout(checkAch, 1500);
 }
 function pintar(err) {
   const an = enter; enter = false; const dx = dirX; dirX = 0;
@@ -1927,10 +1978,12 @@ function pintar(err) {
     const e = document.createElement('div'); e.className = 'empty';
     e.innerHTML = ea(!cfg ? 'lib' : tab === 'pl' && !t ? 'pl' : tab === 'dl' ? 'dl' : t ? 'search' : 'lib') + (!cfg ? '<h3>Conecta tu nube</h3><p>Toca el ajuste de arriba para enlazar tu bucket de Backblaze.</p>'
       : tab === 'pl' && !t ? (isPub(openPl) ? '<h3>Playlist vacía</h3><p>Aún no tiene canciones publicadas.</p>' : '<h3>Playlist vacía</h3><p>Agrega canciones para empezar a escucharla.</p><button class="pill pri" id="emptyBtn">Añadir canciones</button>') : tab === 'dl' ? '<h3>Nada descargado</h3><p>Toca la nubecita junto a una canción para escucharla sin internet.</p>'
-      : t ? '<h3>Sin resultados</h3><p>Prueba con otro nombre o artista.</p>'
-      : VIS() ? '<h3>Pronto habrá música</h3><p>Aún no se ha publicado ninguna canción. Vuelve en un rato.</p>' : '<h3>Tu música, aquí</h3><p>Sube tus primeras canciones desde la laptop y sonarán en todos lados.</p><button class="pill pri" id="emptyBtn">Subir canciones</button>');
+      : t ? '<h3>Sin resultados</h3><p>Prueba con otro nombre o artista.</p>' + (reqOn() ? '<button class="pill pri" id="rqEmpty">Pedir esta canción</button>' : '')
+      : VIS() ? '<h3>Pronto habrá música</h3><p>Aún no se ha publicado ninguna canción. Vuelve en un rato.</p>' + (reqOn() ? '<button class="pill pri" id="rqEmpty">Pedir una canción</button>' : '') : '<h3>Tu música, aquí</h3><p>Sube tus primeras canciones desde la laptop y sonarán en todos lados.</p><button class="pill pri" id="emptyBtn">Subir canciones</button>');
     L.appendChild(e); const b = $('emptyBtn'); if (b) b.onclick = () => tab === 'pl' ? openPick() : $('addBtn').click();
+    const rb = $('rqEmpty'); if (rb) rb.onclick = () => openRq(t ? $('q').value.trim() : '');
   }
+  $('rqCard').hidden = !(reqOn() && tab === 'all' && !t && view.length);
   view.forEach((s, i) => {
     const li = document.createElement('li'); li.className = (curId === s.id ? 'cur ' : '') + (an ? 'in' : ''); li.style.setProperty('--i', Math.min(i, 12)); li.style.setProperty('--dx', dx + 'px');
     const has = dl.has(s.id);
@@ -4216,7 +4269,7 @@ np.addEventListener('touchend', e => {
 function skeleton() { $('list').innerHTML = '<li class="sk"><div class="cv"></div><div class="m"><div class="bar" style="width:55%"></div><div class="bar" style="width:32%"></div></div></li>'.repeat(7); }
 // ---------- Ajustes e interfaz ----------
 function abrir() {
-  const v = VIS(); $('cVis').hidden = !v; $('cAdm').hidden = v; $('visInfo').hidden = true; { const k = JSON.parse(localStorage.getItem('visKey') || '{}'); $('vk1').value = k.id || ''; $('vk2').value = k.secret || ''; }
+  const v = VIS(); $('cVis').hidden = !v; $('cAdm').hidden = v; $('visInfo').hidden = true; { const k = JSON.parse(localStorage.getItem('visKey') || '{}'); $('vk1').value = k.id || ''; $('vk2').value = k.secret || ''; $('vk3').value = k.rid || ''; $('vk4').value = k.rsec || ''; $('cRq').hidden = !reqOn(); $('inbRow').hidden = VIS() || !inb.length; if (!v) inbLoad(); }
   $('f1').value = cfg?.endpoint || ''; $('f2').value = cfg?.bucket || ''; $('f3').value = cfg?.id || ''; $('f4').value = cfg?.secret || ''; $('f5').checked = localStorage.getItem('calm') === '1'; renderStorage(); fillAuto(); drawThemes();
   $('dCfg').showModal();
 }
@@ -4228,17 +4281,27 @@ $('cSave').onclick = () => {
   cfg = n; localStorage.setItem('b2', JSON.stringify(cfg)); setVis(); $('dCfg').close(); cargar();
 };
 $('cAdmBtn').onclick = () => { $('cVis').hidden = true; const a = $('cAdm'); a.hidden = false; if (!calm()) a.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)' }); $('f3').focus(); };
-const visKey = () => ({ id: $('vk1').value.trim(), secret: $('vk2').value.trim() });
+const visKey = () => ({ id: $('vk1').value.trim(), secret: $('vk2').value.trim(), rid: $('vk3').value.trim(), rsec: $('vk4').value.trim() });
 async function visCheck() {
   const info = $('visInfo'), k = visKey(); info.hidden = false; info.className = 'vin'; info.textContent = 'Comprobando…';
   if (!!k.id !== !!k.secret) { info.className = 'vin bad'; info.textContent = 'Pega el keyID y el applicationKey de la clave de solo lectura.'; return null; }
+  if (!!k.rid !== !!k.rsec) { info.className = 'vin bad'; info.textContent = 'Pega el keyID y el applicationKey de la clave para pedidos.'; return null; }
   localStorage.setItem('visKey', JSON.stringify(k));
-  const c = { endpoint: cfg.endpoint, bucket: cfg.bucket, id: k.id, secret: k.secret, pub: true };
+  const c = { endpoint: cfg.endpoint, bucket: cfg.bucket, id: k.id, secret: k.secret, rid: k.rid, rsec: k.rsec, pub: true };
   let ok = false; try { const r = await fetch(await presign('GET', 'library.json', {}, 600, c), { cache: 'no-store' }); ok = r.ok; } catch {}
   if (!ok) { info.className = 'vin bad'; info.textContent = k.id ? 'Esa clave no puede leer tu bucket. Revisa que sea de este bucket y que la copiaste completa.' : 'Pega una clave de solo lectura (o haz público tu bucket) para que los visitantes puedan escuchar.'; return null; }
   if (k.id) {
     let w = false; try { const r = await fetch(await presign('PUT', 'visit-check.txt', {}, 600, { ...c, pub: false }), { method: 'PUT', body: 'x' }); w = r.ok; } catch {}
     if (w) { fetch(await presign('DELETE', 'visit-check.txt', {}, 600, { ...c, pub: false }), { method: 'DELETE' }).catch(() => {}); info.className = 'vin bad'; info.textContent = 'Cuidado: esa clave también puede escribir. Crea una nueva con Type of Access en Read Only.'; return null; }
+  }
+  if (k.rid) {
+    const rc = { endpoint: c.endpoint, bucket: c.bucket, id: k.rid, secret: k.rsec }, tk = RQP + 'prueba-' + Date.now().toString(36) + '.json';
+    let okw = false, out = false;
+    try { okw = (await fetch(await presign('PUT', tk, {}, 600, rc), { method: 'PUT', body: '{}' })).ok; } catch {}
+    if (okw) del(tk).catch(() => {});
+    try { out = (await fetch(await presign('PUT', 'visit-check.txt', {}, 600, rc), { method: 'PUT', body: 'x' })).ok; } catch {}
+    if (out) { del('visit-check.txt').catch(() => {}); info.className = 'vin bad'; info.textContent = 'Cuidado: la clave para pedidos puede escribir en todo el bucket. Créala con el prefijo pedidos/.'; return null; }
+    if (!okw) { info.className = 'vin bad'; info.textContent = 'La clave para pedidos no puede guardar en pedidos/. Revisa que sea de Solo escritura con ese prefijo.'; return null; }
   }
   return c;
 }
@@ -4247,7 +4310,7 @@ $('visLink').onclick = async () => {
   if (!cfg || cfg.pub) return; const b = $('visLink'); b.disabled = true;
   const c = await visCheck();
   if (c) {
-    const link = location.origin + location.pathname + '?v=' + btoa(unescape(encodeURIComponent([c.endpoint, c.bucket, c.id, c.secret].join('|')))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    const link = location.origin + location.pathname + '?v=' + btoa(unescape(encodeURIComponent([c.endpoint, c.bucket, c.id, c.secret, c.rid, c.rsec].join('|')))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     $('visInfo').className = 'vin ok'; $('visInfo').textContent = 'Todo listo: los visitantes pueden escuchar y no pueden cambiar nada. ' + (await copyTxt(link) ? 'Enlace copiado.' : link);
   }
   b.disabled = false;
@@ -4256,11 +4319,93 @@ $('visJson').onclick = async () => {
   if (!cfg || cfg.pub) return; const b = $('visJson'); b.disabled = true;
   const c = await visCheck();
   if (c) {
-    const j = JSON.stringify({ endpoint: c.endpoint, bucket: c.bucket, keyID: c.id, applicationKey: c.secret }, null, 2);
+    const j = JSON.stringify({ endpoint: c.endpoint, bucket: c.bucket, keyID: c.id, applicationKey: c.secret, ...(c.rid ? { reqKeyID: c.rid, reqKey: c.rsec } : {}) }, null, 2);
     $('visInfo').className = 'vin ok'; $('visInfo').textContent = (await copyTxt(j) ? 'Copiado. En GitHub abre public.json, toca el lápiz, reemplaza todo y guarda: ' : 'Pega esto en public.json: ') + j;
   }
   b.disabled = false;
 };
+let rqMineL = JSON.parse(localStorage.getItem('rqMine') || '[]'), inb = [];
+const rqHas = r => songs.find(s => norm(s.title) === norm(r.t) && (!r.a || !norm(s.artist || '') || norm(s.artist || '').includes(norm(r.a).split(' ')[0])));
+function rqMineDraw() {
+  const box = $('rqMine'), L = rqMineL.slice(-4).reverse(); box.innerHTML = '';
+  if (!L.length) return;
+  box.innerHTML = '<h4>Tus pedidos</h4>';
+  L.forEach((r, i) => {
+    const x = rqHas(r), d = document.createElement(x ? 'button' : 'div'); d.className = 'rq-me' + (x ? ' ok' : ''); d.style.setProperty('--i', i);
+    d.innerHTML = '<span class="rq-mt"><b></b><small></small></span><em></em>';
+    d.querySelector('b').textContent = r.t; d.querySelector('small').textContent = (r.a ? r.a + ' · ' : '') + ago(Date.now() - r.at);
+    d.querySelector('em').textContent = x ? 'Ya está ▸' : 'Pendiente';
+    if (x) { d.type = 'button'; d.onclick = () => { $('dRq').close(); queue = [x, ...songs.filter(z => z.id !== x.id)]; reproducir(0); }; }
+    box.appendChild(d);
+  });
+}
+function openRq(t = '') {
+  if (!reqOn()) return;
+  const D = $('dRq'); D.classList.remove('sent'); $('rqT').value = t; $('rqA').value = ''; $('rqM').value = ''; $('rqN').value = localStorage.getItem('rqName') || '';
+  rqMineDraw(); if ($('dCfg').open) $('dCfg').close(); D.showModal();
+}
+$('rqCard').onclick = () => openRq(); $('cRq').onclick = () => openRq(); $('rqCancel').onclick = () => $('dRq').close();
+$('rqSend').onclick = async () => {
+  const T = $('rqT'), t = T.value.trim(), a = $('rqA').value.trim();
+  if (!t) { T.focus(); if (!calm()) T.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 280 }); return; }
+  const have = rqHas({ t, a }); if (have) { $('dRq').close(); $('q').value = have.title; tab = 'all'; pintar(); return toast('¡Esa canción ya está en la biblioteca!'); }
+  if (rqMineL.filter(r => r.at > Date.now() - 864e5).length >= 8) return toast('Ya enviaste varios pedidos hoy. Intenta mañana.');
+  if (!navigator.onLine) return toast('Necesitas conexión para enviar el pedido');
+  const b = $('rqSend'), n = $('rqN').value.trim(); b.disabled = true; localStorage.setItem('rqName', n);
+  const r = { t, a, n, m: $('rqM').value.trim(), at: Date.now() }, key = RQP + r.at.toString(36) + '-' + Math.random().toString(36).slice(2, 8) + '.json';
+  try {
+    const res = await fetch(await presign('PUT', key, {}, 600, { endpoint: cfg.endpoint, bucket: cfg.bucket, id: cfg.rid, secret: cfg.rsec }), { method: 'PUT', body: JSON.stringify(r) });
+    if (!res.ok) throw 0;
+    rqMineL.push({ t, a, at: r.at }); rqMineL = rqMineL.slice(-30); localStorage.setItem('rqMine', JSON.stringify(rqMineL));
+    $('dRq').classList.add('sent'); setTimeout(() => { $('dRq').close(); toast('¡Pedido enviado! ♥'); }, calm() ? 200 : 1100);
+  } catch { toast('No se pudo enviar el pedido. Intenta de nuevo.'); }
+  b.disabled = false;
+};
+let inbBusy = false;
+async function inbLoad() {
+  if (!cfg || cfg.pub || !navigator.onLine || inbBusy) return; inbBusy = true;
+  try {
+    const r = await fetch(await presign('GET', '', { 'list-type': '2', prefix: RQP }));
+    if (r.ok) {
+      const x = new DOMParser().parseFromString(await r.text(), 'application/xml');
+      const keys = [...x.getElementsByTagName('Key')].map(k => k.textContent).filter(k => k.endsWith('.json') && !k.startsWith(RQP + 'prueba-')).sort().reverse().slice(0, 80), old = new Map(inb.map(i => [i.k, i]));
+      inb = (await Promise.all(keys.map(async k => old.get(k) || fetch(await presign('GET', k)).then(q => q.ok ? q.json() : null).then(d => d && d.t ? { k, t: String(d.t).slice(0, 80), a: String(d.a || '').slice(0, 80), n: String(d.n || '').slice(0, 40), m: String(d.m || '').slice(0, 200), at: +d.at || 0 } : null).catch(() => null)))).filter(Boolean);
+      inbBadge();
+    }
+  } catch {}
+  inbBusy = false;
+}
+function inbBadge() {
+  const seen = new Set(JSON.parse(localStorage.getItem('inbSeen') || '[]')), nw = inb.filter(i => !seen.has(i.k)).length;
+  $('cfgBtn').classList.toggle('rq', nw > 0); $('inbRow').hidden = VIS() || !inb.length; $('inbRow').classList.toggle('nw', nw > 0);
+  $('inbN').textContent = inb.length; $('inbRowS').textContent = nw ? (nw === 1 ? '1 nuevo' : nw + ' nuevos') : 'Solo tú ves esto';
+}
+function inbDraw() {
+  const L = $('inbList'), seen = new Set(JSON.parse(localStorage.getItem('inbSeen') || '[]')); L.innerHTML = '';
+  $('inbSub').textContent = inb.length ? (inb.length === 1 ? '1 canción pedida' : inb.length + ' canciones pedidas') + '. Solo tú puedes ver esto.' : '';
+  if (!inb.length) { L.innerHTML = emptyH('pl', 'Sin pedidos', 'Cuando alguien pida una canción, aparecerá aquí.'); return; }
+  inb.forEach((r, i) => {
+    const d = document.createElement('div'), x = rqHas(r); d.className = 'inb-i' + (seen.has(r.k) ? '' : ' nw'); d.style.setProperty('--i', Math.min(i, 10));
+    d.innerHTML = '<div class="inb-a"></div><div class="inb-m"><b></b><span></span><q hidden></q><small></small>' + (x ? '<em class="inb-ok">Ya está en tu biblioteca</em>' : '') + '</div><div class="inb-x"><button class="inb-up" aria-label="Subir canción">' + I.mFile + '</button><button class="inb-dn" aria-label="Marcar como hecho"><svg viewBox="0 0 24 24" class="s"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>';
+    d.querySelector('.inb-a').textContent = (r.t[0] || '♪').toUpperCase(); d.querySelector('b').textContent = r.t; d.querySelector('span').textContent = r.a || 'Artista sin especificar';
+    if (r.m) { const q = d.querySelector('q'); q.hidden = false; q.textContent = r.m; }
+    d.querySelector('small').textContent = (r.n ? 'De ' + r.n + ' · ' : '') + ago(Date.now() - r.at);
+    d.querySelector('.inb-up').onclick = () => { $('dInb').close(); $('addBtn').click(); };
+    d.querySelector('.inb-dn').onclick = async () => {
+      try { await del(r.k); } catch { return toast('No se pudo quitar el pedido'); }
+      inb = inb.filter(z => z.k !== r.k); inbBadge();
+      const done = () => { d.remove(); if (!inb.length) inbDraw(); else $('inbSub').textContent = (inb.length === 1 ? '1 canción pedida' : inb.length + ' canciones pedidas') + '. Solo tú puedes ver esto.'; };
+      if (calm()) done(); else d.animate([{ opacity: 1, transform: 'none', maxHeight: d.offsetHeight + 'px' }, { opacity: 0, transform: 'translateX(40px) scale(.96)', maxHeight: '0px', marginTop: '-10px', paddingTop: '0px', paddingBottom: '0px' }], { duration: 340, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }).onfinish = done;
+      toast('Pedido marcado como hecho');
+    };
+    L.appendChild(d);
+  });
+  localStorage.setItem('inbSeen', JSON.stringify(inb.map(i => i.k))); inbBadge();
+}
+$('inbRow').onclick = () => { $('dCfg').close(); inbDraw(); $('dInb').showModal(); };
+$('inbClose').onclick = () => $('dInb').close();
+setInterval(() => { if (!document.hidden) inbLoad(); }, 180000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) inbLoad(); });
 $('q').oninput = () => pintar();
 $('tAll').onclick = () => { dirX = -1; tab = 'all'; openPl = null; openFd = null; openAr = null; openAl = null; enter = true; pintar(); };
 $('tPl').onclick = () => { dirX = tab === 'all' ? 1 : -1; tab = 'pl'; openPl = null; openFd = null; openAr = null; openAl = null; enter = true; pintar(); };
