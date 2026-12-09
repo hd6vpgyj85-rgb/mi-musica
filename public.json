@@ -1,6 +1,6 @@
 {
-  "endpoint": "",
-  "bucket": "",
-  "keyID": "",
-  "applicationKey": ""
+  "endpoint": "s3.us-east-005.backblazeb2.com",
+  "bucket": "musicly",
+  "keyID": "0054f2f3bfe93db0000000002",
+  "applicationKey": "K005PyLKiyJ9nHR/UI8NM3dy7DadIzM"
 }
