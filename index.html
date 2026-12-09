@@ -1316,6 +1316,8 @@ dialog.geo .qtop{flex:none}
 .gm-map{position:relative;flex:none;height:min(44vh,380px);margin-top:12px;border-radius:18px;overflow:hidden;background:#eceef0;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;isolation:isolate}
 @media(prefers-color-scheme:dark){.gm-map{background:#1b1c1f}}
 .gm-map.drag{cursor:grabbing}
+#gtiles{position:absolute;inset:0;filter:saturate(.5) contrast(.9) brightness(1.05)}
+@media(prefers-color-scheme:dark){#gtiles{filter:invert(1) hue-rotate(180deg) saturate(.4) brightness(.88) contrast(.9)}}
 .gm-map img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;opacity:0;transition:opacity .35s;pointer-events:none;z-index:1;-webkit-user-drag:none}
 .gm-map img.ok{opacity:1}
 .gm-map img.bk{z-index:0}
@@ -1455,7 +1457,7 @@ dialog.geo .qtop{flex:none}
   <div class="colact"><button class="pill pri" id="colSave">Guardar imagen</button></div>
 </dialog>
 <dialog id="dGeo" class="glass geo" tabindex="-1"><div class="qtop"><div><h3>Tus lugares</h3><p id="geoSub"></p></div><button id="geoClose" class="qx" aria-label="Cerrar"></button></div>
-  <div class="gm-map" id="gmap" hidden><div id="gtiles"></div><div class="gm-pins" id="gpins"></div><div class="gm-z"><button id="gzIn" aria-label="Acercar"></button><button id="gzOut" aria-label="Alejar"></button><button id="gzFit" aria-label="Ver todos los lugares"></button></div><div class="gm-at">© OpenStreetMap · © CARTO</div></div>
+  <div class="gm-map" id="gmap" hidden><div id="gtiles"></div><div class="gm-pins" id="gpins"></div><div class="gm-z"><button id="gzIn" aria-label="Acercar"></button><button id="gzOut" aria-label="Alejar"></button><button id="gzFit" aria-label="Ver todos los lugares"></button></div><div class="gm-at">© Colaboradores de OpenStreetMap</div></div>
   <div class="seg gm-seg" id="gseg" hidden><button data-g="0" class="on">Lugares</button><button data-g="1">Ciudades</button></div>
   <div id="gbody"></div>
 </dialog>
@@ -1542,7 +1544,7 @@ dialog.geo .qtop{flex:none}
   <label class="row-ck"><input type="checkbox" id="rOn"> Recordatorios cariñosos</label>
   <div id="stor"></div>
   <button class="pill" id="dupBtn" type="button" style="margin-top:12px">Buscar canciones repetidas</button>
-  <p style="margin:16px 0 0;font-size:12px">Versión 27 · Hecho con <b class="heart" style="font-weight:400">♥</b></p>
+  <p style="margin:16px 0 0;font-size:12px">Versión 28 · Hecho con <b class="heart" style="font-weight:400">♥</b></p>
   <div class="act"><button class="pill" id="cCancel">Cancelar</button><button class="pill pri" id="cSave">Guardar</button></div></dialog>
 
 <script>
@@ -5162,10 +5164,10 @@ function geoCities() {
 const GM = { z: 3, x: .5, y: .45, tiles: new Map(), pins: new Map(), pz: null, sel: null, fresh: false, vx: 0, vy: 0, mode: 0, raf: 0 };
 const gmX = lon => (lon + 180) / 360, gmY = lat => { const s = Math.sin(Math.max(-85, Math.min(85, lat)) * Math.PI / 180); return .5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI); };
 function gmLevel(zi, cls, W, H, ox, oy, used) {
-  const s = 2 ** (GM.z - zi), ts = 256 * s, n = 2 ** zi, dark = matchMedia('(prefers-color-scheme: dark)').matches; let ok = true;
+  const s = 2 ** (GM.z - zi), ts = 256 * s, n = 2 ** zi, dark = false; let ok = true;
   for (let tx = Math.floor(ox / ts); tx <= Math.floor((ox + W) / ts); tx++) for (let ty = Math.max(0, Math.floor(oy / ts)); ty <= Math.min(n - 1, Math.floor((oy + H) / ts)); ty++) {
     const xx = ((tx % n) + n) % n, key = `${dark ? 'd' : 'l'}/${zi}/${tx}/${ty}`; let im = GM.tiles.get(key);
-    if (!im) { im = new Image(); im.alt = ''; im.decoding = 'async'; im.draggable = false; im.onload = () => { im._ok = 1; im.classList.add('ok'); gmQ(); }; im.onerror = () => { im._ok = 1; gmQ(); }; im.src = `https://${'abcd'[(xx + ty) % 4]}.basemaps.cartocdn.com/${dark ? 'dark_all' : 'light_all'}/${zi}/${xx}/${ty}@2x.png`; GM.tiles.set(key, im); $('gtiles').appendChild(im); }
+    if (!im) { im = new Image(); im.alt = ''; im.decoding = 'async'; im.draggable = false; im.onload = () => { im._ok = 1; im.classList.add('ok'); gmQ(); }; im.onerror = () => { im._ok = 1; gmQ(); }; im.src = `https://tile.openstreetmap.org/${zi}/${xx}/${ty}.png`; GM.tiles.set(key, im); $('gtiles').appendChild(im); }
     im.className = (im._ok ? 'ok ' : '') + cls; im.style.width = im.style.height = (ts + .6).toFixed(2) + 'px'; im.style.transform = `translate(${(tx * ts - ox).toFixed(1)}px,${(ty * ts - oy).toFixed(1)}px)`;
     used.add(key); if (!im._ok) ok = false;
   }
@@ -5175,7 +5177,7 @@ function gmQ() { if (!GM.raf) GM.raf = requestAnimationFrame(() => { GM.raf = 0;
 function gmDraw() {
   const el = $('gmap'); if (!$('dGeo').open || el.hidden) return; const W = el.clientWidth, H = el.clientHeight; if (!W) return;
   GM.z = Math.max(2, Math.min(17.5, GM.z)); GM.y = Math.max(0, Math.min(1, GM.y));
-  const WS = 256 * 2 ** GM.z, ox = GM.x * WS - W / 2, oy = GM.y * WS - H / 2, zi = Math.max(1, Math.min(18, Math.round(GM.z))), used = new Set();
+  const WS = 256 * 2 ** GM.z, ox = GM.x * WS - W / 2, oy = GM.y * WS - H / 2, zi = Math.max(1, Math.min(19, Math.round(GM.z) + (devicePixelRatio > 1.4 ? 1 : 0))), used = new Set();
   const ok = gmLevel(zi, '', W, H, ox, oy, used);
   if (ok) GM.pz = zi; else if (GM.pz != null && GM.pz !== zi && Math.abs(GM.pz - zi) <= 3) gmLevel(GM.pz, 'bk', W, H, ox, oy, used);
   GM.tiles.forEach((im, k) => { if (!used.has(k)) { im.remove(); GM.tiles.delete(k); } });
