@@ -1318,9 +1318,53 @@ dialog.geo .qtop{flex:none}
 .gm-map.drag{cursor:grabbing}
 #gtiles{position:absolute;inset:0;filter:saturate(.5) contrast(.9) brightness(1.05)}
 @media(prefers-color-scheme:dark){#gtiles{filter:invert(1) hue-rotate(180deg) saturate(.4) brightness(.88) contrast(.9)}}
-.gm-map img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;opacity:0;transition:opacity .35s;pointer-events:none;z-index:1;-webkit-user-drag:none}
-.gm-map img.ok{opacity:1}
-.gm-map img.bk{z-index:0}
+.gm-map .gmt{position:absolute;left:0;top:0;transform-origin:0 0;opacity:0;transition:opacity .35s;pointer-events:none;z-index:1}
+.gm-map .gmt.ok{opacity:1}
+.gm-map .gmt.bk{z-index:0}
+.gm-map .gmt img{position:absolute;inset:0;width:100%;height:100%;max-width:none;-webkit-user-drag:none}
+#gtiles.sat{filter:none!important}
+.gm-sheet,.gm-sh{display:contents}
+.gm-hd,.gm-q,.gm-map .gm-zf{display:none}
+dialog.geo .qtop{order:0}.gm-map{order:1}.gm-q{order:2}.gm-seg{order:3}#gbody{order:4}
+.gm-z button svg:not(.s){fill:currentColor}
+.gm-z button.busy svg{animation:kqbreath .8s ease-in-out infinite}
+.gm-z button.on{color:#0a84ff}
+.gm-me{position:absolute;left:0;top:0;z-index:2;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#0a84ff;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3);pointer-events:none}
+.gm-me::before{content:"";position:absolute;inset:-16px;border-radius:50%;background:rgba(10,132,255,.28);animation:kqpul 2.2s ease-out infinite}
+.gm-scl{position:absolute;left:12px;top:12px;z-index:5;display:flex;flex-direction:column;gap:3px;opacity:0;transition:opacity .45s;pointer-events:none}
+.gm-scl.on{opacity:1}
+.gm-scl i{display:block;width:var(--w,60px);height:6px;border:2px solid var(--ink);border-top:0;border-radius:0 0 2px 2px;transition:width .2s}
+.gm-scl span{font-size:11px;font-weight:700;text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 3px var(--bg)}
+.gm-lb{display:none;position:absolute;left:50%;top:calc(100% + 11px);translate:-50% 0;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:700;color:var(--ink);text-shadow:0 0 2px var(--bg),0 0 4px var(--bg),0 0 7px var(--bg);pointer-events:none}
+#gtiles.sat~.gm-pins .gm-lb{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 6px rgba(0,0,0,.6)}
+.gm-pin.on .gm-lb{color:var(--acc)}
+.gm-ly{position:absolute;right:62px;top:10px;z-index:7;padding:14px;border-radius:18px;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);box-shadow:0 12px 34px rgba(0,0,0,.25);transform-origin:top right;animation:kqchip .4s cubic-bezier(.34,1.5,.4,1)}
+.gm-ly b{display:block;font-size:15px;margin-bottom:10px}
+.gm-ly>div{display:flex;gap:10px}
+.gm-ly button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--ink)}
+.gm-ly button.on{color:var(--acc)}
+.gm-ly i{display:block;width:86px;height:62px;border-radius:12px;border:2.5px solid transparent;box-shadow:inset 0 0 0 .5px var(--line)}
+.gm-ly button.on i{border-color:var(--acc)}
+.gm-ly i.std{background:linear-gradient(62deg,transparent 46%,#fff 46% 53%,transparent 53%),linear-gradient(-18deg,transparent 42%,#fff 42% 48%,transparent 48%),radial-gradient(circle at 88% 12%,#b9d6f2 22%,transparent 23%),linear-gradient(#ecefe9,#e3e8e1)}
+.gm-ly i.sat{background:radial-gradient(circle at 72% 30%,#7d9a5f,transparent 42%),radial-gradient(circle at 25% 75%,#8f7d5a,transparent 48%),linear-gradient(62deg,transparent 47%,rgba(255,255,255,.55) 47% 50%,transparent 50%),linear-gradient(135deg,#3d5c38,#2a4651)}
+dialog.geo.full{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border-radius:0;background:transparent;overflow:hidden;animation:none}
+dialog.geo.full .gm-map{position:absolute;inset:0;height:auto;margin:0;border-radius:0}
+dialog.geo.full .gm-zc{display:none}
+dialog.geo.full .gm-zf{display:flex;top:calc(env(safe-area-inset-top) + 12px);right:12px}
+dialog.geo.full .gm-ly{top:calc(env(safe-area-inset-top) + 12px);right:64px}
+dialog.geo.full .gm-scl{top:calc(env(safe-area-inset-top) + 16px);left:16px}
+dialog.geo.full .gm-lb{display:block}
+dialog.geo.full .gm-at{right:auto;left:10px;bottom:calc(var(--gbo,0px) + 8px);transition:bottom .5s cubic-bezier(.2,.9,.25,1)}
+dialog.geo.full .gm-sheet{display:flex;flex-direction:column;position:absolute;left:0;right:0;bottom:0;height:46%;z-index:8;padding:6px 16px 0;border-radius:24px 24px 0 0;background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8);box-shadow:0 -10px 34px rgba(0,0,0,.2);transition:height .5s cubic-bezier(.2,.9,.25,1);animation:kqshup .55s cubic-bezier(.2,.9,.25,1)}
+dialog.geo.full .gm-sheet.drag{transition:none}
+dialog.geo.full .gm-sh{display:block;flex:none;touch-action:none;cursor:grab}
+dialog.geo.full .gm-hd{display:block;width:38px;height:5px;border-radius:3px;background:var(--mute);opacity:.5;margin:0 auto 10px}
+dialog.geo.full .qtop h3{font-size:22px}
+dialog.geo.full .gm-q{display:flex;flex:none;margin:12px 0 0;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+dialog.geo.full .gm-seg{flex:none}
+dialog.geo.full .gm-seg button.on{background:color-mix(in srgb,var(--bg) 90%,transparent)}
+@keyframes kqshup{from{transform:translateY(100%)}}
+@media(min-width:720px){dialog.geo.full .gm-sheet{left:16px;right:auto;top:calc(env(safe-area-inset-top) + 16px);bottom:16px;width:380px;height:auto!important;border-radius:22px;box-shadow:0 12px 40px rgba(0,0,0,.25)}dialog.geo.full .gm-hd{display:none}dialog.geo.full .gm-sh{cursor:default}dialog.geo.full .gm-scl{left:412px}dialog.geo.full .gm-at{left:auto;right:10px;bottom:8px}}
 .gm-pins{position:absolute;inset:0;z-index:3;pointer-events:none}
 .gm-pin{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;z-index:1}
 .gm-pin.on{z-index:4}
@@ -1456,10 +1500,19 @@ dialog.geo .qtop{flex:none}
   <div class="colimg" id="colImg"></div>
   <div class="colact"><button class="pill pri" id="colSave">Guardar imagen</button></div>
 </dialog>
-<dialog id="dGeo" class="glass geo" tabindex="-1"><div class="qtop"><div><h3>Tus lugares</h3><p id="geoSub"></p></div><button id="geoClose" class="qx" aria-label="Cerrar"></button></div>
-  <div class="gm-map" id="gmap" hidden><div id="gtiles"></div><div class="gm-pins" id="gpins"></div><div class="gm-z"><button id="gzIn" aria-label="Acercar"></button><button id="gzOut" aria-label="Alejar"></button><button id="gzFit" aria-label="Ver todos los lugares"></button></div><div class="gm-at">© Colaboradores de OpenStreetMap</div></div>
-  <div class="seg gm-seg" id="gseg" hidden><button data-g="0" class="on">Lugares</button><button data-g="1">Ciudades</button></div>
-  <div id="gbody"></div>
+<dialog id="dGeo" class="glass geo" tabindex="-1">
+  <div class="gm-map" id="gmap" hidden><div id="gtiles"></div><div class="gm-pins" id="gpins"><i class="gm-me" id="gme" hidden></i></div>
+    <div class="gm-z gm-zc"><button id="gzIn" aria-label="Acercar"></button><button id="gzOut" aria-label="Alejar"></button><button id="gzFull" aria-label="Ver en pantalla completa"></button></div>
+    <div class="gm-z gm-zf" id="gzF"><button id="gzMin" aria-label="Salir de pantalla completa"></button><button id="gzLay" aria-label="Tipo de mapa"></button><button id="gzLoc" aria-label="Mi ubicación"></button><button id="gzFit" aria-label="Ver todos los lugares"></button></div>
+    <div class="gm-ly" id="gly" hidden><b>Elegir mapa</b><div><button data-l="0"><i class="std"></i>Estándar</button><button data-l="1"><i class="sat"></i>Satélite</button></div></div>
+    <div class="gm-scl" id="gscl"><i></i><span></span></div>
+    <div class="gm-at" id="gat"></div></div>
+  <div class="gm-sheet" id="gsheet">
+    <div class="gm-sh" id="gsh"><i class="gm-hd"></i><div class="qtop"><div><h3>Tus lugares</h3><p id="geoSub"></p></div><button id="geoClose" class="qx" aria-label="Cerrar"></button></div></div>
+    <label class="search gm-q"><svg class="s" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="gq" type="search" placeholder="Buscar en tus lugares" autocomplete="off"></label>
+    <div class="seg gm-seg" id="gseg" hidden><button data-g="0" class="on">Lugares</button><button data-g="1">Ciudades</button></div>
+    <div id="gbody"></div>
+  </div>
 </dialog>
 <section id="car" hidden aria-label="Modo auto">
   <div id="carBg"></div>
@@ -1544,7 +1597,7 @@ dialog.geo .qtop{flex:none}
   <label class="row-ck"><input type="checkbox" id="rOn"> Recordatorios cariñosos</label>
   <div id="stor"></div>
   <button class="pill" id="dupBtn" type="button" style="margin-top:12px">Buscar canciones repetidas</button>
-  <p style="margin:16px 0 0;font-size:12px">Versión 29 · Hecho con <b class="heart" style="font-weight:400">♥</b></p>
+  <p style="margin:16px 0 0;font-size:12px">Versión 30 · Hecho con <b class="heart" style="font-weight:400">♥</b></p>
   <div class="act"><button class="pill" id="cCancel">Cancelar</button><button class="pill pri" id="cSave">Guardar</button></div></dialog>
 
 <script>
@@ -5181,14 +5234,22 @@ function geoCities() {
   const g = {}; places.forEach(p => { const k = p.city || geoNm(p), o = g[k] || (g[k] = { id: 'c:' + k, name: k, sub: (p.sub || '').split(' · ').slice(-1)[0] || '', pls: [], sec: 0 }); o.pls.push(p); o.sec += p.sec; });
   return Object.values(g).sort((a, b) => b.sec - a.sec);
 }
-const GM = { z: 3, x: .5, y: .45, tiles: new Map(), pins: new Map(), pz: null, sel: null, fresh: false, vx: 0, vy: 0, mode: 0, raf: 0 };
+const GM = { z: 3, x: .5, y: .45, tiles: new Map(), pins: new Map(), pz: null, sel: null, fresh: false, vx: 0, vy: 0, mode: 0, raf: 0, ly: +localStorage.getItem('mapLy') || 0, inb: 0, inl: 0, me: null, lz: null, st: 0 };
+const gmLat = y => Math.atan(Math.sinh(Math.PI * (1 - 2 * y))) * 180 / Math.PI;
+const gmFull = () => $('dGeo').classList.contains('full');
 const gmX = lon => (lon + 180) / 360, gmY = lat => { const s = Math.sin(Math.max(-85, Math.min(85, lat)) * Math.PI / 180); return .5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI); };
 function gmLevel(zi, cls, W, H, ox, oy, used) {
-  const s = 2 ** (GM.z - zi), ts = 256 * s, n = 2 ** zi, dark = false; let ok = true;
+  const s = 2 ** (GM.z - zi), ts = 256 * s, n = 2 ** zi, ly = GM.ly; let ok = true;
   for (let tx = Math.floor(ox / ts); tx <= Math.floor((ox + W) / ts); tx++) for (let ty = Math.max(0, Math.floor(oy / ts)); ty <= Math.min(n - 1, Math.floor((oy + H) / ts)); ty++) {
-    const xx = ((tx % n) + n) % n, key = `${dark ? 'd' : 'l'}/${zi}/${tx}/${ty}`; let im = GM.tiles.get(key);
-    if (!im) { im = new Image(); im.alt = ''; im.decoding = 'async'; im.draggable = false; im.onload = () => { im._ok = 1; im.classList.add('ok'); gmQ(); }; im.onerror = () => { im._ok = 1; gmQ(); }; im.src = `https://tile.openstreetmap.org/${zi}/${xx}/${ty}.png`; GM.tiles.set(key, im); $('gtiles').appendChild(im); }
-    im.className = (im._ok ? 'ok ' : '') + cls; im.style.width = im.style.height = (ts + .6).toFixed(2) + 'px'; im.style.transform = `translate(${(tx * ts - ox).toFixed(1)}px,${(ty * ts - oy).toFixed(1)}px)`;
+    const xx = ((tx % n) + n) % n, key = `${ly}/${zi}/${tx}/${ty}`; let im = GM.tiles.get(key);
+    if (!im) {
+      im = document.createElement('div'); const mk = u => { const a = new Image(); a.alt = ''; a.decoding = 'async'; a.draggable = false; a.src = u; im.appendChild(a); return a; };
+      const a = mk(ly ? `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${zi}/${ty}/${xx}` : `https://tile.openstreetmap.org/${zi}/${xx}/${ty}.png`);
+      a.onload = () => { im._ok = 1; im.classList.add('ok'); gmQ(); }; a.onerror = () => { im._ok = 1; gmQ(); };
+      if (ly) mk(`https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/${zi}/${ty}/${xx}`);
+      GM.tiles.set(key, im); $('gtiles').appendChild(im);
+    }
+    im.className = 'gmt' + (im._ok ? ' ok' : '') + (cls ? ' ' + cls : ''); im.style.width = im.style.height = (ts + .6).toFixed(2) + 'px'; im.style.transform = `translate(${(tx * ts - ox).toFixed(1)}px,${(ty * ts - oy).toFixed(1)}px)`;
     used.add(key); if (!im._ok) ok = false;
   }
   return ok;
@@ -5197,7 +5258,7 @@ function gmQ() { if (!GM.raf) GM.raf = requestAnimationFrame(() => { GM.raf = 0;
 function gmDraw() {
   const el = $('gmap'); if (!$('dGeo').open || el.hidden) return; const W = el.clientWidth, H = el.clientHeight; if (!W) return;
   GM.z = Math.max(2, Math.min(17.5, GM.z)); GM.y = Math.max(0, Math.min(1, GM.y));
-  const WS = 256 * 2 ** GM.z, ox = GM.x * WS - W / 2, oy = GM.y * WS - H / 2, zi = Math.max(1, Math.min(19, Math.round(GM.z) + (devicePixelRatio > 1.4 ? 1 : 0))), used = new Set();
+  const WS = 256 * 2 ** GM.z, ox = GM.x * WS - W / 2, oy = GM.y * WS - H / 2, zi = Math.max(1, Math.min(19, Math.round(GM.z))), used = new Set();
   const ok = gmLevel(zi, '', W, H, ox, oy, used);
   if (ok) GM.pz = zi; else if (GM.pz != null && GM.pz !== zi && Math.abs(GM.pz - zi) <= 3) gmLevel(GM.pz, 'bk', W, H, ox, oy, used);
   GM.tiles.forEach((im, k) => { if (!used.has(k)) { im.remove(); GM.tiles.delete(k); } });
@@ -5212,14 +5273,16 @@ function gmDraw() {
       pin.innerHTML = '<div class="gm-pi"><div class="cv"></div><b hidden></b></div>'; $('gpins').appendChild(pin); GM.pins.set(k, pin); pin._s = '';
       pin.onclick = e => { e.stopPropagation(); const m = pin._m; if (m.length > 1 && GM.z < 15) gmFit(m, true); else geoSel(m.length > 1 ? { grp: true, ...geoGroup(m) } : m[0], true); };
     }
-    pin._m = c.m; const g = geoSongs(c.m)[0], sig = (g ? g[0].id : '') + '|' + c.m.length;
-    if (pin._s !== sig) { pin._s = sig; const cv = pin.querySelector('.cv'); if (g) setCv(cv, g[0]); else { cv.innerHTML = I.note; } const b = pin.querySelector('b'); b.hidden = c.m.length < 2; b.textContent = c.m.length; }
+    pin._m = c.m; const g = geoSongs(c.m)[0], sig = (g ? g[0].id : '') + '|' + c.m.length + '|' + c.m.map(p => p.name).join();
+    if (pin._s !== sig) { pin._s = sig; const cv = pin.querySelector('.cv'); if (g) setCv(cv, g[0]); else { cv.innerHTML = I.note; } const b = pin.querySelector('b'); b.hidden = c.m.length < 2; b.textContent = c.m.length; let lb = pin.querySelector('.gm-lb'); if (!lb) { lb = document.createElement('span'); lb.className = 'gm-lb'; pin.querySelector('.gm-pi').appendChild(lb); } lb.textContent = c.m.length > 1 ? geoGroup(c.m).name : geoNm(lead); }
     pin.style.setProperty('--s', s + 'px'); pin.style.transform = `translate(${c.x.toFixed(1)}px,${c.y.toFixed(1)}px)`;
     const on = !!GM.sel && c.m.some(p => GM.sel.ids.includes(p.id)); pin.classList.toggle('on', on);
     const pul = pin.querySelector('.gm-pul'); if ((on || (i === 0 && !GM.sel)) && !pul) pin.querySelector('.gm-pi').insertAdjacentHTML('afterbegin', '<i class="gm-pul"></i>'); else if (!(on || (i === 0 && !GM.sel)) && pul) pul.remove();
   });
   GM.pins.forEach((pin, k) => { if (!seen.has(k)) { pin.remove(); GM.pins.delete(k); } });
   GM.fresh = false;
+  const me = $('gme'); me.hidden = !GM.me; if (GM.me) { let x = gmX(GM.me.lon) * WS - ox; x -= Math.round((x - W / 2) / WS) * WS; me.style.transform = `translate(${x.toFixed(1)}px,${(gmY(GM.me.lat) * WS - oy).toFixed(1)}px)`; }
+  if (GM.lz == null || Math.abs(GM.lz - GM.z) > .002) { const first = GM.lz == null; GM.lz = GM.z; gmScale(!first); }
 }
 function geoGroup(m) { const c = geoCities().find(c => c.pls.some(p => p.id === m[0].id)); return { id: 'm:' + m.map(p => p.id).join(','), name: c && c.pls.length === m.length ? c.name : geoNm(m[0]) + (m.length > 1 ? ' y alrededores' : ''), sub: (m[0].sub || '').split(' · ').slice(-1)[0] || '', pls: m }; }
 function gmFly(x, y, z, ms = 850) {
@@ -5228,11 +5291,18 @@ function gmFly(x, y, z, ms = 850) {
   const step = t => { const k = Math.min(1, (t - t0) / ms), e = k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2; GM.x = a.x + (x - a.x) * e; GM.y = a.y + (y - a.y) * e; GM.z = a.z + (z - a.z) * e - Math.sin(Math.PI * k) * Math.max(0, hop - dz / 2) * .6; gmDraw(); if (k < 1) GM.anim = requestAnimationFrame(step); };
   GM.anim = requestAnimationFrame(step);
 }
+function gmScale(show) {
+  const el = $('gscl'), mpp = 156543.03392 * Math.cos(gmLat(GM.y) * Math.PI / 180) / 2 ** GM.z, max = 90 * mpp, p = 10 ** Math.floor(Math.log10(max)), n = [5, 2, 1].map(k => k * p).find(v => v <= max) || p;
+  el.style.setProperty('--w', (n / mpp).toFixed(1) + 'px'); el.querySelector('span').textContent = n >= 1000 ? (n / 1000).toLocaleString('es-ES') + ' km' : n + ' m';
+  if (show) { el.classList.add('on'); clearTimeout(GM.st); GM.st = setTimeout(() => el.classList.remove('on'), 1500); }
+}
+function gmAt() { $('gat').textContent = GM.ly ? 'Imágenes © Esri, Maxar, Earthstar Geographics' : '© Colaboradores de OpenStreetMap'; $('gtiles').classList.toggle('sat', GM.ly === 1); $('gly').querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.l === GM.ly)); }
+function gmCen(x, y, z) { const WS = 256 * 2 ** z; return [x - GM.inl / 2 / WS, y + GM.inb / 2 / WS]; }
 function gmFit(list, anim) {
-  const el = $('gmap'), W = el.clientWidth || 340, H = el.clientHeight || 300; if (!list.length) return;
+  const el = $('gmap'), W = (el.clientWidth || 340) - GM.inl, H = (el.clientHeight || 300) - GM.inb; if (!list.length) return;
   const xs = list.map(p => gmX(p.lon)), ys = list.map(p => gmY(p.lat)), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
   const z = list.length === 1 || (x1 - x0 < 1e-6 && y1 - y0 < 1e-6) ? 14 : Math.max(3, Math.min(15, Math.log2(Math.min((W - 150) / ((x1 - x0) * 256 || 1e-9), (H - 160) / ((y1 - y0) * 256 || 1e-9)))));
-  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2 - 26 / (256 * 2 ** z);
+  const [cx, cy] = gmCen((x0 + x1) / 2, (y0 + y1) / 2 - 26 / (256 * 2 ** z), z);
   if (anim) gmFly(cx, cy, z); else { Object.assign(GM, { x: cx, y: cy, z }); gmDraw(); }
 }
 function gmZoomAt(px, py, z, anim) {
@@ -5248,7 +5318,7 @@ function gmZoomAt(px, py, z, anim) {
     A = { z: GM.z, d: ps.length > 1 ? Math.hypot(ps[0][0] - ps[1][0], ps[0][1] - ps[1][1]) : 0, wx: GM.x + (mxp - W / 2) / WS, wy: GM.y + (myp - H / 2) / WS };
   };
   el.addEventListener('pointerdown', e => {
-    if (e.target.closest('.gm-z,.gm-pin')) return; cancelAnimationFrame(GM.anim); el.setPointerCapture(e.pointerId); P.set(e.pointerId, rel(e)); anchor(); moved = 0; hist = []; el.classList.add('drag');
+    if (e.target.closest('.gm-z,.gm-pin,.gm-ly')) return; $('gly').hidden = true; cancelAnimationFrame(GM.anim); el.setPointerCapture(e.pointerId); P.set(e.pointerId, rel(e)); anchor(); moved = 0; hist = []; el.classList.add('drag');
   });
   el.addEventListener('pointermove', e => {
     if (!P.has(e.pointerId)) return; const o = P.get(e.pointerId), n = rel(e); moved += Math.hypot(n[0] - o[0], n[1] - o[1]); P.set(e.pointerId, n);
@@ -5274,11 +5344,52 @@ function gmZoomAt(px, py, z, anim) {
   new ResizeObserver(() => gmQ()).observe(el);
 })();
 $('gzIn').innerHTML = '+'; $('gzOut').innerHTML = '−'; $('gzFit').innerHTML = S('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>');
+$('gzFull').innerHTML = S('<path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/>'); $('gzMin').innerHTML = S('<path d="M4 14h6v6M20 10h-6V4M10 14l-6.5 6.5M14 10l6.5-6.5"/>');
+$('gzLay').innerHTML = S('<path d="M12 4l8.5 4.5L12 13 3.5 8.5z"/><path d="M3.5 13L12 17.5l8.5-4.5"/>'); $('gzLoc').innerHTML = P('<path d="M20.6 3.4L3.6 10.5l7.1 2.8 2.8 7.1z"/>');
+const GSH = { d: 1 };
+function shH(d) { const sh = $('gsheet'), H = innerHeight, safe = Math.max(0, $('gzF').offsetTop - 12); return [Math.min(H * .4, $('gbody').offsetTop + 8), Math.round(H * .46), H - safe - 14][d]; }
+function shSet(d) {
+  if (!gmFull()) return; GSH.d = d; const dg = $('dGeo'), sh = $('gsheet');
+  if (innerWidth >= 720) { sh.style.height = ''; GM.inb = 0; GM.inl = 396; dg.style.removeProperty('--gbo'); return; }
+  const h = Math.round(shH(d)); sh.style.height = h + 'px'; dg.style.setProperty('--gbo', h + 'px'); GM.inl = 0; GM.inb = Math.min(h, innerHeight * .6);
+}
+function geoFull(on) {
+  const d = $('dGeo'), m = $('gmap'); if (gmFull() === on) return; const r0 = m.getBoundingClientRect(); $('gly').hidden = true;
+  d.classList.toggle('full', on);
+  if (on) { shSet(1); if (!calm() && m.animate) m.animate([{ clipPath: `inset(${r0.top}px ${innerWidth - r0.right}px ${innerHeight - r0.bottom}px ${r0.left}px round 18px)` }, { clipPath: 'inset(0px 0px 0px 0px round 0px)' }], { duration: 560, easing: 'cubic-bezier(.2,.9,.25,1)' }); }
+  else { $('gsheet').style.height = ''; d.style.removeProperty('--gbo'); GM.inb = GM.inl = 0; $('gq').value = ''; if (!GM.sel) geoList(); if (!calm() && d.animate) d.animate([{ transform: 'scale(1.05)', opacity: .4 }, { transform: 'none', opacity: 1 }], { duration: 340, easing: 'cubic-bezier(.2,.9,.25,1)' }); }
+  gmDraw(); requestAnimationFrame(() => gmFit(GM.sel ? places.filter(p => GM.sel.ids.includes(p.id)) : places.filter(p => p.sec > 0), true));
+}
+$('gzFull').onclick = () => geoFull(true); $('gzMin').onclick = () => geoFull(false);
+$('gzLay').onclick = () => { const g = $('gly'); g.hidden = !g.hidden; gmAt(); };
+$('gly').onclick = e => { const b = e.target.closest('button'); if (!b) return; GM.ly = +b.dataset.l; localStorage.setItem('mapLy', GM.ly); GM.pz = null; gmAt(); gmDraw(); setTimeout(() => { $('gly').hidden = true; }, 260); };
+$('gzLoc').onclick = () => {
+  if (!('geolocation' in navigator)) return toast('Este dispositivo no comparte su ubicación');
+  const b = $('gzLoc'); b.classList.add('busy');
+  navigator.geolocation.getCurrentPosition(p => { b.classList.remove('busy'); b.classList.add('on'); GM.me = { lat: p.coords.latitude, lon: p.coords.longitude }; const z = Math.max(GM.z, 14.5), [cx, cy] = gmCen(gmX(GM.me.lon), gmY(GM.me.lat), z); gmFly(cx, cy, z); },
+    () => { b.classList.remove('busy'); toast('No pudimos obtener tu ubicación'); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+};
+(() => {
+  const h = $('gsh'), sh = $('gsheet'); let y0 = null, h0 = 0, hist = [];
+  h.addEventListener('pointerdown', e => { if (!gmFull() || innerWidth >= 720 || e.target.closest('button')) return; y0 = e.clientY; h0 = sh.offsetHeight; hist = [[performance.now(), e.clientY]]; h.setPointerCapture(e.pointerId); sh.classList.add('drag'); });
+  h.addEventListener('pointermove', e => { if (y0 == null) return; const hh = Math.max(shH(0) * .8, Math.min(shH(2), h0 + y0 - e.clientY)); sh.style.height = hh + 'px'; $('dGeo').style.setProperty('--gbo', hh + 'px'); hist.push([performance.now(), e.clientY]); if (hist.length > 5) hist.shift(); });
+  const up = e => {
+    if (y0 == null) return; sh.classList.remove('drag'); const dy = y0 - e.clientY; y0 = null;
+    if (Math.abs(dy) < 6) { shSet(SH.d === 0 ? 1 : SH.d === 1 ? 2 : 1); return; }
+    const a = hist[0], b = hist[hist.length - 1], v = b[0] > a[0] ? (a[1] - b[1]) / (b[0] - a[0]) : 0, proj = sh.offsetHeight + v * 160;
+    const hs = [0, 1, 2].map(shH); shSet(hs.map((x, i) => [Math.abs(x - proj), i]).sort((p, q) => p[0] - q[0])[0][1]);
+  };
+  h.addEventListener('pointerup', up); h.addEventListener('pointercancel', up);
+})();
+$('gq').addEventListener('focus', () => { if (gmFull() && innerWidth < 720) shSet(2); });
+$('gq').addEventListener('input', () => { if (GM.sel) GM.sel = null; geoList(); gmDraw(); });
+addEventListener('resize', () => { if (gmFull()) shSet(SH.d); });
+gmAt();
 $('gzIn').onclick = () => { const el = $('gmap'); gmZoomAt(el.clientWidth / 2, el.clientHeight / 2, Math.round(GM.z) + 1, true); };
 $('gzOut').onclick = () => { const el = $('gmap'); gmZoomAt(el.clientWidth / 2, el.clientHeight / 2, Math.round(GM.z) - 1, true); };
 $('gzFit').onclick = () => { geoSel(null); gmFit(places, true); };
 $('geoClose').innerHTML = I.x; $('geoClose').onclick = () => $('dGeo').close();
-$('dGeo').addEventListener('close', () => { cancelAnimationFrame(GM.anim); GM.sel = null; });
+$('dGeo').addEventListener('close', () => { cancelAnimationFrame(GM.anim); GM.sel = null; const d = $('dGeo'); d.classList.remove('full'); $('gsheet').style.height = ''; d.style.removeProperty('--gbo'); GM.inb = GM.inl = 0; $('gq').value = ''; $('gly').hidden = true; });
 let geoTab = 0;
 $('gseg').onclick = e => { const b = e.target.closest('button'); if (!b) return; geoTab = +b.dataset.g; GM.sel = null; geoRender(); };
 function openGeo() { $('dGeo').showModal(); GM.sel = null; GM.fresh = true; GM.pins.forEach(p => p.remove()); GM.pins.clear(); geoRender(); }
@@ -5295,8 +5406,10 @@ function geoRender(soft) {
   if (navigator.onLine) places.filter(p => !p.name && (!p.tried || Date.now() - p.tried > 3600000)).slice(0, 3).forEach(geoName);
 }
 function geoList(cs = geoCities()) {
-  const B = $('gbody'), rows = geoTab ? cs.map(c => ({ ...c, n: c.pls.length })) : places.filter(p => p.sec > 0).slice().sort((a, b) => b.sec - a.sec).map(p => ({ id: p.id, name: geoNm(p), sub: p.sub, sec: p.sec, pls: [p], n: Object.keys(p.songs).filter(songOf).length }));
-  const top = rows.length ? rows[0].sec || 1 : 1; B.innerHTML = '';
+  const qn = norm($('gq').value || ''), B = $('gbody');
+  let rows = geoTab ? cs.map(c => ({ ...c, n: c.pls.length })) : places.filter(p => p.sec > 0).slice().sort((a, b) => b.sec - a.sec).map(p => ({ id: p.id, name: geoNm(p), sub: p.sub, sec: p.sec, pls: [p], n: Object.keys(p.songs).filter(songOf).length }));
+  if (qn) rows = rows.filter(r => norm(r.name + ' ' + (r.sub || '') + ' ' + r.pls.map(p => p.city || '').join(' ')).includes(qn));
+  const top = rows.length ? rows[0].sec || 1 : 1; B.innerHTML = qn && !rows.length ? emptyH('search', 'Sin resultados', 'Prueba con otro nombre de lugar.') : '';
   rows.forEach((r, i) => {
     const b = document.createElement('button'); b.className = 'gm-row'; b.style.setProperty('--i', Math.min(i, 12));
     b.innerHTML = `<div class="cv"></div><div class="m"><div class="t"></div><div class="a"></div><i class="gm-bar" style="--w:${Math.max(6, r.sec / top * 100).toFixed(0)}%"></i></div><span class="gm-n">${geoTab ? r.n + (r.n === 1 ? ' lugar' : ' lugares') : r.n + (r.n === 1 ? ' canción' : ' canciones')}</span>`;
@@ -5309,6 +5422,7 @@ function geoList(cs = geoCities()) {
 function geoSel(o, fly) {
   if (!o) { GM.sel = null; gmDraw(); geoList(); return; }
   const pls = o.pls || [o], name = o.grp ? o.name : geoNm(o), L = geoSongs(pls), sec = pls.reduce((a, p) => a + p.sec, 0), first = Math.min(...pls.map(p => p.first || Date.now())), last = Math.max(...pls.map(p => p.last || 0));
+  if (gmFull() && GSH.d === 0) shSet(1);
   GM.sel = { ...o, ids: pls.map(p => p.id) }; if (fly) gmFit(pls, true); else gmDraw();
   const ago = d => { const n = Math.floor((Date.now() - d) / 864e5); return n <= 0 ? 'hoy' : n === 1 ? 'ayer' : n < 30 ? 'hace ' + n + ' días' : 'hace ' + Math.round(n / 30) + (Math.round(n / 30) === 1 ? ' mes' : ' meses'); };
   const B = $('gbody'); B.innerHTML = `<button class="gm-bk">${I.chevL}${geoTab ? 'Todas las ciudades' : 'Todos los lugares'}</button><div class="gm-dh"><div class="cv"></div><div><h4></h4><p></p></div></div><div class="gm-st"><div><b>${FMT.big(sec)}</b><span>escuchadas aquí</span></div><div><b>${L.length}</b><span>${L.length === 1 ? 'canción' : 'canciones'}</span></div><div><b>${new Date(first).getDate()} ${MES[new Date(first).getMonth()].slice(0, 3)}</b><span>primera vez</span></div></div><div class="gm-bt"><button class="pill pri" data-a="play">${I.play}Reproducir</button><button class="pill" data-a="pl">${I.mList}Crear playlist</button></div><ul class="gm-sl"></ul>`;
