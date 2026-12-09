@@ -1665,7 +1665,7 @@ dialog.geo.full .gm-seg button.on{background:color-mix(in srgb,var(--bg) 90%,tra
   <div id="stor"></div>
   <button class="pill adm" id="dupBtn" type="button" style="margin-top:12px">Buscar canciones repetidas</button>
   <div class="adm vsec" id="visSec"><h4 class="sh" style="margin:22px 0 0">Visitantes</h4><p class="xfh">Comparte tu música para que otras personas solo puedan escucharla. Nadie más podrá subir, editar ni borrar canciones.</p><div class="vst"><p><i>1</i><span>En Backblaze entra a <b>Application Keys</b> → <b>Add a New Application Key</b>. Elige solo tu bucket y en <b>Type of Access</b> marca <b>Read Only</b>.</span></p><p><i>2</i><span>Pega aquí esa clave de solo lectura. Con ella se puede escuchar, pero nunca subir ni borrar.</span></p></div><label for="vk1">keyID de solo lectura</label><input type="text" id="vk1" autocapitalize="off" autocorrect="off"><label for="vk2">applicationKey de solo lectura</label><input type="text" id="vk2" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="vst"><p><i>3</i><span>Opcional, para recibir pedidos: crea otra clave con <b>Solo escritura</b> y en <b>Prefijo del nombre del archivo</b> escribe <b>pedidos/</b>. Pégala aquí.</span></p></div><label for="vk3">keyID para pedidos</label><input type="text" id="vk3" autocapitalize="off" autocorrect="off"><label for="vk4">applicationKey para pedidos</label><input type="text" id="vk4" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="vst"><p><i>4</i><span>Comparte el enlace, o copia <b>public.json</b> y pégalo en el repositorio para que el sitio abra así para todos.</span></p></div><div class="vbt"><button class="pill" id="visLink" type="button">Copiar enlace</button><button class="pill" id="visJson" type="button">Copiar public.json</button></div><p class="vin" id="visInfo" hidden></p></div>
-  <p style="margin:16px 0 0;font-size:12px">Versión 33 · Hecho con <b class="heart" style="font-weight:400">♥</b></p>
+  <p style="margin:16px 0 0;font-size:12px">Versión 34 · Hecho con <b class="heart" style="font-weight:400">♥</b></p>
   <div class="act"><button class="pill" id="cCancel">Cancelar</button><button class="pill pri" id="cSave">Guardar</button></div></dialog>
 
 <script>
@@ -4296,12 +4296,12 @@ async function visCheck() {
   }
   if (k.rid) {
     const rc = { endpoint: c.endpoint, bucket: c.bucket, id: k.rid, secret: k.rsec }, tk = RQP + 'prueba-' + Date.now().toString(36) + '.json';
-    let okw = false, out = false;
-    try { okw = (await fetch(await presign('PUT', tk, {}, 600, rc), { method: 'PUT', body: '{}' })).ok; } catch {}
+    let okw = false, out = false, why = '';
+    try { const r = await fetch(await presign('PUT', tk, {}, 600, rc), { method: 'PUT', body: '{}' }); okw = r.ok; if (!okw) { const t = await r.text().catch(() => ''); why = 'HTTP ' + r.status + [(t.match(/<Code>([^<]*)/) || [])[1], (t.match(/<Message>([^<]*)/) || [])[1]].filter(Boolean).map(x => ' · ' + x).join(''); } } catch { why = 'el navegador bloqueó la conexión (reglas CORS del bucket)'; }
     if (okw) del(tk).catch(() => {});
     try { out = (await fetch(await presign('PUT', 'visit-check.txt', {}, 600, rc), { method: 'PUT', body: 'x' })).ok; } catch {}
     if (out) { del('visit-check.txt').catch(() => {}); info.className = 'vin bad'; info.textContent = 'Cuidado: la clave para pedidos puede escribir en todo el bucket. Créala con el prefijo pedidos/.'; return null; }
-    if (!okw) { info.className = 'vin bad'; info.textContent = 'La clave para pedidos no puede guardar en pedidos/. Revisa que sea de Solo escritura con ese prefijo.'; return null; }
+    if (!okw) { info.className = 'vin bad'; info.textContent = 'La clave para pedidos no puede guardar en pedidos/. Backblaze respondió: ' + why; return null; }
   }
   return c;
 }
