@@ -26,7 +26,7 @@ button:active{transform:scale(.93);opacity:.7}
 .glass{background:var(--g);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%)}
 svg.s{fill:none!important;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* barra superior */
-#nav{position:fixed;top:0;left:0;right:0;z-index:5;height:calc(env(safe-area-inset-top) + 48px);padding:env(safe-area-inset-top) 12px 0;display:flex;align-items:center;justify-content:center}
+#nav{position:fixed;top:0;left:0;right:0;z-index:5;height:calc(env(safe-area-inset-top) + 48px);padding:env(safe-area-inset-top) 12px 0;display:flex;align-items:center}
 #nav::before{content:"";position:absolute;inset:0;background:var(--g);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);border-bottom:.5px solid var(--line);opacity:0;transition:opacity .25s}
 #nav.on::before{opacity:1}
 #navt{position:relative;font-weight:600;font-size:17px;opacity:0;transition:opacity .25s}
@@ -1105,6 +1105,84 @@ body.hfon #toast{top:auto;bottom:calc(env(safe-area-inset-bottom) + 14px);transf
 .tld .rv2,.tlh,.tlyl{opacity:0;transform:translateX(24px);transition:opacity .6s,transform .75s cubic-bezier(.2,.9,.25,1);transition-delay:calc(var(--j,0) * 55ms)}
 .tld.on .rv2,.tld.on .tlh,.tld.on .tlyl{opacity:1;transform:none}
 .tlnote{color:var(--mute);font-size:13px;text-align:center;margin:10px 0 0;padding:0 20px}
+#nav{justify-content:flex-start;padding-left:max(18px,env(safe-area-inset-left))}
+#navt{max-width:calc(100% - 210px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:translateY(6px);transition:opacity .25s,transform .4s cubic-bezier(.2,.9,.25,1)}
+#nav.on #navt{transform:none}
+.hb{right:max(10px,env(safe-area-inset-right));bottom:5px;align-items:center;gap:0;padding:3px;border-radius:24px;background:var(--g);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);box-shadow:0 0 0 .5px var(--line),0 6px 18px rgba(0,0,0,.06);transition:background .3s,box-shadow .3s}
+#nav.on .hb{background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.hb .ib{position:relative;width:38px;height:38px;color:var(--ink);transition:color .3s,transform .3s cubic-bezier(.34,1.6,.4,1)}
+.hb .ib svg.s{width:21px;height:21px}
+.hb #addBtn{width:34px;height:34px;margin-left:4px;background:var(--acc);color:#fff;box-shadow:0 4px 12px color-mix(in srgb,var(--acc) 40%,transparent)}
+.hb #addBtn svg.s{width:19px;height:19px;stroke-width:2.4}
+.hb .ib:active{transform:scale(.88)}
+#stBtn .gr{position:absolute;inset:1px;width:36px;height:36px;transform:rotate(-90deg);pointer-events:none}
+#stBtn .gr circle{fill:none;stroke-width:2.2}
+#stBtn .gr circle:first-child{stroke:var(--line)}
+#stBtn .gr .gp{stroke:var(--acc);stroke-linecap:round;stroke-dasharray:107;stroke-dashoffset:calc(107 - var(--gp,0) * 1.07);transition:stroke-dashoffset 1.2s cubic-bezier(.2,.9,.25,1),stroke .4s}
+#stBtn.done .gr .gp{stroke:#30d158}
+#stBtn.done::after{content:"";position:absolute;right:5px;top:5px;width:7px;height:7px;border-radius:50%;background:#30d158;box-shadow:0 0 0 2px var(--bg);animation:kpop .5s cubic-bezier(.34,1.6,.4,1)}
+#stBtn svg.s{width:17px!important;height:17px!important}
+#micBtn.lis{color:var(--acc)}
+#micBtn.lis::before{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--acc);opacity:.18;animation:kvco 1.4s ease-out infinite}
+.wrc{padding:14px 44px 14px 14px}
+.wrc .m{flex:1;min-width:0}
+.wrc .ws2{font-size:13px;color:rgba(255,255,255,.85);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrc .sm.mu{position:absolute;top:6px;right:6px;width:32px;height:32px}
+.wrcs{position:relative;flex:none;width:66px;height:58px;margin-right:-4px}
+.wrcs .cv{position:absolute;width:44px;height:44px;border-radius:9px;box-shadow:0 6px 14px rgba(0,0,0,.3);transition:transform .5s cubic-bezier(.34,1.5,.4,1)}
+.wrcs .cv svg{width:40%;height:40%}
+.wrcs .cv:nth-child(1){left:0;top:10px;rotate:-12deg}.wrcs .cv:nth-child(2){left:11px;top:5px;rotate:-3deg}.wrcs .cv:nth-child(3){left:22px;top:0;rotate:9deg}
+@media(hover:hover){.wrc:hover .wrcs .cv:nth-child(1){transform:translate(-6px,2px) rotate(-6deg)}.wrc:hover .wrcs .cv:nth-child(3){transform:translate(6px,-2px) rotate(6deg)}}
+.wrc::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-120%);animation:kwrsh 4.5s ease-in-out 1.2s infinite;pointer-events:none}
+@keyframes kwrsh{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.ws>.wfls{position:absolute;inset:0;max-width:none;margin:0;pointer-events:none}
+.wfls .cv{position:absolute;width:min(30vw,150px);height:auto;aspect-ratio:1;border-radius:16px;box-shadow:0 20px 40px rgba(0,0,0,.35);opacity:0}
+.ws.on .wfls .cv{animation:kwfl 1.2s cubic-bezier(.2,.9,.25,1) forwards,kfloat 6s ease-in-out infinite;animation-delay:calc(var(--j) * .2s + .5s),calc(var(--j) * .2s + 1.7s)}
+.wfls .cv:nth-child(1){right:-4%;top:12%;rotate:12deg}.wfls .cv:nth-child(2){left:-6%;bottom:16%;rotate:-10deg}.wfls .cv:nth-child(3){right:10%;bottom:6%;rotate:6deg;width:min(22vw,110px)}
+@keyframes kwfl{from{opacity:0;transform:translateY(40px) scale(.8)}to{opacity:.9;transform:none}}
+.wtags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.wtags span{padding:8px 13px;border-radius:16px;background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:15px;font-weight:700}
+.wc .wtags,.wtags.wc{justify-content:center}
+.wheat{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;margin-top:20px;width:100%}
+.wheat i{display:block;aspect-ratio:1;border-radius:2px;background:rgba(255,255,255,calc(.14 + var(--o) * .86));transform:scale(0)}
+.wheat i.x{visibility:hidden}
+.wheat i.b{box-shadow:0 0 0 1.5px #fff,0 0 12px #fff}
+.ws.on .wheat i{animation:kgrowin .5s cubic-bezier(.34,1.5,.4,1) forwards;animation-delay:calc(var(--c) * 14ms + .8s)}
+html.calm .wheat i{transform:none}
+.wmg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+.wmg div{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.1) center/cover;transform:scale(.6) rotate(-6deg);opacity:0}
+.wmg div.cv{width:auto;height:auto;border-radius:12px}
+.wmg div svg{width:34%;height:34%}
+.wmg em{position:absolute;left:6px;bottom:5px;font-style:normal;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+.wmg div.no{background:rgba(255,255,255,.07)}
+.wmg div.no em{opacity:.5}
+.ws.on .wmg div{animation:kwmg .6s cubic-bezier(.34,1.45,.4,1) forwards;animation-delay:calc(var(--j) * 70ms + .6s)}
+@keyframes kwmg{to{transform:none;opacity:1}}
+html.calm .wmg div{transform:none;opacity:1}
+.wvin{position:relative;width:min(62vw,290px);aspect-ratio:1;margin:0 auto 22px}
+.wvin .dsc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle closest-side,transparent 0 30%,rgba(255,255,255,.08) 30.5%,transparent 31.5% 60%,rgba(255,255,255,.07) 60.5%,transparent 61.5%),repeating-radial-gradient(circle,#161618 0 1px,#0b0b0d 1.3px 2.7px);box-shadow:0 24px 60px rgba(0,0,0,.5);transform:translateX(22%)}
+.ws.on .wvin .dsc{animation:kwvo 1.1s cubic-bezier(.2,.9,.25,1) .5s backwards,kspin2 6s linear 1.6s infinite}
+@keyframes kwvo{from{transform:translateX(0) rotate(-90deg)}}
+.wvin .dsc::after{content:"";position:absolute;inset:34%;border-radius:50%;background:var(--lb,#444) center/cover}
+.wvin .cv{position:absolute;left:-12%;top:6%;width:88%;height:88%;border-radius:14px;box-shadow:0 20px 40px rgba(0,0,0,.45)}
+.wvin .cv svg{width:30%;height:30%}
+.waura{position:relative;width:min(64vw,280px);aspect-ratio:1;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center}
+.waura i{position:absolute;inset:0;border-radius:50%;filter:blur(28px);mix-blend-mode:screen;opacity:.95}
+.waura i:nth-child(1){background:radial-gradient(circle at 35% 35%,var(--a1),transparent 62%);animation:kaura 9s ease-in-out infinite}
+.waura i:nth-child(2){background:radial-gradient(circle at 68% 40%,var(--a2),transparent 60%);animation:kaura 11s ease-in-out infinite reverse}
+.waura i:nth-child(3){background:radial-gradient(circle at 50% 72%,var(--a3),transparent 60%);animation:kaura 13s ease-in-out infinite}
+@keyframes kaura{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(1.12)}100%{transform:rotate(360deg) scale(1)}}
+.waura span{position:relative;font-size:clamp(54px,16vw,84px);animation:kfloat 3s ease-in-out infinite}
+.wquiz{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.wquiz button{display:flex;align-items:center;gap:14px;width:100%;padding:10px;border-radius:18px;background:rgba(255,255,255,.14);color:#fff;text-align:left;transition:background .35s,transform .35s cubic-bezier(.34,1.6,.4,1),opacity .35s!important}
+.wquiz button:active{transform:scale(.97)}
+.wquiz .cv{width:56px;height:56px;border-radius:11px;flex:none}
+.wquiz span{flex:1;min-width:0}.wquiz b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wquiz small{display:block;font-size:14px;opacity:.7}
+.wquiz.done button{pointer-events:none;opacity:.45}
+.wquiz.done button.ok{opacity:1;background:#30d158;transform:scale(1.03)}
+.wquiz.done button.no{opacity:1;background:rgba(255,59,48,.75);animation:kshk .5s}
+.wqr{min-height:26px;text-align:center;font-weight:700}
+#wr.quiz .wbars i.on u{animation-play-state:paused}
 </style>
 </head>
 <body>
@@ -1113,9 +1191,9 @@ body.hfon #toast{top:auto;bottom:calc(env(safe-area-inset-bottom) + 14px);transf
   <button class="ib" id="back" hidden aria-label="Atrás"><svg class="s" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="hb">
     <button class="ib" id="micBtn" aria-label="Control por voz"></button>
-    <button class="ib" id="stBtn" aria-label="Estadísticas"><svg class="s" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></button>
-    <button class="ib" id="addBtn" aria-label="Subir canciones"><svg class="s" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button class="ib" id="stBtn" aria-label="Estadísticas"><svg class="s" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><svg class="gr" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="17"/><circle class="gp" cx="19" cy="19" r="17"/></svg></button>
     <button class="ib" id="cfgBtn" aria-label="Ajustes"><svg class="s" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
+    <button class="ib" id="addBtn" aria-label="Subir canciones"><svg class="s" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
   </div>
 </div>
 <main>
@@ -1267,7 +1345,7 @@ body.hfon #toast{top:auto;bottom:calc(env(safe-area-inset-bottom) + 14px);transf
   <label class="row-ck"><input type="checkbox" id="rOn"> Recordatorios cariñosos</label>
   <div id="stor"></div>
   <button class="pill" id="dupBtn" type="button" style="margin-top:12px">Buscar canciones repetidas</button>
-  <p style="margin:16px 0 0;font-size:12px">Versión 25 · Hecho con <b class="heart" style="font-weight:400">♥</b></p>
+  <p style="margin:16px 0 0;font-size:12px">Versión 26 · Hecho con <b class="heart" style="font-weight:400">♥</b></p>
   <div class="act"><button class="pill" id="cCancel">Cancelar</button><button class="pill pri" id="cSave">Guardar</button></div></dialog>
 
 <script>
@@ -2842,7 +2920,7 @@ function svSummary(ST, now) {
   w.appendChild(body); svSumBody(body, ST, now);
   const today = days[dayKey(now)] || 0, goalM = +localStorage.getItem('goal') || 60, pct = Math.min(100, today / (goalM * 60) * 100), done = pct >= 100, left = Math.max(1, Math.ceil(goalM - today / 60));
   w.insertAdjacentHTML('beforeend', `<div class="sx rv">Tu meta de hoy</div><div class="card2 rv"><div class="ring${done ? ' done' : ''}"><div class="rw"><svg viewBox="0 0 100 100"><defs><linearGradient id="rgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--acc)"/><stop offset="1" style="stop-color:var(--acc2)"/></linearGradient></defs><circle class="rt" cx="50" cy="50" r="42"/><circle class="rp" cx="50" cy="50" r="42" stroke="url(#rgG)" data-dash="${(pct * 2.639).toFixed(1)}"/></svg>${cnt(pct, 'pct')}</div><div class="rtx"><b>${done ? '¡Meta cumplida! ♥' : `Te faltan ${left} min`}</b><span>Hoy llevas ${FMT.dur(today)} de ${goalM} min</span><button class="lnk">Cambiar meta</button></div></div></div>`);
-  w.querySelector('.lnk').onclick = () => showMenu('Meta diaria de música', [30, 60, 90, 120].map(m => [m + ' minutos', () => { localStorage.setItem('goal', m); svSummary(allStats(), new Date()); }, false, goalM === m ? I.check : I.mClock]));
+  w.querySelector('.lnk').onclick = () => showMenu('Meta diaria de música', [30, 60, 90, 120].map(m => [m + ' minutos', () => { localStorage.setItem('goal', m); svSummary(allStats(), new Date()); navGoal(); }, false, goalM === m ? I.check : I.mClock]));
   const wk = Array(7).fill(0); for (let i = 0; i < 84; i++) { const d = new Date(now); d.setDate(d.getDate() - i); wk[d.getDay()] += days[dayKey(d)] || 0; }
   if (wk.some(v => v)) {
     const mw = Math.max(...wk), bi = wk.indexOf(mw);
@@ -3529,7 +3607,9 @@ function renderWrCard(show) {
   const el = $('wrc'), now = new Date(), y = now.getMonth() === 11 ? now.getFullYear() : now.getMonth() === 0 ? now.getFullYear() - 1 : 0;
   const ok = show && y && localStorage.getItem('wrOff') !== String(y) && Object.entries(allStats().days).filter(([k]) => k.startsWith(y)).reduce((a, [, v]) => a + v, 0) >= 3600;
   if (!ok) { el.hidden = true; return; } if (!el.hidden) return; el.hidden = false;
-  el.innerHTML = `<div class="big">${String(y).slice(2)}</div><div class="m"><div class="rk">Ya está listo</div><div class="t">Tu ${y} en música</div></div><button class="sm mu" aria-label="Ahora no">${I.x}</button>`;
+  const D = wrData(String(y)), A0 = D.topA[0], tops = D.ys.slice(0, 3).map(([id]) => songOf(id)).filter(Boolean);
+  el.innerHTML = `<div class="big">${String(y).slice(2)}</div><div class="m"><div class="rk">Ya está listo</div><div class="t">Tu ${y} en música</div><div class="ws2">${Math.round(D.total / 60).toLocaleString('es-ES')} minutos${A0 ? ' · ' + esc(A0[0]) : ''}</div></div>${tops.length ? '<div class="wrcs"><div class="cv"></div><div class="cv"></div><div class="cv"></div></div>' : ''}<button class="sm mu" aria-label="Ahora no">${I.x}</button>`;
+  el.querySelectorAll('.wrcs .cv').forEach((c, i) => setCv(c, tops[[2, 1, 0][i]] || tops[0]));
   el.onclick = () => openWrapped(String(y));
   el.querySelector('button').onclick = e => { e.stopPropagation(); localStorage.setItem('wrOff', String(y)); el.hidden = true; };
 }
@@ -3543,26 +3623,45 @@ function wrData(y) {
   ys.forEach(([, e]) => splitArt(e.a || 'Artista desconocido').forEach(n => { art[n] = (art[n] || 0) + e.sec; }));
   const topA = Object.entries(art).filter(([n]) => n !== 'Artista desconocido').sort((a, b) => b[1] - a[1]).slice(0, 5), hr = ST.hours || [];
   const B = [['de madrugada', 'Alma noctámbula', 0, 6], ['por la mañana', 'Madrugador', 6, 12], ['por la tarde', 'De tardes eternas', 12, 19], ['por la noche', 'Corazón nocturno', 19, 24]].map(([w, n, a, z]) => ({ w, n, v: hr.slice(a, z).reduce((p, q) => p + q, 0) })).sort((a, b) => b.v - a.v)[0];
-  return { y, total, months, act, streak: longestOf(act), ys, topA, mood: B.v >= 1800 ? B : null };
+  const py = String(+y - 1), prev = Object.entries(ST.days).filter(([k]) => k.startsWith(py)).reduce((a, [, v]) => a + v, 0);
+  const best = ent.slice().sort((a, b) => b[1] - a[1])[0] || null, heat = Object.fromEntries(ent);
+  const mt = Array.from({ length: 12 }, (_, m) => { const e = Object.entries((ST.ms || {})[y + '-' + String(m + 1).padStart(2, '0')] || {}).filter(([id]) => songOf(id)).sort((a, b) => b[1] - a[1])[0]; return e ? { id: e[0], sec: e[1] } : null; });
+  let obs = null; mt.forEach((e, m) => { if (e && e.sec >= 1200 && (!obs || e.sec > obs.sec)) obs = { ...e, m }; });
+  const yid = new Map(ys), news = songs.filter(x => x.added && String(new Date(x.added).getFullYear()) === y), disc = news.filter(x => !ys[0] || x.id !== ys[0][0]).map(x => [x, (yid.get(x.id) || {}).sec || 0]).filter(([, v]) => v >= 300).sort((a, b) => b[1] - a[1])[0] || null;
+  const hsum = hr.reduce((a, v) => a + v, 0), share = B && hsum ? Math.round(B.v / hsum * 100) : 0, nArt = Object.keys(art).filter(n => n !== 'Artista desconocido').length, loyal = topA[0] && total ? topA[0][1] / total : 0;
+  const noun = loyal > .3 ? 'Corazón fiel' : nArt >= 20 ? 'Alma exploradora' : 'Espíritu libre', md = B.v >= 1800 ? B : null;
+  const adj = !md ? '' : /madrugada/.test(md.w) ? ' de madrugada' : /mañana/.test(md.w) ? ' de amanecer' : /tarde/.test(md.w) ? ' de tarde dorada' : ' de medianoche';
+  const why = (loyal > .3 ? `Le fuiste fiel a <b>${esc(topA[0][0])}</b>` : nArt >= 20 ? `Exploraste <b>${nArt} artistas</b> distintos` : 'Te dejaste llevar por lo que sentías') + (md ? ` y tu música brilló más <b>${md.w}</b>.` : '.');
+  const aura = { name: noun + adj, why, emo: !md ? '✨' : /noche|madrugada/.test(md.w) ? '🌙' : /mañana/.test(md.w) ? '🌅' : '☀️', tags: [md && (md.w === 'de madrugada' ? '🌌' : md.w === 'por la mañana' ? '🌅' : md.w === 'por la tarde' ? '☀️' : '🌙') + ' ' + share + '% ' + md.w, nArt && '🧭 ' + nArt + (nArt === 1 ? ' artista' : ' artistas'), favs.length && '❤️ ' + favs.length + ' favoritas'].filter(Boolean) };
+  return { y, total, months, act, streak: longestOf(act), ys, topA, mood: md, prev, best, heat, mt, obs, news: news.length, disc, aura };
 }
 async function openWrapped(y) {
   y = String(y || new Date().getFullYear()); const D = wrData(y);
   if (D.total < 600) return toast('Aún no hay suficiente música en ' + y);
   const mins = Math.round(D.total / 60), bm = D.months.indexOf(Math.max(...D.months)), [id0, e0] = D.ys[0] || [], s0 = id0 && songOf(id0), A0 = D.topA[0];
   const S = [];
-  S.push({ bg: 'linear-gradient(160deg,var(--acc),var(--acc2))', h: `<div class="wi wbig" style="--i:0">♪</div><div class="wi wk2" style="--i:1">Tu resumen</div><div class="wi wh" style="--i:2">Tu ${y} en música</div><div class="wi wp" style="--i:3">Un año entero de canciones, contado con cariño. Toca para seguir.</div>` });
-  S.push({ bg: 'radial-gradient(80% 60% at 30% 20%,color-mix(in srgb,var(--acc) 70%,#000),#0b0b10)', h: `<div class="wi wk2" style="--i:0">Este año escuchaste</div><div class="wi wn" style="--i:1">${cnt(mins, 'int')}</div><div class="wi wh" style="--i:2">minutos de música</div><div class="wi wp" style="--i:3">${D.total >= 86400 ? `Eso es más de <b>${Math.floor(D.total / 86400)} ${Math.floor(D.total / 86400) === 1 ? 'día completo' : 'días completos'}</b> sin parar.` : `Unas <b>${FMT.h1(D.total / 3600)} horas</b> llenas de música.`}</div>` });
-  S.push({ bg: 'linear-gradient(160deg,#ff8a3d,var(--acc))', h: `<div class="wi wk2" style="--i:0">Le diste play</div><div class="wi wn" style="--i:1">${cnt(D.act.length, 'int')}</div><div class="wi wh" style="--i:2">${D.act.length === 1 ? 'día' : 'días'} con música</div><div class="wi wp" style="--i:3">Tu mejor racha fue de <b>${nDias(D.streak)} seguidos</b>.</div>` });
+  const tops3 = D.ys.slice(0, 3).map(([id]) => songOf(id)).filter(Boolean);
+  S.push({ bg: 'linear-gradient(160deg,var(--acc),var(--acc2))', fl: tops3, h: `${tops3.length ? '<div class="wfls"><div class="cv" style="--j:0"></div><div class="cv" style="--j:1"></div><div class="cv" style="--j:2"></div></div>' : ''}<div class="wi wbig" style="--i:0">♪</div><div class="wi wk2" style="--i:1">Tu resumen</div><div class="wi wh" style="--i:2">Tu ${y} en música</div><div class="wi wp" style="--i:3">Un año entero de canciones, contado con cariño. Toca para seguir.</div>` });
+  S.push({ bg: 'radial-gradient(80% 60% at 30% 20%,color-mix(in srgb,var(--acc) 70%,#000),#0b0b10)', h: `<div class="wi wk2" style="--i:0">Este año escuchaste</div><div class="wi wn" style="--i:1">${cnt(mins, 'int')}</div><div class="wi wh" style="--i:2">minutos de música</div><div class="wi wp" style="--i:3">${D.total >= 86400 ? `Eso es más de <b>${Math.floor(D.total / 86400)} ${Math.floor(D.total / 86400) === 1 ? 'día completo' : 'días completos'}</b> sin parar.` : `Unas <b>${FMT.h1(D.total / 3600)} horas</b> llenas de música.`}</div>${(() => { const T = []; if (D.prev >= 600) { const pc = Math.round((D.total / D.prev - 1) * 100); T.push(pc >= 0 ? `↑ ${pc}% más que en ${+y - 1}` : `↓ ${-pc}% menos que en ${+y - 1}`); } const pel = Math.floor(D.total / 7200); if (pel >= 2) T.push(`🎬 Como ver ${pel} películas`); if (s0) { const n = Math.round(D.total / (DUR[id0] || 210)); if (n >= 10) T.push(`🔁 “${esc(s0.title)}” ${n.toLocaleString('es-ES')} veces seguidas`); } return T.length ? `<div class="wi wtags" style="--i:4">${T.map(t => `<span>${t}</span>`).join('')}</div>` : ''; })()}` });
+  S.push({ bg: 'linear-gradient(160deg,#ff8a3d,var(--acc))', h: `<div class="wi wk2" style="--i:0">Le diste play</div><div class="wi wn" style="--i:1">${cnt(D.act.length, 'int')}</div><div class="wi wh" style="--i:2">${D.act.length === 1 ? 'día' : 'días'} con música</div><div class="wi wp" style="--i:3">Tu mejor racha fue de <b>${nDias(D.streak)} seguidos</b>.${D.best ? ` Tu día más musical: <b>${new Date(D.best[0] + 'T12:00:00').getDate()} de ${MES[+D.best[0].slice(5, 7) - 1]}</b>, con ${fmtDur(D.best[1])}.` : ''}</div>${(() => { const st = new Date(+y, 0, 1), off = st.getDay(), mx = Math.max(1, ...Object.values(D.heat)), today = dayKey(); let h = ''; for (let i = 0; i < off; i++) h += '<i class="x"></i>'; for (let d = new Date(st), c = 0; d.getFullYear() === +y; d.setDate(d.getDate() + 1), c++) { const k = dayKey(d), v = D.heat[k] || 0; h += `<i class="${k > today ? 'x' : D.best && k === D.best[0] ? 'b' : ''}" style="--o:${(Math.sqrt(v / mx)).toFixed(2)};--c:${Math.floor((c + off) / 7)}"></i>`; } return `<div class="wi wheat" style="--i:4">${h}</div>`; })()}` });
   S.push({ bg: 'linear-gradient(160deg,#0a84ff,#5e5ce6)', h: `<div class="wi wk2" style="--i:0">Tu mes más musical</div><div class="wi wh" style="--i:1;text-transform:capitalize">${MES[bm]}</div><div class="wi wp" style="--i:2">${fmtDur(D.months[bm])} de música ese mes.</div><div class="wi wmonths" style="--i:3">${D.months.map((v, m) => `<div class="${m === bm ? 'on' : ''}"><i style="--h:${(v / Math.max(1, D.months[bm]) * 100).toFixed(1)};--j:${m}"></i><em>${'EFMAMJJASOND'[m]}</em></div>`).join('')}</div>` });
-  if (D.mood) S.push({ bg: 'linear-gradient(160deg,#1c1c3a,var(--acc2))', h: `<div class="wi wbig" style="--i:0">${/noche|madrugada/.test(D.mood.w) ? '🌙' : /mañana/.test(D.mood.w) ? '🌅' : '☀️'}</div><div class="wi wk2" style="--i:1">Tu personalidad musical</div><div class="wi wh" style="--i:2">${D.mood.n}</div><div class="wi wp" style="--i:3">Tu música suena más <b>${D.mood.w}</b>.</div>` });
+  if (D.mt.filter(Boolean).length >= 3) S.push({ bg: 'linear-gradient(160deg,#1d1d27,#3a2347)', mg: D.mt, h: `<div class="wi wk2" style="--i:0">Tu año, mes a mes</div><div class="wi wh" style="--i:1">La canción de cada mes</div><div class="wmg">${D.mt.map((e, m) => `<div class="${e ? 'cv' : 'no'}" style="--j:${m}"><em>${MES[m].slice(0, 3)}</em></div>`).join('')}</div>` });
+  const so = D.obs && songOf(D.obs.id);
+  if (so) S.push({ bg: 'linear-gradient(160deg,#2b0f2f,#ff375f)', snd: so, obs: so, h: `<div class="wi wk2 wc" style="--i:0">Tu obsesión</div><div class="wi wvin" style="--i:1"><div class="dsc"></div><div class="cv"></div></div><div class="wi wh wc" style="--i:2">En ${MES[D.obs.m]} no podías parar</div><div class="wi wp wc" style="--i:3"><b>${esc(so.title)}</b> sonó ${fmtDur(D.obs.sec)} solo ese mes.</div>` });
+  S.push({ bg: 'radial-gradient(90% 70% at 50% 30%,#241a3d,#07070c)', aura: true, h: `<div class="wi wk2 wc" style="--i:0">Tu aura musical</div><div class="wi waura" style="--i:1"><i></i><i></i><i></i><span>${D.aura.emo}</span></div><div class="wi wh wc" style="--i:2">${D.aura.name}</div><div class="wi wp wc" style="--i:3">${D.aura.why}</div>${D.aura.tags.length ? `<div class="wi wtags wc" style="--i:4">${D.aura.tags.map(t => `<span>${t}</span>`).join('')}</div>` : ''}` });
   if (A0) S.push({ bg: `linear-gradient(160deg,hsl(${hashStr(A0[0]) % 360} 70% 50%),hsl(${(hashStr(A0[0]) + 50) % 360} 60% 22%))`, art: A0[0], h: `<div class="wi wk2 wc" style="--i:0">Tu artista del año</div><div class="wi wav" style="--i:1">${svInitial(A0[0])}</div><div class="wi wh wc" style="--i:2"></div><div class="wi wp wc" style="--i:3">${fmtDur(A0[1])} juntos este año.</div>` });
   if (D.topA.length > 1) S.push({ bg: 'linear-gradient(160deg,#15151c,#2a1f45)', h: `<div class="wi wk2" style="--i:0">Tus artistas</div><div class="wi wh" style="--i:1">Los que más sonaron</div><div class="wlist">${D.topA.map(([n, v], i) => `<div class="wi" style="--i:${i + 2}"><span></span><small style="flex:none">${fmtDur(v)}</small></div>`).join('')}</div>`, names: D.topA.map(([n]) => n) });
+  const ds = D.disc && D.disc[0];
+  if (ds) S.push({ bg: 'linear-gradient(160deg,#0a84ff,#30d158)', snd: ds, h: `<div class="wi wk2 wc" style="--i:0">Tu gran descubrimiento</div><div class="wi wcv wdc" style="--i:1;margin-top:22px"></div><div class="wi wh wc" style="--i:2">${esc(ds.title)}</div><div class="wi wp wc" style="--i:3">La subiste en ${MES[new Date(ds.added).getMonth()]} y ya suma <b>${fmtDur(D.disc[1])}</b>.${D.news > 1 ? ` Este año llegaron <b>${D.news} canciones nuevas</b> a tu biblioteca.` : ''}</div>`, dsc: ds });
+  const qp = D.ys.slice(1, 8).map(([id]) => songOf(id)).filter(Boolean);
+  if (s0 && qp.length >= 2) { const opts = shuffleArr([s0, ...shuffleArr(qp).slice(0, 2)]); S.push({ bg: 'linear-gradient(160deg,#111827,#3b1d5e)', quiz: opts, ans: s0.id, dur: '16s', snd: qp.find(x => !opts.includes(x)) || null, h: `<div class="wi wk2" style="--i:0">Un juego rápido</div><div class="wi wh" style="--i:1">¿Cuál fue tu canción más escuchada?</div><div class="wquiz">${opts.map((o, i) => `<button class="wi" style="--i:${i + 2}" data-q="${o.id}"><div class="cv"></div><span><b></b><small></small></span></button>`).join('')}</div><div class="wi wp wqr" style="--i:5">Toca tu respuesta</div>` }); }
   if (e0) S.push({ bg: '#111', cover: s0, h: `<div class="wi wk2 wc" style="--i:0">Tu canción del año</div><div class="wi wcv" style="--i:1"></div><div class="wi wh wc" style="--i:2"></div><div class="wi wp wc" style="--i:3"></div>${s0 ? `<div class="wi wbtns" style="--i:4"><button data-act="play">${I.play}Escuchar</button></div>` : ''}`, title: e0.t || 'Canción', sub: (e0.a ? e0.a + ' · ' : '') + fmtDur(e0.sec) });
   if (D.ys.length > 1) S.push({ bg: 'linear-gradient(160deg,var(--acc2),#111)', h: `<div class="wi wk2" style="--i:0">Tus canciones</div><div class="wi wh" style="--i:1">Tu top 5 del año</div><div class="wlist">${D.ys.slice(0, 5).map((_, i) => `<div class="wi" style="--i:${i + 2}"><div class="cv"></div><span><b></b><small></small></span><em class="eq"><i></i><i></i><i></i></em></div>`).join('')}</div>`, tops: D.ys.slice(0, 5) });
-  S.push({ bg: 'linear-gradient(160deg,var(--acc),var(--acc2))', fin: true, h: `<div class="wi wk2 wc" style="--i:0">Gracias por este año ♥</div><img class="wi wprev" style="--i:1" alt="Tu resumen"><div class="wi wbtns" style="--i:2"><button data-act="share">${I.mShare}Compartir</button><button class="g" data-act="again">Ver de nuevo</button></div>` });
+  S.push({ bg: 'linear-gradient(160deg,var(--acc),var(--acc2))', fin: true, h: `<div class="wi wk2 wc" style="--i:0">Gracias por este año ♥</div><img class="wi wprev" style="--i:1" alt="Tu resumen"><div class="wi wbtns" style="--i:2"><button data-act="share">${I.mShare}Compartir</button><button class="g" data-act="pl">${I.mList}Guardar playlist</button><button class="g" data-act="again">Ver de nuevo</button></div>` });
   const pool = D.ys.map(([id]) => songOf(id)).filter(Boolean), rest = pool.length > 1 ? pool.slice(1) : pool, byA = n => pool.find(x => x !== pool[0] && splitArt(x.artist || '').includes(n)) || pool.find(x => splitArt(x.artist || '').includes(n));
   let k = 0;
   if (pool.length) S.forEach(s => {
+    if (s.snd || s.quiz) { if (!s.snd) { s.snd = rest[Math.floor(k / 2) % rest.length]; k++; } return; }
     if (s.art) s.snd = byA(s.art);
     else if (s.names) s.snd = byA(s.names[1]) || rest[0];
     else if (s.title) s.snd = s0 || pool[0];
@@ -3578,22 +3677,37 @@ async function openWrapped(y) {
     if (s.names) d.querySelectorAll('.wlist span').forEach((x, j) => { x.textContent = s.names[j]; });
     if (s.title) { d.querySelector('.wh').textContent = s.title; d.querySelector('.wp').textContent = s.sub; const c = d.querySelector('.wcv'); if (s.cover) setCv(c, s.cover); else c.innerHTML = I.note; c.classList.remove('cv'); if (s.cover) { cover(s.cover).then(u => { if (u) d.style.setProperty('--wbg', `linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.75)),url("${u}") center/cover`); }); } }
     if (s.tops) d.querySelectorAll('.wlist>div').forEach((x, j) => { const [id, e] = s.tops[j]; x.querySelector('b').textContent = e.t || 'Canción'; x.querySelector('small').textContent = (e.a || 'Artista desconocido') + ' · ' + fmtDur(e.sec); x.dataset.id = id; const sg = songOf(id); if (sg) setCv(x.querySelector('.cv'), sg); else x.querySelector('.cv').innerHTML = I.note; });
+    if (s.fl) d.querySelectorAll('.wfls .cv').forEach((c, j) => { if (s.fl[j]) setCv(c, s.fl[j]); else c.remove(); });
+    if (s.mg) d.querySelectorAll('.wmg>div').forEach((c, m) => { const e = s.mg[m]; if (e) { const so = songOf(e.id); c.title = so.title; cover(so).then(u => { if (u) c.style.backgroundImage = `url("${u}")`; else c.insertAdjacentHTML('afterbegin', I.note); }); } });
+    if (s.obs) { setCv(d.querySelector('.wvin .cv'), s.obs); cover(s.obs).then(u => { if (u) d.querySelector('.wvin .dsc').style.setProperty('--lb', `url("${u}")`); }); }
+    if (s.dsc) setCv(d.querySelector('.wdc'), s.dsc);
+    if (s.aura) { const tl = D.ys.slice(0, 3).map(([id]) => songOf(id)).filter(Boolean), [a1, a2] = accs(); d.style.setProperty('--a1', a1); d.style.setProperty('--a2', a2); d.style.setProperty('--a3', '#30d1d1'); tl.forEach((x, j) => loadImg(x).then(im => { if (!im) return; try { const c = document.createElement('canvas'); c.width = c.height = 6; const g = c.getContext('2d'); g.drawImage(im, 0, 0, 6, 6); const p = g.getImageData(0, 0, 6, 6).data; let r = 0, gg = 0, b = 0, w = 0; for (let k = 0; k < p.length; k += 4) { const sat = Math.max(p[k], p[k + 1], p[k + 2]) - Math.min(p[k], p[k + 1], p[k + 2]) + 8; r += p[k] * sat; gg += p[k + 1] * sat; b += p[k + 2] * sat; w += sat; } const L = v => Math.min(255, Math.round(v / w * 1.25)); d.style.setProperty('--a' + (j + 1), `rgb(${L(r)},${L(gg)},${L(b)})`); } catch {} })); }
+    if (s.quiz) {
+      const box = d.querySelector('.wquiz');
+      box.querySelectorAll('button').forEach((b, j) => { const o = s.quiz[j]; setCv(b.querySelector('.cv'), o); b.querySelector('b').textContent = o.title; b.querySelector('small').textContent = o.artist || ''; b.onclick = e => {
+        e.stopPropagation(); if (box.classList.contains('done') || !wr) return; box.classList.add('done'); wr.qa = true; $('wr').classList.remove('quiz');
+        const ok = o.id === s.ans, rb = box.querySelector(`[data-q="${CSS.escape(s.ans)}"]`); rb.classList.add('ok'); if (!ok) b.classList.add('no');
+        const c = centro(ok ? b : rb); if (ok) hearts(c.x, c.y, 14);
+        d.querySelector('.wqr').textContent = ok ? '¡Exacto! Te la sabes de memoria' : 'Casi… era “' + s0.title + '”';
+        const at = wr.i; setTimeout(() => { if (wr && wr.i === at) wrGo(at + 1); }, 2200);
+      }; });
+    }
     if (s.fin) wrShareImg(D).then(b => { if (!b || !wr) return; wr.img = b; d.querySelector('.wprev').src = URL.createObjectURL(b); }).catch(() => {});
-    d.querySelectorAll('[data-act]').forEach(b => { b.onclick = e => { e.stopPropagation(); const a = b.dataset.act; if (a === 'play' && s0) { wsStop(); WS.off = true; WS.resume = false; wsPill(); playIds([id0]); } else if (a === 'again') wrGo(0); else if (a === 'share') { if (wr.img) showShare(wr.img, `mi-${y}-en-musica.png`, `Mi ${y} en música ♥`, 'Compartir tu resumen'); else toast('Un segundo, preparando la imagen…'); } }; });
+    d.querySelectorAll('[data-act]').forEach(b => { b.onclick = e => { e.stopPropagation(); const a = b.dataset.act; if (a === 'play' && s0) { wsStop(); WS.off = true; WS.resume = false; wsPill(); playIds([id0]); } else if (a === 'again') wrGo(0); else if (a === 'pl') { const ids = D.ys.map(([id]) => id).filter(id => songOf(id)).slice(0, 30), nm = 'Lo mejor de ' + y, ex = playlists.find(p => p.name === nm); savePl(l => { const q = l.playlists.find(p => p.name === nm); if (q) q.songs = ids; else l.playlists.push({ id: 'p' + Date.now().toString(36), name: nm, songs: ids }); }, (ex ? 'Actualizada' : 'Creada') + ' tu playlist “' + nm + '” · ' + ids.length + ' canciones'); } else if (a === 'share') { if (wr.img) showShare(wr.img, `mi-${y}-en-musica.png`, `Mi ${y} en música ♥`, 'Compartir tu resumen'); else toast('Un segundo, preparando la imagen…'); } }; });
   });
   WS.off = !pool.length; WS.resume = !au.paused && !WS.off; if (WS.resume) au.pause(); if (!WS.off) wsInit();
-  wr = { i: -1, n: S.length, y, img: null, snd: S.map(s => s.snd || null) }; el.hidden = false; document.body.style.overflow = 'hidden'; wsPill(); wrGo(0);
+  wr = { i: -1, n: S.length, y, img: null, snd: S.map(s => s.snd || null), meta: S.map(s => ({ quiz: !!s.quiz, dur: s.dur || '' })), qa: false }; el.hidden = false; document.body.style.overflow = 'hidden'; wsPill(); wrGo(0);
 }
 function wrGo(i) {
   if (!wr) return; if (i >= wr.n) return wrClose(); i = Math.max(0, i);
   const sl = [...$('wst').children], bs = [...$('wbars').children];
   sl.forEach((s, j) => { s.classList.toggle('on', j === i); s.classList.toggle('past', j < i); });
   bs.forEach((b, j) => { b.classList.remove('on'); b.classList.toggle('done', j < i); });
-  const b = bs[i]; void b.offsetWidth; if (i < wr.n - 1) b.classList.add('on'); else b.classList.add('done');
+  const b = bs[i], mt = wr.meta[i] || {}; b.style.setProperty('--dur', mt.dur || ''); if (!mt.dur) b.style.removeProperty('--dur'); $('wr').classList.toggle('quiz', !!mt.quiz && !wr.qa); void b.offsetWidth; if (i < wr.n - 1) b.classList.add('on'); else b.classList.add('done');
   wr.i = i; svPlay(sl[i]); wsPlay(wr.snd[i]);
   b.querySelector('u').onanimationend = () => { if (wr && wr.i === i) wrGo(i + 1); };
 }
-function wrClose() { $('wr').hidden = true; wr = null; wsStop(); if (WS.resume) au.play().catch(() => {}); WS.resume = false; $('wnp').classList.remove('on'); if ($('sv').hidden) document.body.style.overflow = ''; }
+function wrClose() { $('wr').hidden = true; $('wr').classList.remove('quiz'); wr = null; wsStop(); if (WS.resume) au.play().catch(() => {}); WS.resume = false; $('wnp').classList.remove('on'); if ($('sv').hidden) document.body.style.overflow = ''; }
 const WS = { ctx: null, els: [], cur: null, tok: 0, cors: true, off: false, resume: false, muted: localStorage.getItem('wrMute') === '1' };
 function wsEl() {
   const a = new Audio(), x = { a, g: null, v: 0, raf: 0, s: null, url: null }; a.preload = 'auto';
@@ -3682,7 +3796,8 @@ async function wrShareImg(D) {
   }
   const col = (title, rows, x) => { g.font = `700 36px ${FONT}`; g.globalAlpha = .8; g.fillText(title, x, 1110); g.globalAlpha = 1; rows.forEach((r, i) => { g.font = `900 46px ${FONT}`; g.globalAlpha = .55; g.fillText(String(i + 1), x, 1190 + i * 78); g.globalAlpha = 1; g.font = `700 44px ${FONT}`; g.fillText(fitT(g, r, 380), x + 52, 1190 + i * 78); }); };
   col('TOP ARTISTAS', D.topA.map(([n]) => n), 90); col('TOP CANCIONES', D.ys.slice(0, 5).map(([, e]) => e.t || 'Canción'), 560);
-  g.font = `700 40px ${FONT}`; g.fillText(`${D.act.length} días con música · racha de ${D.streak}`, 90, 1690);
+  g.font = `700 40px ${FONT}`; g.fillText(`${D.act.length} días con música · racha de ${D.streak}`, 90, 1650);
+  if (D.aura) { g.font = `600 34px ${FONT}`; g.globalAlpha = .85; g.fillText(fitT(g, 'Aura: ' + D.aura.name + ' ' + D.aura.emo, 900), 90, 1712); g.globalAlpha = 1; }
   g.font = `500 32px ${FONT}`; g.globalAlpha = .75; g.fillText('Hecho con ♥', 90, 1800); g.globalAlpha = 1;
   return new Promise(ok => c.toBlob(ok, 'image/png'));
 }
@@ -4118,7 +4233,14 @@ $('vzS').onclick = e => { const b = e.target.closest('button'); if (!b) return; 
 })();
 addEventListener('resize', () => { if (VZ.on) vzSize(); });
 addEventListener('keydown', e => { if (VZ.on && e.key === 'Escape') closeViz(); });
-au.addEventListener('pause', () => { if (VZ.on) vzPoke(); });
+au.addEventListener('pause', () => { if (VZ.on) vzPoke(); navGoal(); });
+function navGoal() {
+  const b = $('stBtn'); if (!b) return;
+  const sec = allStats().days[dayKey()] || 0, g = +localStorage.getItem('goal') || 60, pc = Math.min(100, sec / (g * 60) * 100), m = Math.floor(sec / 60);
+  b.style.setProperty('--gp', pc.toFixed(1)); b.classList.toggle('done', pc >= 100);
+  b.setAttribute('aria-label', `Estadísticas · ${m} de ${g} min hoy`);
+}
+setTimeout(navGoal, 400); setInterval(navGoal, 60000);
 
 // ---------- Agitar para cambiar ----------
 const SH = { on: localStorage.getItem('shk') === '1', lv: +(localStorage.getItem('shkL') || 1), bound: false, g: null, pk: [], ax: -1, sg: 0, cool: 0 };
@@ -4520,12 +4642,13 @@ let vcRec = null, vcDone = false, vcT = 0;
 const VCX = ['Siguiente', 'Pausa', 'Pon Mon Laferte', 'Tengo 20 minutos', 'Música de los 90', '¿Qué suena?'];
 $('micBtn').hidden = $('npmic').hidden = !SRec;
 function vcShow(state, text, hint, swap) {
-  const v = $('vc'); v.hidden = false; v.classList.remove('out', 'on', 'ok', 'bad'); if (state) v.classList.add(state);
+  const v = $('vc'); v.hidden = false; v.classList.remove('out', 'on', 'ok', 'bad'); if (state) v.classList.add(state); $('micBtn').classList.toggle('lis', state === 'on');
   const T = $('vcT'); if (text != null && T.textContent !== text) { T.textContent = text; if (swap) { T.classList.remove('swap'); void T.offsetWidth; T.classList.add('swap'); } }
   if (hint != null) $('vcH').textContent = hint;
   $('vcO').innerHTML = state === 'ok' ? I.check : state === 'bad' ? I.x : I.mic + '<i></i><i></i>';
 }
 function vcClose(ms) {
+  $('micBtn').classList.remove('lis');
   clearTimeout(vcT); vcT = setTimeout(() => { const v = $('vc'); if (calm()) { v.hidden = true; return; } v.classList.add('out'); setTimeout(() => { v.hidden = true; v.classList.remove('out'); }, 250); }, ms || 0);
   try { if (vcRec) vcRec.abort(); } catch {}
 }
