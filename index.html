@@ -1544,7 +1544,7 @@ dialog.geo .qtop{flex:none}
   <label class="row-ck"><input type="checkbox" id="rOn"> Recordatorios cariñosos</label>
   <div id="stor"></div>
   <button class="pill" id="dupBtn" type="button" style="margin-top:12px">Buscar canciones repetidas</button>
-  <p style="margin:16px 0 0;font-size:12px">Versión 28 · Hecho con <b class="heart" style="font-weight:400">♥</b></p>
+  <p style="margin:16px 0 0;font-size:12px">Versión 29 · Hecho con <b class="heart" style="font-weight:400">♥</b></p>
   <div class="act"><button class="pill" id="cCancel">Cancelar</button><button class="pill pri" id="cSave">Guardar</button></div></dialog>
 
 <script>
@@ -1883,15 +1883,34 @@ $('rmAll').onclick = async () => {
 
 // ---------- Reproducción ----------
 const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+const aSess = t => { try { if (navigator.audioSession && navigator.audioSession.type !== t) navigator.audioSession.type = t; } catch {} };
+aSess('playback');
+let nxP = null;
+async function srcFor(s) {
+  const f = dl.has(s.id) ? await tx('f', 'readonly', st => st.get(s.id)) : null;
+  if (f) return { url: URL.createObjectURL(f.blob), blob: true };
+  if (!navigator.onLine || !cfg) return null;
+  return { url: await presign('GET', s.id), blob: false };
+}
+function nxDrop() { if (nxP && nxP.r && nxP.r.blob) URL.revokeObjectURL(nxP.r.url); nxP = null; }
+async function nxPrep() {
+  if (rep === 2 || !queue.length || (cur === queue.length - 1 && rep === 0)) return;
+  const s = queue[(cur + 1) % queue.length]; if (!s || s.id === curId || (nxP && nxP.id === s.id)) return;
+  nxDrop(); const o = nxP = { id: s.id, r: null, at: 0 };
+  try { const r = await srcFor(s); if (nxP === o && r) { o.r = r; o.at = Date.now(); } else if (r && r.blob) URL.revokeObjectURL(r.url); } catch { if (nxP === o) nxP = null; }
+}
+au.addEventListener('timeupdate', () => { const d = au.duration; if (d && isFinite(d) && d - au.currentTime < 45 && !au.src.startsWith('data:')) nxPrep(); });
 async function reproducir(i) {
   const s = queue[i]; if (!s) return;
   const fin = xfIn; xfIn = false; if (!fin) { xgStop(250); xfUnramp(); } if (xf.on) xfCtx();
+  aSess('playback');
   if (!unlocked) { au.src = SILENT; au.play().catch(() => {}); unlocked = true; } // permite reproducir tras esperar la firma
-  const f = dl.has(s.id) ? await tx('f', 'readonly', st => st.get(s.id)) : null;
+  let r = null;
+  if (nxP && nxP.id === s.id && nxP.r && Date.now() - nxP.at < 3600000) { r = nxP.r; nxP = null; }
+  else { nxDrop(); r = await srcFor(s); }
+  if (!r) { au.muted = false; toast('Sin conexión: descarga esta canción para escucharla'); return; }
   if (blobUrl) { URL.revokeObjectURL(blobUrl); blobUrl = null; }
-  if (f) { blobUrl = URL.createObjectURL(f.blob); au.src = blobUrl; }
-  else if (!navigator.onLine || !cfg) { au.muted = false; toast('Sin conexión: descarga esta canción para escucharla'); return; }
-  else au.src = await presign('GET', s.id);
+  if (r.blob) blobUrl = r.url; au.src = r.url;
   cur = i; curId = s.id; listenSong = null;
   if (fin && xfVolOk) au.volume = 0; au.muted = false;
   try { await au.play(); } catch {}
@@ -1918,7 +1937,7 @@ function syncNp() {
   const s = queue[cur]; $('mini').style.display = s ? 'flex' : 'none'; syncCtl(); if (!s) return;
   if (lastNp !== s.id) { lastNp = s.id; [$('nt'), $('na'), $('mt'), $('ma')].forEach(e => { e.style.setProperty('--sx', navDir * 22 + 'px'); e.classList.remove('swap'); void e.offsetWidth; e.classList.add('swap'); }); $('npc').classList.remove('pop'); void $('npc').offsetWidth; $('npc').classList.add('pop'); $('vrec').classList.remove('pop'); void $('vrec').offsetWidth; $('vrec').classList.add('pop'); navDir = 1; }
   $('mt').textContent = $('nt').textContent = s.title; $('ma').textContent = $('na').textContent = s.artist || 'Artista desconocido';
-  setCv($('mcv'), s); setCv($('npc'), s); setCv($('vlbl'), s); drawWave(s); if (VZ.on) vzSong(s, true); if (hfOn) syncHf(true);
+  setCv($('mcv'), s); setCv($('npc'), s); setCv($('vlbl'), s); drawWave(s); if (VZ.on && !document.hidden) vzSong(s, true); if (hfOn) syncHf(true);
   $('npdl').innerHTML = dl.has(s.id) ? I.check + ' Descargada · quitar' : I.down + ' Descargar';
   $('npfav').classList.toggle('on', favs.includes(s.id));
   if (beat === s.id && favs.includes(s.id)) { $('npfav').classList.remove('beat'); void $('npfav').offsetWidth; $('npfav').classList.add('beat'); } beat = null; $('npshuf').classList.toggle('on', shuf); $('nprep').classList.toggle('on', rep > 0); $('nprep').innerHTML = rep === 2 ? I.rep1 : I.rep;
@@ -4855,6 +4874,7 @@ function vcShow(state, text, hint, swap) {
   $('vcO').innerHTML = state === 'ok' ? I.check : state === 'bad' ? I.x : I.mic + '<i></i><i></i>';
 }
 function vcClose(ms) {
+  aSess('playback');
   $('micBtn').classList.remove('lis');
   clearTimeout(vcT); vcT = setTimeout(() => { const v = $('vc'); if (calm()) { v.hidden = true; return; } v.classList.add('out'); setTimeout(() => { v.hidden = true; v.classList.remove('out'); }, 250); }, ms || 0);
   try { if (vcRec) vcRec.abort(); } catch {}
@@ -5031,7 +5051,7 @@ function skyBuild() {
   skySet();
 }
 function skySet() { const el = $('sky'), p = skyPhase(); if (!el.classList.contains(p)) { el.classList.remove('dawn', 'day', 'dusk', 'night'); el.classList.add(p); } }
-skyBuild(); setInterval(skySet, 300000); document.addEventListener('visibilitychange', () => { if (!document.hidden) skySet(); });
+skyBuild(); setInterval(skySet, 300000); document.addEventListener('visibilitychange', () => { if (document.hidden) return; skySet(); aSess('playback'); if (VZ.on && queue[cur]) vzSong(queue[cur], false); });
 
 // ---------- Carruseles con profundidad ----------
 function flowBind(r) {
