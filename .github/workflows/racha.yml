@@ -1,0 +1,21 @@
+name: Recordatorios de racha
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm i --no-save --no-package-lock web-push@3
+      - run: node .github/scripts/racha.mjs
+        env:
+          VAPID_PUBLIC: BIRJyMhkKJrBiYJ23hjb-EHLf7ugSUcE1Kf2YAdKI4hsb1zLyYAEi4WmpoK0AOrsZh0imHOqwPNGiO945wy8RLQ
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
