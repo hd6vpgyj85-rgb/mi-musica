@@ -2,5 +2,7 @@
   "endpoint": "s3.us-east-005.backblazeb2.com",
   "bucket": "musicly",
   "keyID": "0054f2f3bfe93db0000000002",
-  "applicationKey": "K005PyLKiyJ9nHR/UI8NM3dy7DadIzM"
+  "applicationKey": "K005PyLKiyJ9nHR/UI8NM3dy7DadIzM",
+  "reqKeyID": "0054f2f3bfe93db0000000003",
+  "reqKey": "K0056T5M6Ox4Jg1vfXlZAf9XtcTUOOg"
 }
