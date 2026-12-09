@@ -189,6 +189,51 @@ input::-webkit-calendar-picker-indicator{display:none!important}
 #arPrev .nada{padding:8px 2px;font-size:14px;color:var(--mute)}
 #plTools button{display:block;margin:12px auto 0;font-size:15px;font-weight:500;color:var(--acc)}
 #plTools #plDel{color:var(--bad)}
+.rch{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0;padding:6px 12px 6px 8px;border-radius:20px;background:var(--fill);color:var(--ink);font-size:14px;transition:transform .25s cubic-bezier(.34,1.5,.4,1)}
+.rch:active{transform:scale(.95)}
+.rch .fl{width:22px;height:22px;filter:grayscale(1) opacity(.45);transition:filter .5s}
+.rch.on .fl,.rch.pend .fl{filter:none}
+.rch.on .fl{animation:kqstf 1.6s ease-in-out infinite;transform-origin:50% 90%}
+.rch.pend .fl{animation:kqstp 2s ease-in-out infinite}
+.rch b{font-size:16px;font-weight:800}.rch span{color:var(--mute);font-size:13.5px}
+.rch em{display:inline-flex;align-items:center;gap:3px;margin-left:4px;padding-left:9px;border-left:1px solid var(--line);font-style:normal;font-weight:700;font-size:13.5px;color:#4aa8ff}.rch em svg{width:15px;height:15px}
+.fl .fo{fill:#ff7a1a}.fl .fi{fill:#ffd23f}
+@keyframes kqstf{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.08,1.12) rotate(2deg)}}
+@keyframes kqstp{0%,100%{opacity:1}50%{opacity:.45}}
+.stkd{text-align:center}
+.stk-ev{margin:-4px -4px 14px;padding:12px 14px;border-radius:14px;text-align:left;background:var(--fill);animation:kqrqin .5s cubic-bezier(.2,.8,.2,1) both}
+.stk-ev b{display:flex;align-items:center;gap:6px;font-size:15.5px}.stk-ev b svg{width:18px;height:18px}.stk-ev span{display:block;margin-top:3px;font-size:13.5px;color:var(--mute)}
+.stk-ev.frz{background:color-mix(in srgb,#4aa8ff 16%,transparent)}.stk-ev.frz b{color:#2d8ef0}
+.stk-ev.bad{background:color-mix(in srgb,var(--bad) 14%,transparent)}.stk-ev.bad b{color:var(--bad)}
+.stk-ev.ms{background:linear-gradient(120deg,#ff7a1a,#ff2d55);color:#fff}.stk-ev.ms span{color:rgba(255,255,255,.88)}
+.stk-hero{display:grid;justify-items:center;padding:6px 0 4px}
+.stk-fl{position:relative;width:112px;height:112px;display:grid;place-items:center}
+.stk-fl .fl{width:104px;height:104px;transform-origin:50% 92%;filter:drop-shadow(0 12px 22px rgba(255,110,20,.45));animation:kqstf 1.8s ease-in-out infinite}
+.stk-fl.off .fl{filter:grayscale(1) opacity(.35);animation:none}
+.stk-fl:not(.on):not(.off) .fl{animation:kqstp 2.2s ease-in-out infinite}
+.stk-fl i{position:absolute;left:50%;bottom:22px;width:6px;height:6px;border-radius:50%;background:#ffb02e;opacity:0;animation:kqsts 2.4s ease-out infinite}
+.stk-fl i:nth-of-type(1){margin-left:-24px}.stk-fl i:nth-of-type(2){margin-left:14px;animation-delay:.6s}.stk-fl i:nth-of-type(3){margin-left:-6px;animation-delay:1.2s}.stk-fl i:nth-of-type(4){margin-left:24px;animation-delay:1.8s}
+.stk-fl.off i{display:none}
+@keyframes kqsts{0%{opacity:0;transform:translateY(0) scale(1)}20%{opacity:1}100%{opacity:0;transform:translateY(-70px) scale(.3)}}
+.stk-hero b{margin-top:2px;font-size:56px;line-height:1;font-weight:900;letter-spacing:-.04em;background:linear-gradient(180deg,#ffb02e,#ff4d1a);-webkit-background-clip:text;background-clip:text;color:transparent;animation:kqstn .7s cubic-bezier(.34,1.5,.4,1) both}
+@keyframes kqstn{from{opacity:0;transform:scale(.5)}}
+.stk-hero span{font-size:16px;font-weight:600}.stk-hero small{margin-top:4px;font-size:13.5px;color:var(--mute)}
+.stk-wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:18px 0 4px}
+.stk-wk div{display:grid;justify-items:center;gap:5px;animation:kqrqin .4s calc(var(--i)*45ms) both}
+.stk-wk i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--fill)}
+.stk-wk .on i{background:linear-gradient(160deg,#ffb02e,#ff4d1a)}.stk-wk .on .fl{width:22px;height:22px}.stk-wk .on .fo{fill:#fff}.stk-wk .on .fi{fill:#ffd9a8}
+.stk-wk .frz i{background:color-mix(in srgb,#4aa8ff 22%,transparent);color:#2d8ef0}.stk-wk .frz svg{width:19px;height:19px}
+.stk-wk .today i{box-shadow:inset 0 0 0 2px #ff7a1a;animation:kqstp 2s ease-in-out infinite}
+.stk-wk span{font-size:11.5px;font-weight:600;color:var(--mute)}
+.stkd h4{margin:22px 2px 10px;text-align:left;font-size:13px;font-weight:600;color:var(--mute)}
+.stk-fz{display:flex;gap:6px;justify-content:space-between}
+.stk-fz i{flex:1;aspect-ratio:1;max-width:42px;border-radius:12px;display:grid;place-items:center;background:var(--fill);color:var(--mute);opacity:.5;animation:kqrqin .4s calc(var(--i)*40ms) both}
+.stk-fz i.on{opacity:1;color:#fff;background:linear-gradient(160deg,#7cc4ff,#2d8ef0);box-shadow:0 6px 14px -6px #2d8ef0}
+.stk-fz svg{width:20px;height:20px}.stk-fz i.on svg{animation:kqstz 6s linear infinite}
+@keyframes kqstz{to{transform:rotate(360deg)}}
+.stkd .xfh{text-align:left}.stkd .row-ck{text-align:left}
+.stk-how{margin:18px 0 0!important;padding:12px;border-radius:12px;background:var(--fill);text-align:left;font-size:12.5px!important;line-height:1.5}
+html.calm .rch *,html.calm .stkd *{animation:none!important}
 .lc-m{display:flex;align-items:center;gap:10px;margin:12px 0 8px}.lc-m i{flex:1;height:6px;border-radius:3px;background:var(--fill);overflow:hidden}.lc-m u{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .8s cubic-bezier(.2,.8,.2,1)}.lc-m span{font-size:12.5px;color:var(--mute);white-space:nowrap}
 .vx-an{margin:14px auto 0!important;max-width:32ch;font-size:12px!important}
 .rqd{position:relative;display:flex;align-items:center;gap:12px;margin:16px 0 2px;padding:12px 12px 12px 12px;border-radius:18px;cursor:pointer;color:#fff;overflow:hidden;background:linear-gradient(120deg,var(--acc),var(--acc2));box-shadow:0 14px 34px -14px var(--acc);animation:kqrdin .7s cubic-bezier(.34,1.4,.4,1) both}
@@ -1551,6 +1596,7 @@ dialog.geo.full .gm-seg button.on{background:color-mix(in srgb,var(--bg) 90%,tra
 <main>
   <h1>Biblioteca</h1>
   <p id="hi" class="hi"></p>
+  <button id="stk" class="rch" type="button" hidden></button>
   <section id="arHero" hidden></section>
   <div id="arFx" hidden></div>
   <div id="off" hidden>Sin conexión · solo descargadas</div>
@@ -1684,6 +1730,7 @@ dialog.geo.full .gm-seg button.on{background:color-mix(in srgb,var(--bg) 90%,tra
 <dialog id="dInb" class="glass"><h3>Pedidos</h3><p id="inbSub"></p><div class="inb" id="inbList"></div><div class="act"><button class="pill" id="inbClose" type="button">Cerrar</button></div></dialog>
 <dialog id="dVs" class="glass vs"><h3>Visitantes</h3><p>Solo tú ves esto. No se guarda ningún dato personal.</p><div class="vs-seg" id="vsSeg"><i></i><button data-r="7" class="on" type="button">7 días</button><button data-r="30" type="button">30 días</button></div><div id="vsBody"></div><div class="act"><button class="pill" id="vsClose" type="button">Cerrar</button></div></dialog>
 <div id="welc" class="wl" hidden></div>
+<dialog id="dStk" class="glass stkd"><div class="stk-ev" id="stkEv" hidden></div><div class="stk-hero"><div class="stk-fl" id="stkFl"><svg viewBox="0 0 24 24" class="fl"><path class="fo" d="M12 1.8c.9 3.4-1.6 5.1-1.6 7.7 0 1.4 1 2.4 2.1 2.4 1.5 0 2.3-1.3 2-3.1 2.5 1.7 3.8 4.4 3.8 6.7A6.3 6.3 0 0 1 5.7 15.6C5.7 10.6 11 8.2 12 1.8z"/><path class="fi" d="M12 13.2c.3 1.4-.7 2.1-.7 3.1 0 .7.5 1.2 1.1 1.2.8 0 1.2-.7 1.1-1.6 1.1.8 1.6 1.9 1.6 2.8a3.1 3.1 0 0 1-6.2 0c0-2.4 2.6-3.6 3.1-5.5z"/></svg><i></i><i></i><i></i><i></i></div><b id="stkN">0</b><span id="stkL">días seguidos</span><small id="stkB"></small></div><div class="stk-wk" id="stkWk"></div><h4>Congeladores</h4><div class="stk-fz" id="stkFz"></div><p class="xfh" id="stkFzT"></p><div id="stkPs"><h4>Recordatorio</h4><label class="row-ck"><input type="checkbox" id="stkPush"> Avisarme si no he escuchado</label><div class="xfb" id="stkPushBox" hidden><div class="xfr"><span>Hora del aviso</span><b id="stkHv">8 p. m.</b></div><input type="range" id="stkH" min="8" max="23" step="1" aria-label="Hora del aviso"></div><p class="xfh" id="stkPushT" hidden></p></div><p class="stk-how">Escucha al menos 30 segundos al día para mantener tu racha. Si un día no escuchas, se usa un congelador solo y tu racha sigue viva. Recibes 3 congeladores cada mes y puedes juntar hasta 7.</p><div class="act"><button class="pill" id="stkClose" type="button">Cerrar</button></div></dialog>
 <dialog id="dEdit" class="glass"><h3>Editar canción</h3>
   <div class="urow" style="border:0"><div class="cv" id="ecv"></div><div class="f"><input type="text" id="et" placeholder="Nombre"><input type="text" id="ea" placeholder="Artista" list="arList"><small>Toca la portada para cambiarla</small></div></div>
   <div class="act"><button class="pill bad" id="eDel">Eliminar de la nube</button><button class="pill" id="eCancel">Cancelar</button><button class="pill pri" id="eSave">Guardar</button></div></dialog>
@@ -1726,7 +1773,7 @@ dialog.geo.full .gm-seg button.on{background:color-mix(in srgb,var(--bg) 90%,tra
   <div id="stor"></div>
   <button class="pill adm" id="dupBtn" type="button" style="margin-top:12px">Buscar canciones repetidas</button>
   <div class="adm vsec" id="visSec"><h4 class="sh" style="margin:22px 0 0">Visitantes</h4><p class="xfh">Comparte tu música para que otras personas solo puedan escucharla. Nadie más podrá subir, editar ni borrar canciones.</p><div class="vst"><p><i>1</i><span>En Backblaze entra a <b>Application Keys</b> → <b>Add a New Application Key</b>. Elige solo tu bucket y en <b>Type of Access</b> marca <b>Read Only</b>.</span></p><p><i>2</i><span>Pega aquí esa clave de solo lectura. Con ella se puede escuchar, pero nunca subir ni borrar.</span></p></div><label for="vk1">keyID de solo lectura</label><input type="text" id="vk1" autocapitalize="off" autocorrect="off"><label for="vk2">applicationKey de solo lectura</label><input type="text" id="vk2" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="vst"><p><i>3</i><span>Opcional, para recibir pedidos: crea otra clave con <b>Solo escritura</b> y en <b>Prefijo del nombre del archivo</b> escribe <b>pedidos/</b>. Pégala aquí.</span></p></div><label for="vk3">keyID para pedidos</label><input type="text" id="vk3" autocapitalize="off" autocorrect="off"><label for="vk4">applicationKey para pedidos</label><input type="text" id="vk4" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="vst"><p><i>4</i><span>Comparte el enlace, o copia <b>public.json</b> y pégalo en el repositorio para que el sitio abra así para todos.</span></p></div><div class="vbt"><button class="pill" id="visLink" type="button">Copiar enlace</button><button class="pill" id="visJson" type="button">Copiar public.json</button></div><p class="vin" id="visInfo" hidden></p><h4 class="sh" style="margin:26px 0 0">Portada para visitantes</h4><p class="xfh">Así te verán al entrar a tu sitio.</p><div class="sit-ed"><div class="cv sit-pic" id="sitePic" role="button" aria-label="Elegir foto"></div><div class="sit-f"><label for="siteName">Nombre</label><input type="text" id="siteName" maxlength="40" placeholder="Ej: La música de Ly"><label for="siteTag">Frase</label><input type="text" id="siteTag" maxlength="90" placeholder="Ej: Canciones para cada momento"></div></div><button class="pill" id="siteSave" type="button" style="margin-top:12px">Guardar portada</button></div>
-  <p style="margin:16px 0 0;font-size:12px">Versión 36 · Hecho con <b class="heart" style="font-weight:400">♥</b></p>
+  <p style="margin:16px 0 0;font-size:12px">Versión 37 · Hecho con <b class="heart" style="font-weight:400">♥</b></p>
   <div class="act"><button class="pill" id="cCancel">Cancelar</button><button class="pill pri" id="cSave">Guardar</button></div></dialog>
 
 <script>
@@ -1907,7 +1954,7 @@ function pintar(err) {
   const curAl = tab === 'al' && openAl ? albs.find(a => a.k === openAl) : null;
   if (openAr && !(arts || allArtists()).find(a => a.name === openAr)) openAr = null;
   const ttl = tab === 'al' ? (curAl ? curAl.name : 'Álbumes') : tab === 'ar' ? openAr || 'Artistas' : tab === 'pl' ? (openPl ? (virt(openPl) || playlists.find(p => p.id === openPl)).name : openFd ? folders.find(f => f.id === openFd).name : 'Playlists') : 'Biblioteca';
-  document.querySelector('h1').textContent = ttl; $('navt').textContent = ttl; $('hi').hidden = ttl !== 'Biblioteca'; $('sky').hidden = ttl !== 'Biblioteca';
+  document.querySelector('h1').textContent = ttl; $('navt').textContent = ttl; $('hi').hidden = ttl !== 'Biblioteca'; $('stk').hidden = ttl !== 'Biblioteca' || !stk; $('sky').hidden = ttl !== 'Biblioteca';
   if (lastTitle !== ttl) { lastTitle = ttl; const h = document.querySelector('h1'); h.classList.remove('swap'); void h.offsetWidth; h.classList.add('swap'); }
   $('back').hidden = !(tab === 'pl' && (openPl || openFd)) && !(tab === 'ar' && openAr) && !curAl; $('arTools').hidden = !(tab === 'ar' && openAr) || VIS(); $('plTools').hidden = !(tab === 'pl' && openPl && !isVirt(openPl) && !isPub(openPl)); $('mixTools').hidden = !(tab === 'pl' && openPl && isVirt(openPl) && openPl !== 'favs');
   const t = $('q').value.trim(), qn = norm(t); sToks = qn ? qn.split(' ') : []; const srch = !!sToks.length || !!sYear;
@@ -2346,6 +2393,7 @@ function track() {
     { const y = String(new Date().getFullYear()), ym = stats.ys[y] || (stats.ys[y] = {}), ye = ym[s.id] || (ym[s.id] = { sec: 0, t: '', a: '' }); ye.sec += d; ye.t = s.title; ye.a = s.artist || ''; }
     const k = dayKey(); stats.days[k] = (stats.days[k] || 0) + d; { const mm = (stats.ms || (stats.ms = {}))[k.slice(0, 7)] || (stats.ms[k.slice(0, 7)] = {}); mm[s.id] = Math.round(((mm[s.id] || 0) + d) * 10) / 10; } (stats.hours || (stats.hours = Array(24).fill(0)))[new Date().getHours()] += d; dirty = true;
     { const hb = e.hb || (e.hb = [0, 0, 0, 0]), j = hbOf(new Date().getHours()); hb[j] = Math.round((hb[j] + d) * 10) / 10; }
+    if (stk && stk.last !== k && stats.days[k] >= 30) stkHit();
     geoTick(s.id, d); if (VIS()) vstTick(s.id, d, !counted && listenSec >= 30);
     if (!counted && listenSec >= 30) { counted = true; e.plays++; stats.plays++; coNote(s.id); }
     if (Date.now() - lastSave > 5000) { saveStats(); saveResume(s); syncCloud(); if (VIS()) { vstSave(); vstPush(); } if (Date.now() - achAt > 30000) { achAt = Date.now(); checkAch(); } }
@@ -4631,6 +4679,131 @@ $('siteSave').onclick = async () => {
   } catch { toast('No se pudo guardar'); }
   b.disabled = false;
 };
+const VAPID = 'BIRJyMhkKJrBiYJ23hjb-EHLf7ugSUcE1Kf2YAdKI4hsb1zLyYAEi4WmpoK0AOrsZh0imHOqwPNGiO945wy8RLQ', STK_MAX = 7, STK_MON = 3, STK_MS = [3, 7, 14, 30, 50, 100, 150, 200, 365, 500, 1000];
+const FLAME = '<svg viewBox="0 0 24 24" class="fl"><path class="fo" d="M12 1.8c.9 3.4-1.6 5.1-1.6 7.7 0 1.4 1 2.4 2.1 2.4 1.5 0 2.3-1.3 2-3.1 2.5 1.7 3.8 4.4 3.8 6.7A6.3 6.3 0 0 1 5.7 15.6C5.7 10.6 11 8.2 12 1.8z"/><path class="fi" d="M12 13.2c.3 1.4-.7 2.1-.7 3.1 0 .7.5 1.2 1.1 1.2.8 0 1.2-.7 1.1-1.6 1.1.8 1.6 1.9 1.6 2.8a3.1 3.1 0 0 1-6.2 0c0-2.4 2.6-3.6 3.1-5.5z"/></svg>', SNOW = '<svg viewBox="0 0 24 24" class="s sn"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9 3.5l3 2 3-2M9 20.5l3-2 3 2M3.9 10.6l.4-3.6-3.2-1.6M20.1 13.4l-.4 3.6 3.2 1.6M3.9 13.4l.4 3.6-3.2 1.6M20.1 10.6l-.4-3.6 3.2-1.6"/></svg>';
+const dayAdd = (k, n) => { const [y, m, d] = k.split('-').map(Number); return dayKey(new Date(y, m - 1, d + n)); };
+const heard = k => ((stats.days || {})[k] || 0) >= 30;
+let stk = JSON.parse(localStorage.getItem('stk') || 'null'), stkNew = [];
+const stkSave = () => { try { localStorage.setItem('stk', JSON.stringify(stk)); } catch {} };
+const dias = n => n === 1 ? 'día' : 'días';
+function stkInit() {
+  const t = dayKey(), y = dayAdd(t, -1), last = heard(t) ? t : heard(y) ? y : null; let n = 0;
+  for (let d = last; d && heard(d) && n < 5000; d = dayAdd(d, -1)) n++;
+  stk = { n, best: n, last, thru: y, frz: STK_MON, mon: t.slice(0, 7), fz: [] }; stkSave();
+}
+function stkCheck() {
+  if (!stk) stkInit();
+  const t = dayKey(), y = dayAdd(t, -1), cm = t.slice(0, 7);
+  if (stk.mon !== cm) {
+    const [y1, m1] = stk.mon.split('-').map(Number), [y2, m2] = cm.split('-').map(Number), k = (y2 - y1) * 12 + (m2 - m1);
+    if (k > 0) { const was = stk.frz; stk.frz = Math.min(STK_MAX, stk.frz + k * STK_MON); if (stk.frz > was) stkNew.push({ t: 'grant', n: stk.frz - was }); }
+    stk.mon = cm;
+  }
+  const from = [stk.last || '', stk.thru || ''].sort().pop();
+  let d = from ? dayAdd(from, 1) : y, i = 0, used = 0;
+  for (; d <= y && i < 400; d = dayAdd(d, 1), i++) {
+    if (heard(d)) { stk.n++; stk.last = d; stk.best = Math.max(stk.best, stk.n); continue; }
+    if (stk.n > 0) {
+      if (stk.frz > 0) { stk.frz--; used++; stk.fz.push(d); }
+      else { stkNew.push({ t: 'lost', n: stk.n }); stk.n = 0; }
+    }
+  }
+  if (used) stkNew.push({ t: 'frz', n: used });
+  stk.fz = stk.fz.slice(-60); if (!stk.thru || stk.thru < y) stk.thru = y; stkSave();
+}
+function stkHit() {
+  stkCheck(); const t = dayKey(); if (stk.last === t) return;
+  stk.n++; stk.last = t; stk.best = Math.max(stk.best, stk.n); stkSave(); stkDraw(true); pushSync();
+  if (STK_MS.includes(stk.n)) stkOpen('ms'); else toast('🔥 ¡' + stk.n + ' ' + dias(stk.n) + ' seguidos!');
+}
+function stkDraw(pop) {
+  const el = $('stk'); if (!stk) return;
+  const on = stk.last === dayKey();
+  el.classList.toggle('on', on); el.classList.toggle('pend', !on && stk.n > 0);
+  el.innerHTML = FLAME + '<b>' + stk.n + '</b><span>' + (stk.n ? dias(stk.n) + (on ? '' : ' · escucha hoy') : 'Empieza tu racha') + '</span><em>' + SNOW + stk.frz + '</em>';
+  el.setAttribute('aria-label', 'Racha de ' + stk.n + ' ' + dias(stk.n) + ', ' + stk.frz + ' congeladores');
+  if (pop && !calm()) el.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.18)' }, { transform: 'scale(.96)' }, { transform: 'scale(1)' }], { duration: 620, easing: 'cubic-bezier(.34,1.5,.4,1)' });
+}
+const hh12 = h => (h % 12 || 12) + (h < 12 ? ' a. m.' : ' p. m.');
+const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const pushCan = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const pushWay = () => !!(cfg && (!cfg.pub || reqOn()));
+let pushSt = Object.assign({ on: false, h: 20 }, JSON.parse(localStorage.getItem('pushSt') || '{}'));
+const pushSave = () => localStorage.setItem('pushSt', JSON.stringify(pushSt));
+const b64u = s => { const b = atob((s + '='.repeat((4 - s.length % 4) % 4)).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, c => c.charCodeAt(0)); };
+async function pushPut(body) {
+  const key = RQP + 'push/' + (VIS() ? vid : 'a-' + devId) + '.json';
+  const url = VIS() ? await presign('PUT', key, {}, 600, rqCfg()) : await presign('PUT', key);
+  const r = await fetch(url, { method: 'PUT', body: JSON.stringify(body) }); if (!r.ok) throw new Error('HTTP ' + r.status);
+}
+async function pushSync(force) {
+  if (!pushSt.on || !pushSt.sub || !stk || !navigator.onLine || !pushWay()) return;
+  const sig = [stk.n, stk.last, stk.frz, pushSt.h, dayKey(), JSON.stringify(pushSt.sub).length].join('|'); if (!force && pushSt.sig === sig) return;
+  try { await pushPut({ sub: pushSt.sub, tz: -new Date().getTimezoneOffset(), h: pushSt.h, last: stk.last, n: stk.n, frz: stk.frz, at: Date.now() }); pushSt.sig = sig; pushSave(); } catch {}
+}
+async function pushRefresh() {
+  if (!pushSt.on || !pushCan() || Notification.permission !== 'granted') return;
+  try { const reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(VAPID) }); const j = sub.toJSON(); if (JSON.stringify(j) !== JSON.stringify(pushSt.sub)) { pushSt.sub = j; pushSave(); } } catch {}
+  pushSync();
+}
+async function pushOn() {
+  if (isIOS && !standalone()) { toast('Primero agrega la app a tu pantalla de inicio'); return false; }
+  if (!pushCan()) { toast('Este navegador no permite notificaciones'); return false; }
+  const p = await Notification.requestPermission(); if (p !== 'granted') { toast('Permite las notificaciones en los ajustes del navegador'); return false; }
+  try {
+    const reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription() || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(VAPID) });
+    pushSt.on = true; pushSt.sub = sub.toJSON(); pushSt.sig = ''; pushSave(); await pushSync(true);
+    if (!pushSt.sig) throw 0;
+    toast('Listo, te avisaré a las ' + hh12(pushSt.h)); return true;
+  } catch { pushSt.on = false; pushSave(); toast('No se pudieron activar las notificaciones'); return false; }
+}
+async function pushOff() {
+  pushSt.on = false; pushSave();
+  try { await pushPut({ off: true, at: Date.now() }); } catch {}
+  try { const reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription(); if (sub) await sub.unsubscribe(); } catch {}
+  pushSt.sub = null; pushSt.sig = ''; pushSave();
+}
+function stkPushUi() {
+  const box = $('stkPs'), T = $('stkPushT'), ck = $('stkPush');
+  box.hidden = !pushWay(); ck.checked = pushSt.on; $('stkPushBox').hidden = !pushSt.on; $('stkH').value = pushSt.h; $('stkHv').textContent = hh12(pushSt.h);
+  const msg = isIOS && !standalone() ? 'En iPhone primero agrega la app a tu pantalla de inicio: toca Compartir y luego “Agregar a inicio”. Ábrela desde ahí y activa el recordatorio.' : !pushCan() ? 'Este navegador no permite notificaciones.' : pushSt.on ? 'Si a esa hora aún no escuchas nada, te llegará un aviso para que no pierdas tu racha.' : '';
+  T.textContent = msg; T.hidden = !msg; ck.disabled = !pushSt.on && (isIOS && !standalone() || !pushCan());
+}
+$('stkPush').onchange = async e => { e.target.disabled = true; if (e.target.checked) await pushOn(); else await pushOff(); e.target.disabled = false; stkPushUi(); };
+$('stkH').oninput = e => { pushSt.h = +e.target.value; $('stkHv').textContent = hh12(pushSt.h); pushSave(); };
+$('stkH').onchange = () => pushSync(true);
+function stkOpen(why) {
+  stkCheck(); const t = dayKey(), on = stk.last === t, D = $('dStk');
+  $('stkN').textContent = stk.n; $('stkL').textContent = stk.n ? dias(stk.n) + ' seguidos' : 'sin racha todavía';
+  $('stkB').textContent = on ? '¡Ya escuchaste hoy! 🎉' : stk.n ? 'Escucha algo hoy para llegar a ' + (stk.n + 1) : 'Escucha una canción hoy para empezar';
+  if (stk.best > stk.n) $('stkB').textContent += ' · Mejor racha: ' + stk.best;
+  $('stkFl').classList.toggle('on', on); $('stkFl').classList.toggle('off', !stk.n && !on);
+  const fz = new Set(stk.fz), L = ['D', 'L', 'M', 'M', 'J', 'V', 'S'];
+  $('stkWk').innerHTML = Array.from({ length: 7 }, (_, i) => { const d = dayAdd(t, i - 6), [y, m, dd] = d.split('-').map(Number), w = new Date(y, m - 1, dd).getDay(), st = heard(d) || (d === t && on) ? 'on' : fz.has(d) ? 'frz' : d === t ? 'today' : 'off'; return `<div class="${st}" style="--i:${i}"><i>${st === 'on' ? FLAME : st === 'frz' ? SNOW : ''}</i><span>${d === t ? 'Hoy' : L[w]}</span></div>`; }).join('');
+  $('stkFz').innerHTML = Array.from({ length: STK_MAX }, (_, i) => `<i class="${i < stk.frz ? 'on' : ''}" style="--i:${i}">${SNOW}</i>`).join('');
+  const nx = new Date(); nx.setMonth(nx.getMonth() + 1, 1);
+  const M = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  $('stkFzT').textContent = 'Tienes ' + stk.frz + ' de ' + STK_MAX + '. ' + (stk.frz >= STK_MAX ? 'Ya juntaste el máximo.' : 'El 1 de ' + M[nx.getMonth()] + ' recibes ' + Math.min(STK_MON, STK_MAX - stk.frz) + ' más.');
+  const E = $('stkEv'), ev = why === 'ev' ? stkNew.splice(0) : [];
+  const f = ev.find(x => x.t === 'frz'), l = ev.find(x => x.t === 'lost'), g = ev.find(x => x.t === 'grant');
+  E.className = 'stk-ev' + (l ? ' bad' : f ? ' frz' : why === 'ms' ? ' ms' : '');
+  E.innerHTML = l ? '<b>Perdiste tu racha de ' + l.n + ' ' + dias(l.n) + '</b><span>Se acabaron los congeladores. ¡Empieza una nueva hoy!</span>'
+    : f ? '<b>' + SNOW + ' Usaste ' + f.n + (f.n === 1 ? ' congelador' : ' congeladores') + '</b><span>Tu racha sigue viva. ' + (g ? 'Además recibiste ' + g.n + ' nuevos este mes.' : 'Escucha hoy para que siga creciendo.') + '</span>'
+    : g ? '<b>' + SNOW + ' Recibiste ' + g.n + (g.n === 1 ? ' congelador nuevo' : ' congeladores nuevos') + '</b><span>Te protegen si algún día no puedes escuchar.</span>'
+    : why === 'ms' ? '<b>¡' + stk.n + ' ' + dias(stk.n) + ' seguidos!</b><span>Nueva meta alcanzada. Sigue así 🔥</span>' : '';
+  E.hidden = !E.innerHTML;
+  stkPushUi(); if (!D.open) D.showModal();
+  if (why === 'ms' && !calm()) setTimeout(() => { const b = $('stkFl').getBoundingClientRect(); hearts(b.left + b.width / 2, b.top + b.height / 2, 14); }, 350);
+}
+$('stk').onclick = () => stkOpen(); $('stkClose').onclick = () => $('dStk').close();
+function stkBoot() {
+  stkCheck(); stkDraw(); if (tab === 'all') $('stk').hidden = $('hi').hidden;
+  if (stkNew.some(x => x.t !== 'grant')) setTimeout(() => stkOpen('ev'), 1200);
+  else if (stkNew.length) { const g = stkNew.splice(0)[0]; setTimeout(() => toast('❄ Recibiste ' + g.n + (g.n === 1 ? ' congelador nuevo' : ' congeladores nuevos')), 1500); }
+  pushRefresh();
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && stk) { const before = stkNew.length; stkCheck(); stkDraw(); if (stkNew.length > before && stkNew.some(x => x.t !== 'grant')) stkOpen('ev'); pushSync(); } });
 $('q').oninput = () => pintar();
 $('tAll').onclick = () => { dirX = -1; tab = 'all'; openPl = null; openFd = null; openAr = null; openAl = null; enter = true; pintar(); };
 $('tPl').onclick = () => { dirX = tab === 'all' ? 1 : -1; tab = 'pl'; openPl = null; openFd = null; openAr = null; openAl = null; enter = true; pintar(); };
@@ -5908,7 +6081,7 @@ function geoCard(w) {
 }
 $('geoOn').checked = GEO.on;
 $('geoOn').onchange = async e => { if (e.target.checked) { e.target.checked = false; await geoEnable(); } else { geoOff(); toast('Ya no se guardará la ubicación'); } };
-applyTheme(); syncCtl(); estado(); setVis(); if (cfg) skeleton(); cargar();
+applyTheme(); syncCtl(); estado(); setVis(); stkBoot(); if (cfg) skeleton(); cargar();
 if (!cfg || cfg.pub) pubFetch().then(ch => { if (ch && (!cfg || cfg.pub)) { cfg = pubCfg(); setVis(); skeleton(); cargar(); } else if (!cfg) abrir(); });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </script>
