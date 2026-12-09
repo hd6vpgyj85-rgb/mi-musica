@@ -202,15 +202,7 @@ input::-webkit-calendar-picker-indicator{display:none!important}
 @keyframes kqrdcv{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-2px)}}
 @keyframes kqrdp{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 @keyframes kqrdf{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-110px) rotate(260deg);opacity:0}}
-.sh2{position:relative;display:flex;align-items:center;gap:16px;margin:14px 0 4px;padding:18px;border-radius:22px;overflow:hidden;isolation:isolate;background:var(--fill);animation:kqshin .7s cubic-bezier(.2,.8,.2,1) both}
-.sh2-bg{position:absolute;inset:-30px;z-index:-1;background:linear-gradient(135deg,var(--acc),var(--acc2));background-size:cover;background-position:center;filter:blur(28px) saturate(1.5);opacity:.5;animation:kqshbg 14s ease-in-out infinite alternate}
-.sh2-pic{flex:none;width:84px!important;height:84px!important;border-radius:50%!important;box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--acc),0 14px 30px -10px rgba(0,0,0,.45);animation:kqshpic .9s .1s cubic-bezier(.34,1.5,.4,1) both}
-.sh2-pic.ini,.wl-pic.ini,.sit-pic.ini{display:grid;place-items:center;color:#fff;font-weight:800;font-size:34px;background:linear-gradient(135deg,var(--acc),var(--acc2))}
-.sh2-tx{min-width:0}.sh2-tx small{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.7}.sh2-tx h2{margin:2px 0 0;font-size:26px;line-height:1.08;font-weight:800;letter-spacing:-.02em}.sh2-tx p{margin:6px 0 0;font-size:14.5px;line-height:1.35;opacity:.85}.sh2-m{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:10px;font-size:12px;font-weight:600;background:var(--bg)}
-.sh2-tx>*{animation:kqshin .6s both}.sh2-tx small{animation-delay:.15s}.sh2-tx h2{animation-delay:.22s}.sh2-tx p{animation-delay:.3s}.sh2-m{animation-delay:.38s}
-@keyframes kqshin{from{opacity:0;transform:translateY(10px)}}
-@keyframes kqshpic{from{opacity:0;transform:scale(.6) rotate(-12deg)}}
-@keyframes kqshbg{to{transform:scale(1.15) rotate(6deg)}}
+.wl-pic.ini,.sit-pic.ini{display:grid;place-items:center;color:#fff;font-weight:800;font-size:34px;background:linear-gradient(135deg,var(--acc),var(--acc2))}
 .wl{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:24px;text-align:center;color:#fff;background:#000;opacity:0;transition:opacity .5s}
 .wl.on{opacity:1}.wl.out{opacity:0;transition:opacity .6s ease}.wl.out .wl-c{transform:scale(1.06);opacity:0;transition:all .6s ease}
 .wl-bg{position:absolute;inset:-60px;background:linear-gradient(135deg,var(--acc),var(--acc2));background-size:cover;background-position:center;filter:blur(40px) saturate(1.6) brightness(.75);transform:scale(1.2);transition:transform 6s ease}
@@ -222,7 +214,7 @@ input::-webkit-calendar-picker-indicator{display:none!important}
 .wl.on .wl-c small{animation:kqwlt .7s .55s both}.wl.on .wl-c h2{animation:kqwlt .8s .65s both}.wl.on .wl-c p{animation:kqwlt .8s .8s both}.wl.on .wl-c .pill{animation:kqwlt .8s 1s both}
 @keyframes kqwlp{to{opacity:1;transform:none}}
 @keyframes kqwlt{from{opacity:0;transform:translateY(16px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
-html.calm .wl *,html.calm .rqd,html.calm .rqd *,html.calm .sh2,html.calm .sh2 *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}
+html.calm .wl *,html.calm .rqd,html.calm .rqd *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}
 .sit-ed{display:flex;gap:14px;align-items:flex-end;margin-top:10px}
 .sit-pic{flex:none;width:84px!important;height:84px!important;border-radius:50%!important;cursor:pointer;display:grid;place-items:center;color:var(--acc);background:var(--fill);background-size:cover;background-position:center}
 .sit-f{flex:1;min-width:0}.sit-f label:first-child{margin-top:0}
@@ -1559,7 +1551,6 @@ dialog.geo.full .gm-seg button.on{background:color-mix(in srgb,var(--bg) 90%,tra
 <main>
   <h1>Biblioteca</h1>
   <p id="hi" class="hi"></p>
-  <section id="siteHero" class="sh2" hidden></section>
   <section id="arHero" hidden></section>
   <div id="arFx" hidden></div>
   <div id="off" hidden>Sin conexión · solo descargadas</div>
@@ -1735,7 +1726,7 @@ dialog.geo.full .gm-seg button.on{background:color-mix(in srgb,var(--bg) 90%,tra
   <div id="stor"></div>
   <button class="pill adm" id="dupBtn" type="button" style="margin-top:12px">Buscar canciones repetidas</button>
   <div class="adm vsec" id="visSec"><h4 class="sh" style="margin:22px 0 0">Visitantes</h4><p class="xfh">Comparte tu música para que otras personas solo puedan escucharla. Nadie más podrá subir, editar ni borrar canciones.</p><div class="vst"><p><i>1</i><span>En Backblaze entra a <b>Application Keys</b> → <b>Add a New Application Key</b>. Elige solo tu bucket y en <b>Type of Access</b> marca <b>Read Only</b>.</span></p><p><i>2</i><span>Pega aquí esa clave de solo lectura. Con ella se puede escuchar, pero nunca subir ni borrar.</span></p></div><label for="vk1">keyID de solo lectura</label><input type="text" id="vk1" autocapitalize="off" autocorrect="off"><label for="vk2">applicationKey de solo lectura</label><input type="text" id="vk2" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="vst"><p><i>3</i><span>Opcional, para recibir pedidos: crea otra clave con <b>Solo escritura</b> y en <b>Prefijo del nombre del archivo</b> escribe <b>pedidos/</b>. Pégala aquí.</span></p></div><label for="vk3">keyID para pedidos</label><input type="text" id="vk3" autocapitalize="off" autocorrect="off"><label for="vk4">applicationKey para pedidos</label><input type="text" id="vk4" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="vst"><p><i>4</i><span>Comparte el enlace, o copia <b>public.json</b> y pégalo en el repositorio para que el sitio abra así para todos.</span></p></div><div class="vbt"><button class="pill" id="visLink" type="button">Copiar enlace</button><button class="pill" id="visJson" type="button">Copiar public.json</button></div><p class="vin" id="visInfo" hidden></p><h4 class="sh" style="margin:26px 0 0">Portada para visitantes</h4><p class="xfh">Así te verán al entrar a tu sitio.</p><div class="sit-ed"><div class="cv sit-pic" id="sitePic" role="button" aria-label="Elegir foto"></div><div class="sit-f"><label for="siteName">Nombre</label><input type="text" id="siteName" maxlength="40" placeholder="Ej: La música de Ly"><label for="siteTag">Frase</label><input type="text" id="siteTag" maxlength="90" placeholder="Ej: Canciones para cada momento"></div></div><button class="pill" id="siteSave" type="button" style="margin-top:12px">Guardar portada</button></div>
-  <p style="margin:16px 0 0;font-size:12px">Versión 35 · Hecho con <b class="heart" style="font-weight:400">♥</b></p>
+  <p style="margin:16px 0 0;font-size:12px">Versión 36 · Hecho con <b class="heart" style="font-weight:400">♥</b></p>
   <div class="act"><button class="pill" id="cCancel">Cancelar</button><button class="pill pri" id="cSave">Guardar</button></div></dialog>
 
 <script>
@@ -2055,7 +2046,7 @@ function pintar(err) {
     const rb = $('rqEmpty'); if (rb) rb.onclick = () => openRq(t ? $('q').value.trim() : '');
   }
   $('rqCard').hidden = !(reqOn() && tab === 'all' && !t && view.length);
-  { const home = tab === 'all' && !t && !sYear; siteDraw(home); rqDoneDraw(home); }
+  { const home = tab === 'all' && !t && !sYear; siteDraw(); rqDoneDraw(home); }
   view.forEach((s, i) => {
     const li = document.createElement('li'); li.className = (curId === s.id ? 'cur ' : '') + (an ? 'in' : ''); li.style.setProperty('--i', Math.min(i, 12)); li.style.setProperty('--dx', dx + 'px');
     const has = dl.has(s.id);
@@ -4610,17 +4601,7 @@ function sitePaint(pic, bg) {
   if (c) { setCv(pic, c); if (bg) cover(c).then(u => { if (u) bg.style.backgroundImage = `url("${u}")`; }); }
   else { pic.classList.add('ini'); pic.textContent = (site.name.trim()[0] || '♪').toUpperCase(); }
 }
-function siteDraw(home) {
-  const el = $('siteHero'), has = VIS() && site && site.name;
-  if (has) document.title = site.name;
-  if (!has || !home) { el.hidden = true; return; }
-  const k = JSON.stringify(site) + '|' + songs.length + '|' + playlists.length; if (!el.hidden && el.dataset.k === k) return; el.dataset.k = k; el.hidden = false;
-  const np = playlists.filter(x => x.pub).length;
-  el.innerHTML = '<div class="sh2-bg"></div><div class="sh2-pic cv"></div><div class="sh2-tx"><small>Bienvenido a</small><h2></h2><p></p><span class="sh2-m"></span></div>';
-  el.querySelector('h2').textContent = site.name; const pp = el.querySelector('p'); pp.textContent = site.tag || ''; pp.hidden = !site.tag;
-  el.querySelector('.sh2-m').textContent = songs.length + (songs.length === 1 ? ' canción' : ' canciones') + (np ? ' · ' + np + (np === 1 ? ' playlist' : ' playlists') : '');
-  sitePaint(el.querySelector('.sh2-pic'), el.querySelector('.sh2-bg'));
-}
+function siteDraw() { if (VIS() && site && site.name) document.title = site.name; }
 function welcome() {
   if (!VIS() || !site || !site.name || localStorage.getItem('welc') === site.name) return;
   const w = $('welc'); if (!w.hidden) return;
