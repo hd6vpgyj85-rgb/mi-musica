@@ -189,6 +189,69 @@ input::-webkit-calendar-picker-indicator{display:none!important}
 #arPrev .nada{padding:8px 2px;font-size:14px;color:var(--mute)}
 #plTools button{display:block;margin:12px auto 0;font-size:15px;font-weight:500;color:var(--acc)}
 #plTools #plDel{color:var(--bad)}
+.lc-m{display:flex;align-items:center;gap:10px;margin:12px 0 8px}.lc-m i{flex:1;height:6px;border-radius:3px;background:var(--fill);overflow:hidden}.lc-m u{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .8s cubic-bezier(.2,.8,.2,1)}.lc-m span{font-size:12.5px;color:var(--mute);white-space:nowrap}
+.vx-an{margin:14px auto 0!important;max-width:32ch;font-size:12px!important}
+.rqd{position:relative;display:flex;align-items:center;gap:12px;margin:16px 0 2px;padding:12px 12px 12px 12px;border-radius:18px;cursor:pointer;color:#fff;overflow:hidden;background:linear-gradient(120deg,var(--acc),var(--acc2));box-shadow:0 14px 34px -14px var(--acc);animation:kqrdin .7s cubic-bezier(.34,1.4,.4,1) both}
+.rqd .cv{position:relative;width:56px;height:56px;border-radius:12px;flex:none;box-shadow:0 6px 16px rgba(0,0,0,.25);animation:kqrdcv 3s ease-in-out infinite}
+.rqd .m{position:relative;flex:1;min-width:0}.rqd-e{font-size:12.5px;font-weight:700;letter-spacing:.01em;opacity:.95}.rqd .t{color:#fff;font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rqd .a{color:rgba(255,255,255,.88);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rqd-p{position:relative;flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--acc);box-shadow:0 6px 16px rgba(0,0,0,.2);animation:kqrdp 2s ease-in-out infinite}.rqd-p svg{width:20px;height:20px;margin-left:2px}
+.rqd-x{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(0,0,0,.18)}.rqd-x svg{width:12px;height:12px}
+.rqd-fx{position:absolute;inset:0;pointer-events:none}.rqd-fx i{position:absolute;bottom:-10px;width:7px;height:7px;border-radius:2px;background:rgba(255,255,255,.75);animation:kqrdf 3.4s linear infinite}
+.rqd-fx i:nth-child(1){left:8%;animation-delay:0s}.rqd-fx i:nth-child(2){left:22%;animation-delay:.9s;border-radius:50%}.rqd-fx i:nth-child(3){left:36%;animation-delay:1.7s}.rqd-fx i:nth-child(4){left:50%;animation-delay:.4s;border-radius:50%}.rqd-fx i:nth-child(5){left:63%;animation-delay:2.3s}.rqd-fx i:nth-child(6){left:74%;animation-delay:1.2s;border-radius:50%}.rqd-fx i:nth-child(7){left:86%;animation-delay:2.8s}.rqd-fx i:nth-child(8){left:94%;animation-delay:.6s;border-radius:50%}
+@keyframes kqrdin{from{opacity:0;transform:translateY(14px) scale(.94)}}
+@keyframes kqrdcv{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-2px)}}
+@keyframes kqrdp{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes kqrdf{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-110px) rotate(260deg);opacity:0}}
+.sh2{position:relative;display:flex;align-items:center;gap:16px;margin:14px 0 4px;padding:18px;border-radius:22px;overflow:hidden;isolation:isolate;background:var(--fill);animation:kqshin .7s cubic-bezier(.2,.8,.2,1) both}
+.sh2-bg{position:absolute;inset:-30px;z-index:-1;background:linear-gradient(135deg,var(--acc),var(--acc2));background-size:cover;background-position:center;filter:blur(28px) saturate(1.5);opacity:.5;animation:kqshbg 14s ease-in-out infinite alternate}
+.sh2-pic{flex:none;width:84px!important;height:84px!important;border-radius:50%!important;box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--acc),0 14px 30px -10px rgba(0,0,0,.45);animation:kqshpic .9s .1s cubic-bezier(.34,1.5,.4,1) both}
+.sh2-pic.ini,.wl-pic.ini,.sit-pic.ini{display:grid;place-items:center;color:#fff;font-weight:800;font-size:34px;background:linear-gradient(135deg,var(--acc),var(--acc2))}
+.sh2-tx{min-width:0}.sh2-tx small{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.7}.sh2-tx h2{margin:2px 0 0;font-size:26px;line-height:1.08;font-weight:800;letter-spacing:-.02em}.sh2-tx p{margin:6px 0 0;font-size:14.5px;line-height:1.35;opacity:.85}.sh2-m{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:10px;font-size:12px;font-weight:600;background:var(--bg)}
+.sh2-tx>*{animation:kqshin .6s both}.sh2-tx small{animation-delay:.15s}.sh2-tx h2{animation-delay:.22s}.sh2-tx p{animation-delay:.3s}.sh2-m{animation-delay:.38s}
+@keyframes kqshin{from{opacity:0;transform:translateY(10px)}}
+@keyframes kqshpic{from{opacity:0;transform:scale(.6) rotate(-12deg)}}
+@keyframes kqshbg{to{transform:scale(1.15) rotate(6deg)}}
+.wl{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:24px;text-align:center;color:#fff;background:#000;opacity:0;transition:opacity .5s}
+.wl.on{opacity:1}.wl.out{opacity:0;transition:opacity .6s ease}.wl.out .wl-c{transform:scale(1.06);opacity:0;transition:all .6s ease}
+.wl-bg{position:absolute;inset:-60px;background:linear-gradient(135deg,var(--acc),var(--acc2));background-size:cover;background-position:center;filter:blur(40px) saturate(1.6) brightness(.75);transform:scale(1.2);transition:transform 6s ease}
+.wl.on .wl-bg{transform:scale(1)}
+.wl-c{position:relative;display:grid;justify-items:center;max-width:420px}
+.wl-pic{width:132px!important;height:132px!important;border-radius:50%!important;box-shadow:0 0 0 4px rgba(255,255,255,.9),0 24px 60px -18px rgba(0,0,0,.6);opacity:0;transform:scale(.6)}
+.wl.on .wl-pic{animation:kqwlp .9s .2s cubic-bezier(.34,1.5,.4,1) forwards}
+.wl-c small{margin-top:26px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:0}.wl-c h2{margin:6px 0 0;font-size:clamp(34px,10vw,52px);line-height:1.02;font-weight:800;letter-spacing:-.03em;opacity:0}.wl-c p{margin:12px 0 0;font-size:17px;line-height:1.4;opacity:0}.wl-c .pill{margin-top:30px;padding:14px 40px;font-size:17px;border-radius:30px;background:#fff;color:#000;opacity:0}
+.wl.on .wl-c small{animation:kqwlt .7s .55s both}.wl.on .wl-c h2{animation:kqwlt .8s .65s both}.wl.on .wl-c p{animation:kqwlt .8s .8s both}.wl.on .wl-c .pill{animation:kqwlt .8s 1s both}
+@keyframes kqwlp{to{opacity:1;transform:none}}
+@keyframes kqwlt{from{opacity:0;transform:translateY(16px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+html.calm .wl *,html.calm .rqd,html.calm .rqd *,html.calm .sh2,html.calm .sh2 *{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}
+.sit-ed{display:flex;gap:14px;align-items:flex-end;margin-top:10px}
+.sit-pic{flex:none;width:84px!important;height:84px!important;border-radius:50%!important;cursor:pointer;display:grid;place-items:center;color:var(--acc);background:var(--fill);background-size:cover;background-position:center}
+.sit-f{flex:1;min-width:0}.sit-f label:first-child{margin-top:0}
+.vs-seg{position:relative;display:grid;grid-template-columns:1fr 1fr;margin:14px 0 4px;padding:3px;border-radius:11px;background:var(--fill)}
+.vs-seg i{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:9px;background:var(--bg);box-shadow:0 2px 8px rgba(0,0,0,.12);transition:transform .35s cubic-bezier(.34,1.3,.4,1)}.vs-seg.r i{transform:translateX(100%)}
+.vs-seg button:focus:not(:focus-visible),#vsRow:focus:not(:focus-visible),.rqd button:focus:not(:focus-visible),#wlGo:focus:not(:focus-visible){outline:none}
+.vs-seg button{position:relative;padding:7px 0;font-size:14px;font-weight:600;color:var(--mute)}.vs-seg button.on{color:var(--ink)}
+.vs h4{margin:22px 2px 10px;font-size:13px;font-weight:600;color:var(--mute)}
+.vs-k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.vs-k div{padding:14px 10px;border-radius:14px;background:var(--fill);text-align:center;animation:kqrqin .5s calc(var(--i)*70ms) cubic-bezier(.2,.8,.2,1) both}
+.vs-k b{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}.vs-k span{font-size:12px;color:var(--mute)}
+.vs-bars{display:flex;align-items:flex-end;gap:6px;height:120px;padding:0 2px}.vs-bars.m{gap:2px}
+.vs-bars i{position:relative;flex:1;height:var(--h);border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,var(--acc),var(--acc2));transform-origin:bottom;animation:kqvsb .7s calc(var(--i)*30ms) cubic-bezier(.2,.8,.2,1) both}.vs-bars.m i{border-radius:3px 3px 1px 1px}
+.vs-bars i.z{background:var(--fill)}
+.vs-bars em{position:absolute;left:50%;top:-18px;transform:translateX(-50%);font-style:normal;font-size:11px;font-weight:700;color:var(--mute)}
+.vs-bx,.vs-hx{display:flex;justify-content:space-between;margin-top:6px;font-size:11px;color:var(--mute)}
+@keyframes kqvsb{from{transform:scaleY(0)}}
+.vs-top{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.vs-top li{display:flex!important;align-items:center;gap:12px;animation:kqrqin .45s calc(var(--i)*50ms) both}
+.vs-top .cv{width:44px;height:44px;border-radius:9px;flex:none}
+.vs-tm{flex:1;min-width:0}.vs-tm b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vs-tm span{display:block;font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vs-tm i{display:block;height:4px;margin-top:6px;border-radius:2px;background:var(--fill);overflow:hidden}.vs-tm u{display:block;height:100%;width:var(--w);border-radius:2px;background:var(--acc);transform-origin:left;animation:kqvsw .8s calc(.2s + var(--i)*50ms) cubic-bezier(.2,.8,.2,1) both}
+@keyframes kqvsw{from{transform:scaleX(0)}}
+.vs-top em{font-style:normal;font-size:15px;font-weight:700;min-width:26px;text-align:right}
+.vs-hr{display:flex;align-items:flex-end;gap:2px;height:70px}
+.vs-hr i{flex:1;height:var(--h);border-radius:3px 3px 1px 1px;background:color-mix(in srgb,var(--acc) 35%,var(--fill));transform-origin:bottom;animation:kqvsb .6s calc(var(--i)*18ms) cubic-bezier(.2,.8,.2,1) both}.vs-hr i.pk{background:var(--acc)}
+.vs-pk{margin:12px 0 0!important;font-size:14px!important}.vs-pk b{color:var(--ink)}
+.vs-ld{display:grid;gap:10px;margin-top:16px}.vs-ld i{height:64px;border-radius:14px;background:linear-gradient(90deg,var(--fill) 25%,color-mix(in srgb,var(--fill) 40%,transparent) 50%,var(--fill) 75%);background-size:300% 100%;animation:kqvsl 1.3s linear infinite}.vs-ld i:nth-child(2){height:120px}.vs-ld i:nth-child(3){height:180px}
+@keyframes kqvsl{from{background-position:100% 0}to{background-position:-200% 0}}
 dialog textarea{width:100%;padding:11px 14px;border-radius:10px;border:0;background:var(--fill);font:inherit;font-size:17px;line-height:1.35;color:var(--ink);outline:0;resize:none}
 .rq-card{display:flex;align-items:center;gap:14px;width:calc(100% - 32px);margin:18px 16px 4px;padding:14px 16px;border-radius:16px;text-align:left;color:var(--ink);background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 12%,transparent),color-mix(in srgb,var(--acc2) 10%,transparent));animation:kqrqin .5s cubic-bezier(.2,.8,.2,1) both;transition:transform .25s cubic-bezier(.34,1.5,.4,1)}
 .rq-card:active{transform:scale(.97)}
@@ -1496,12 +1559,14 @@ dialog.geo.full .gm-seg button.on{background:color-mix(in srgb,var(--bg) 90%,tra
 <main>
   <h1>Biblioteca</h1>
   <p id="hi" class="hi"></p>
+  <section id="siteHero" class="sh2" hidden></section>
   <section id="arHero" hidden></section>
   <div id="arFx" hidden></div>
   <div id="off" hidden>Sin conexión · solo descargadas</div>
   <label class="search"><svg class="s" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Canciones, artistas, álbumes o años" autocomplete="off"></label>
   <div class="sfil" id="sfil" hidden></div>
   <div class="seg"><i id="segI"></i><button id="tAll" class="on">Todas</button><button id="tPl">Playlists</button><button id="tAr">Artistas</button><button id="tAl">Álbumes</button><button id="tDl">Descargas</button></div>
+  <div id="rqDone" class="rqd" hidden></div>
   <div id="resume" class="resume" hidden></div>
   <div id="forg" hidden></div>
   <div id="remind" class="resume remind" hidden></div>
@@ -1626,12 +1691,14 @@ dialog.geo.full .gm-seg button.on{background:color-mix(in srgb,var(--bg) 90%,tra
 
 <dialog id="dRq" class="glass rq"><div class="rq-hero" aria-hidden="true"><i>♪</i><i>♫</i><i>♪</i><div class="rq-disc"><svg viewBox="0 0 24 24" class="s"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></div><div class="rq-ok"><svg viewBox="0 0 24 24" class="s"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div><h3>Pide una canción</h3><p>Dinos qué te gustaría escuchar. Quien administra la música lo verá y la podrá publicar.</p><label for="rqT">Canción</label><input type="text" id="rqT" maxlength="80" autocomplete="off"><label for="rqA">Artista</label><input type="text" id="rqA" maxlength="80" autocomplete="off"><label for="rqN">Tu nombre (opcional)</label><input type="text" id="rqN" maxlength="40" autocomplete="name"><label for="rqM">Mensaje (opcional)</label><textarea id="rqM" maxlength="200" rows="2"></textarea><div id="rqMine"></div><div class="act"><button class="pill" id="rqCancel" type="button">Cancelar</button><button class="pill pri" id="rqSend" type="button">Enviar pedido</button></div></dialog>
 <dialog id="dInb" class="glass"><h3>Pedidos</h3><p id="inbSub"></p><div class="inb" id="inbList"></div><div class="act"><button class="pill" id="inbClose" type="button">Cerrar</button></div></dialog>
+<dialog id="dVs" class="glass vs"><h3>Visitantes</h3><p>Solo tú ves esto. No se guarda ningún dato personal.</p><div class="vs-seg" id="vsSeg"><i></i><button data-r="7" class="on" type="button">7 días</button><button data-r="30" type="button">30 días</button></div><div id="vsBody"></div><div class="act"><button class="pill" id="vsClose" type="button">Cerrar</button></div></dialog>
+<div id="welc" class="wl" hidden></div>
 <dialog id="dEdit" class="glass"><h3>Editar canción</h3>
   <div class="urow" style="border:0"><div class="cv" id="ecv"></div><div class="f"><input type="text" id="et" placeholder="Nombre"><input type="text" id="ea" placeholder="Artista" list="arList"><small>Toca la portada para cambiarla</small></div></div>
   <div class="act"><button class="pill bad" id="eDel">Eliminar de la nube</button><button class="pill" id="eCancel">Cancelar</button><button class="pill pri" id="eSave">Guardar</button></div></dialog>
 
-<dialog id="dCfg" class="glass"><div id="cVis" class="vx" hidden><div class="vx-b"><svg viewBox="0 0 24 24" class="s"><path d="M3 18v-6a9 9 0 0118 0v6"/><path d="M21 19a2 2 0 01-2 2h-1v-6h3zM3 19a2 2 0 002 2h1v-6H3z"/></svg></div><h3>Estás escuchando</h3><p>La música de este sitio la publica quien lo administra. Tú puedes escucharla, descargarla para oírla sin internet y guardar tus favoritas y playlists en este dispositivo.</p><button class="pill pri rq-cb" id="cRq" type="button" hidden>Pedir una canción</button><button class="lnk" id="cAdmBtn" type="button">Soy quien administra</button></div>
-  <div id="cAdm"><button id="inbRow" class="inb-row" type="button" hidden><span class="inb-ic"><svg viewBox="0 0 24 24" class="s"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/></svg></span><span class="inb-rt"><b>Pedidos de visitantes</b><small id="inbRowS"></small></span><em id="inbN"></em></button><h3>Conectar con Backblaze</h3><p>Usa una clave con permiso de lectura y escritura.</p>
+<dialog id="dCfg" class="glass"><div id="cVis" class="vx" hidden><div class="vx-b"><svg viewBox="0 0 24 24" class="s"><path d="M3 18v-6a9 9 0 0118 0v6"/><path d="M21 19a2 2 0 01-2 2h-1v-6h3zM3 19a2 2 0 002 2h1v-6H3z"/></svg></div><h3>Estás escuchando</h3><p>La música de este sitio la publica quien lo administra. Tú puedes escucharla, descargarla para oírla sin internet y guardar tus favoritas y playlists en este dispositivo.</p><button class="pill pri rq-cb" id="cRq" type="button" hidden>Pedir una canción</button><p class="vx-an" id="cAn" hidden>Para mejorar la música se cuenta, de forma anónima, qué canciones se escuchan.</p><button class="lnk" id="cAdmBtn" type="button">Soy quien administra</button></div>
+  <div id="cAdm"><button id="inbRow" class="inb-row" type="button" hidden><span class="inb-ic"><svg viewBox="0 0 24 24" class="s"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/></svg></span><span class="inb-rt"><b>Pedidos de visitantes</b><small id="inbRowS"></small></span><em id="inbN"></em></button><button id="vsRow" class="inb-row" type="button" hidden><span class="inb-ic"><svg viewBox="0 0 24 24" class="s"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="inb-rt"><b>Estadísticas de visitantes</b><small id="vsRowS">Solo tú ves esto</small></span><svg viewBox="0 0 24 24" class="s rq-ch"><path d="M9 6l6 6-6 6"/></svg></button><h3>Conectar con Backblaze</h3><p>Usa una clave con permiso de lectura y escritura.</p>
   <label for="f1">Endpoint (ej: s3.us-west-004.backblazeb2.com)</label><input type="text" id="f1" autocapitalize="off" autocorrect="off">
   <label for="f2">Nombre del bucket</label><input type="text" id="f2" autocapitalize="off" autocorrect="off">
   <label for="f3">keyID</label><input type="text" id="f3" autocapitalize="off" autocorrect="off">
@@ -1661,11 +1728,14 @@ dialog.geo.full .gm-seg button.on{background:color-mix(in srgb,var(--bg) 90%,tra
     <button class="pill" id="aNow" type="button">Sincronizar ahora</button>
     <p style="margin:10px 0 0;font-size:12px">La app revisa esto cuando está abierta. iPhone no permite hacerlo en segundo plano ni saber si estás en wifi.</p>
   </div>
+  <h4 class="sh" style="margin:22px 0 0">Ahorro de datos</h4>
+  <label class="row-ck"><input type="checkbox" id="lcOn"> Guardar en el teléfono lo que escuchas</label>
+  <div class="xfb" id="lcBox" hidden><div class="xfr"><span>Espacio máximo</span><b id="lcV">500 MB</b></div><input type="range" id="lcS" min="0" max="4" step="1" aria-label="Espacio máximo"><div class="lc-m"><i><u id="lcBar"></u></i><span id="lcInfo"></span></div><p class="xfh">Mientras suena una canción se guarda la siguiente. Cuando la vuelvas a escuchar, no se descarga de nuevo.</p><button class="pill" id="lcClr" type="button" style="margin-top:10px">Vaciar</button></div>
   <label class="row-ck"><input type="checkbox" id="rOn"> Recordatorios cariñosos</label>
   <div id="stor"></div>
   <button class="pill adm" id="dupBtn" type="button" style="margin-top:12px">Buscar canciones repetidas</button>
-  <div class="adm vsec" id="visSec"><h4 class="sh" style="margin:22px 0 0">Visitantes</h4><p class="xfh">Comparte tu música para que otras personas solo puedan escucharla. Nadie más podrá subir, editar ni borrar canciones.</p><div class="vst"><p><i>1</i><span>En Backblaze entra a <b>Application Keys</b> → <b>Add a New Application Key</b>. Elige solo tu bucket y en <b>Type of Access</b> marca <b>Read Only</b>.</span></p><p><i>2</i><span>Pega aquí esa clave de solo lectura. Con ella se puede escuchar, pero nunca subir ni borrar.</span></p></div><label for="vk1">keyID de solo lectura</label><input type="text" id="vk1" autocapitalize="off" autocorrect="off"><label for="vk2">applicationKey de solo lectura</label><input type="text" id="vk2" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="vst"><p><i>3</i><span>Opcional, para recibir pedidos: crea otra clave con <b>Solo escritura</b> y en <b>Prefijo del nombre del archivo</b> escribe <b>pedidos/</b>. Pégala aquí.</span></p></div><label for="vk3">keyID para pedidos</label><input type="text" id="vk3" autocapitalize="off" autocorrect="off"><label for="vk4">applicationKey para pedidos</label><input type="text" id="vk4" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="vst"><p><i>4</i><span>Comparte el enlace, o copia <b>public.json</b> y pégalo en el repositorio para que el sitio abra así para todos.</span></p></div><div class="vbt"><button class="pill" id="visLink" type="button">Copiar enlace</button><button class="pill" id="visJson" type="button">Copiar public.json</button></div><p class="vin" id="visInfo" hidden></p></div>
-  <p style="margin:16px 0 0;font-size:12px">Versión 34 · Hecho con <b class="heart" style="font-weight:400">♥</b></p>
+  <div class="adm vsec" id="visSec"><h4 class="sh" style="margin:22px 0 0">Visitantes</h4><p class="xfh">Comparte tu música para que otras personas solo puedan escucharla. Nadie más podrá subir, editar ni borrar canciones.</p><div class="vst"><p><i>1</i><span>En Backblaze entra a <b>Application Keys</b> → <b>Add a New Application Key</b>. Elige solo tu bucket y en <b>Type of Access</b> marca <b>Read Only</b>.</span></p><p><i>2</i><span>Pega aquí esa clave de solo lectura. Con ella se puede escuchar, pero nunca subir ni borrar.</span></p></div><label for="vk1">keyID de solo lectura</label><input type="text" id="vk1" autocapitalize="off" autocorrect="off"><label for="vk2">applicationKey de solo lectura</label><input type="text" id="vk2" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="vst"><p><i>3</i><span>Opcional, para recibir pedidos: crea otra clave con <b>Solo escritura</b> y en <b>Prefijo del nombre del archivo</b> escribe <b>pedidos/</b>. Pégala aquí.</span></p></div><label for="vk3">keyID para pedidos</label><input type="text" id="vk3" autocapitalize="off" autocorrect="off"><label for="vk4">applicationKey para pedidos</label><input type="text" id="vk4" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="vst"><p><i>4</i><span>Comparte el enlace, o copia <b>public.json</b> y pégalo en el repositorio para que el sitio abra así para todos.</span></p></div><div class="vbt"><button class="pill" id="visLink" type="button">Copiar enlace</button><button class="pill" id="visJson" type="button">Copiar public.json</button></div><p class="vin" id="visInfo" hidden></p><h4 class="sh" style="margin:26px 0 0">Portada para visitantes</h4><p class="xfh">Así te verán al entrar a tu sitio.</p><div class="sit-ed"><div class="cv sit-pic" id="sitePic" role="button" aria-label="Elegir foto"></div><div class="sit-f"><label for="siteName">Nombre</label><input type="text" id="siteName" maxlength="40" placeholder="Ej: La música de Ly"><label for="siteTag">Frase</label><input type="text" id="siteTag" maxlength="90" placeholder="Ej: Canciones para cada momento"></div></div><button class="pill" id="siteSave" type="button" style="margin-top:12px">Guardar portada</button></div>
+  <p style="margin:16px 0 0;font-size:12px">Versión 35 · Hecho con <b class="heart" style="font-weight:400">♥</b></p>
   <div class="act"><button class="pill" id="cCancel">Cancelar</button><button class="pill pri" id="cSave">Guardar</button></div></dialog>
 
 <script>
@@ -1681,6 +1751,7 @@ const I = {
 { const q = new URLSearchParams(location.search).get('v'); if (q) { try { const [endpoint, bucket, id, secret, rid, rsec] = decodeURIComponent(escape(atob(q.replace(/-/g, '+').replace(/_/g, '/')))).split('|'); if (endpoint && bucket) localStorage.setItem('b2pub', JSON.stringify({ endpoint, bucket, id: id || '', secret: secret || '', rid: rid || '', rsec: rsec || '' })); } catch {} history.replaceState(null, '', location.pathname + location.hash); } }
 const pubCfg = () => { const p = JSON.parse(localStorage.getItem('b2pub') || 'null'); return p && p.endpoint && p.bucket ? { endpoint: p.endpoint, bucket: p.bucket, id: p.id || '', secret: p.secret || '', rid: p.rid || '', rsec: p.rsec || '', pub: true } : null; };
 let cfg = JSON.parse(localStorage.getItem('b2') || 'null') || pubCfg();
+let site = null;
 const RO = 'solo-lectura', roMsg = 'Solo quien administra la música puede cambiar esto', VIS = () => !!(cfg && cfg.pub);
 const reqOn = () => !!(VIS() && cfg.rid && cfg.rsec), RQP = 'pedidos/';
 const errMsg = (e, d) => e && e.message === RO ? roMsg : d;
@@ -1745,7 +1816,7 @@ function visMerge(L) {
 }
 function visMutate(L, fn) {
   visMerge(L);
-  const sig = l => JSON.stringify([l.songs, l.trash, l.artists, l.hiddenAr, l.arPics, (l.playlists || []).filter(x => x.pub), (l.folders || []).filter(x => x.pub)]), a = sig(L);
+  const sig = l => JSON.stringify([l.site, l.songs, l.trash, l.artists, l.hiddenAr, l.arPics, (l.playlists || []).filter(x => x.pub), (l.folders || []).filter(x => x.pub)]), a = sig(L);
   fn(L); if (sig(L) !== a) throw new Error(RO);
   localStorage.setItem('visit', JSON.stringify({ playlists: L.playlists.filter(x => !x.pub), folders: (L.folders || []).filter(x => !x.pub), favs: L.favs || [] }));
   return L;
@@ -1754,8 +1825,8 @@ async function mutate(fn) { const lib = await loadLib(); if (cfg.pub) return vis
 
 // ---------- Almacenamiento local ----------
 const idb = new Promise((ok, no) => {
-  const r = indexedDB.open('musica2', 1);
-  r.onupgradeneeded = () => { r.result.createObjectStore('f', { keyPath: 'id' }); r.result.createObjectStore('c', { keyPath: 'id' }); };
+  const r = indexedDB.open('musica2', 2);
+  r.onupgradeneeded = () => { const d = r.result, n = d.objectStoreNames; ['f', 'c', 'lc'].forEach(k => { if (!n.contains(k)) d.createObjectStore(k, { keyPath: 'id' }); }); };
   r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error);
 });
 const tx = async (store, mode, fn) => { const db = await idb; return new Promise((ok, no) => { const t = db.transaction(store, mode), r = fn(t.objectStore(store)); t.oncomplete = () => ok(r && r.result); t.onerror = () => no(t.error); }); };
@@ -1825,15 +1896,15 @@ async function tagsID3(file) {
 
 // ---------- Biblioteca ----------
 async function cargar() {
-  let err = ''; { const c = JSON.parse(localStorage.getItem('pl') || '{}'); playlists = c.playlists || []; folders = c.folders || []; favs = c.favs || []; artists = c.artists || []; hiddenAr = c.hiddenAr || []; arPics = c.arPics || {}; }
+  let err = ''; site = JSON.parse(localStorage.getItem('site') || 'null'); { const c = JSON.parse(localStorage.getItem('pl') || '{}'); playlists = c.playlists || []; folders = c.folders || []; favs = c.favs || []; artists = c.artists || []; hiddenAr = c.hiddenAr || []; arPics = c.arPics || {}; }
   if (cfg && navigator.onLine) {
-    try { const L = await loadLib(); if (cfg.pub) visMerge(L); songs = L.songs || []; trash = L.trash || []; playlists = L.playlists || []; folders = L.folders || []; favs = L.favs || []; artists = L.artists || []; hiddenAr = L.hiddenAr || []; arPics = L.arPics || {}; localStorage.setItem('lib', JSON.stringify(songs)); cachePl(); }
+    try { const L = await loadLib(); if (cfg.pub) visMerge(L); songs = L.songs || []; site = L.site || null; localStorage.setItem('site', JSON.stringify(site)); trash = L.trash || []; playlists = L.playlists || []; folders = L.folders || []; favs = L.favs || []; artists = L.artists || []; hiddenAr = L.hiddenAr || []; arPics = L.arPics || {}; localStorage.setItem('lib', JSON.stringify(songs)); cachePl(); }
     catch (e) { err = cfg.pub ? 'La música aún no está disponible (' + e.message + '). Intenta más tarde.' : 'No se pudo leer el bucket (' + e.message + '). Revisa Ajustes.'; songs = JSON.parse(localStorage.getItem('lib') || '[]'); }
   } else songs = JSON.parse(localStorage.getItem('lib') || '[]');
   const files = await tx('f', 'readonly', s => s.getAll());
   dl = new Map(files.map(f => [f.id, f.blob.size]));
   files.forEach(f => { if (!songs.find(s => s.id === f.id)) songs.push({ id: f.id, title: f.title, artist: f.artist, size: f.blob.size, cover: false }); });
-  setVis(); pintar(err); cloudLoad(); inbLoad(); if (!VIS()) purgeTrash(); setTimeout(autoSync, 3500); if (!VIS()) setTimeout(scanAlbums, 4500); setTimeout(checkAch, 1500);
+  setVis(); pintar(err); cloudLoad(); inbLoad(); welcome(); if (!VIS()) purgeTrash(); setTimeout(autoSync, 3500); if (!VIS()) setTimeout(scanAlbums, 4500); setTimeout(checkAch, 1500);
 }
 function pintar(err) {
   const an = enter; enter = false; const dx = dirX; dirX = 0;
@@ -1984,6 +2055,7 @@ function pintar(err) {
     const rb = $('rqEmpty'); if (rb) rb.onclick = () => openRq(t ? $('q').value.trim() : '');
   }
   $('rqCard').hidden = !(reqOn() && tab === 'all' && !t && view.length);
+  { const home = tab === 'all' && !t && !sYear; siteDraw(home); rqDoneDraw(home); }
   view.forEach((s, i) => {
     const li = document.createElement('li'); li.className = (curId === s.id ? 'cur ' : '') + (an ? 'in' : ''); li.style.setProperty('--i', Math.min(i, 12)); li.style.setProperty('--dx', dx + 'px');
     const has = dl.has(s.id);
@@ -2043,6 +2115,8 @@ let nxP = null;
 async function srcFor(s) {
   const f = dl.has(s.id) ? await tx('f', 'readonly', st => st.get(s.id)) : null;
   if (f) return { url: URL.createObjectURL(f.blob), blob: true };
+  if (lcCur && lcCur.id === s.id) await Promise.race([lcCur.p, new Promise(r => setTimeout(r, 4000))]);
+  const lb = await lcGet(s.id); if (lb) return { url: URL.createObjectURL(lb), blob: true };
   if (!navigator.onLine || !cfg) return null;
   return { url: await presign('GET', s.id), blob: false };
 }
@@ -2281,14 +2355,14 @@ function track() {
     { const y = String(new Date().getFullYear()), ym = stats.ys[y] || (stats.ys[y] = {}), ye = ym[s.id] || (ym[s.id] = { sec: 0, t: '', a: '' }); ye.sec += d; ye.t = s.title; ye.a = s.artist || ''; }
     const k = dayKey(); stats.days[k] = (stats.days[k] || 0) + d; { const mm = (stats.ms || (stats.ms = {}))[k.slice(0, 7)] || (stats.ms[k.slice(0, 7)] = {}); mm[s.id] = Math.round(((mm[s.id] || 0) + d) * 10) / 10; } (stats.hours || (stats.hours = Array(24).fill(0)))[new Date().getHours()] += d; dirty = true;
     { const hb = e.hb || (e.hb = [0, 0, 0, 0]), j = hbOf(new Date().getHours()); hb[j] = Math.round((hb[j] + d) * 10) / 10; }
-    geoTick(s.id, d);
+    geoTick(s.id, d); if (VIS()) vstTick(s.id, d, !counted && listenSec >= 30);
     if (!counted && listenSec >= 30) { counted = true; e.plays++; stats.plays++; coNote(s.id); }
-    if (Date.now() - lastSave > 5000) { saveStats(); saveResume(s); syncCloud(); if (Date.now() - achAt > 30000) { achAt = Date.now(); checkAch(); } }
+    if (Date.now() - lastSave > 5000) { saveStats(); saveResume(s); syncCloud(); if (VIS()) { vstSave(); vstPush(); } if (Date.now() - achAt > 30000) { achAt = Date.now(); checkAch(); } }
   }
 }
 au.addEventListener('seeking', () => { lastT = au.currentTime; });
 addEventListener('pagehide', saveStats);
-document.addEventListener('visibilitychange', () => { if (document.hidden) { saveStats(); saveResume(queue[cur]); syncCloud(true); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { saveStats(); saveResume(queue[cur]); syncCloud(true); if (VIS()) { vstSave(); vstPush(true); } } });
 $('stBtn').onclick = () => svOpen();
 let scrubbing = false;
 // ---------- Barra de progreso: arrastra hacia los lados para adelantar o atrasar ----------
@@ -4269,7 +4343,7 @@ np.addEventListener('touchend', e => {
 function skeleton() { $('list').innerHTML = '<li class="sk"><div class="cv"></div><div class="m"><div class="bar" style="width:55%"></div><div class="bar" style="width:32%"></div></div></li>'.repeat(7); }
 // ---------- Ajustes e interfaz ----------
 function abrir() {
-  const v = VIS(); $('cVis').hidden = !v; $('cAdm').hidden = v; $('visInfo').hidden = true; { const k = JSON.parse(localStorage.getItem('visKey') || '{}'); $('vk1').value = k.id || ''; $('vk2').value = k.secret || ''; $('vk3').value = k.rid || ''; $('vk4').value = k.rsec || ''; $('cRq').hidden = !reqOn(); $('inbRow').hidden = VIS() || !inb.length; if (!v) inbLoad(); }
+  const v = VIS(); $('cVis').hidden = !v; $('cAdm').hidden = v; $('visInfo').hidden = true; { const k = JSON.parse(localStorage.getItem('visKey') || '{}'); $('vk1').value = k.id || ''; $('vk2').value = k.secret || ''; $('vk3').value = k.rid || ''; $('vk4').value = k.rsec || ''; $('cRq').hidden = !reqOn(); $('cAn').hidden = !reqOn(); $('inbRow').hidden = VIS() || !inb.length; $('vsRow').hidden = VIS() || !cfg; if (!v) { inbLoad(); siteEd(); } lcUi(); }
   $('f1').value = cfg?.endpoint || ''; $('f2').value = cfg?.bucket || ''; $('f3').value = cfg?.id || ''; $('f4').value = cfg?.secret || ''; $('f5').checked = localStorage.getItem('calm') === '1'; renderStorage(); fillAuto(); drawThemes();
   $('dCfg').showModal();
 }
@@ -4354,7 +4428,7 @@ $('rqSend').onclick = async () => {
   const b = $('rqSend'), n = $('rqN').value.trim(); b.disabled = true; localStorage.setItem('rqName', n);
   const r = { t, a, n, m: $('rqM').value.trim(), at: Date.now() }, key = RQP + r.at.toString(36) + '-' + Math.random().toString(36).slice(2, 8) + '.json';
   try {
-    const res = await fetch(await presign('PUT', key, {}, 600, { endpoint: cfg.endpoint, bucket: cfg.bucket, id: cfg.rid, secret: cfg.rsec }), { method: 'PUT', body: JSON.stringify(r) });
+    const res = await fetch(await presign('PUT', key, {}, 600, rqCfg()), { method: 'PUT', body: JSON.stringify(r) });
     if (!res.ok) throw 0;
     rqMineL.push({ t, a, at: r.at }); rqMineL = rqMineL.slice(-30); localStorage.setItem('rqMine', JSON.stringify(rqMineL));
     $('dRq').classList.add('sent'); setTimeout(() => { $('dRq').close(); toast('¡Pedido enviado! ♥'); }, calm() ? 200 : 1100);
@@ -4365,7 +4439,7 @@ let inbBusy = false;
 async function inbLoad() {
   if (!cfg || cfg.pub || !navigator.onLine || inbBusy) return; inbBusy = true;
   try {
-    const r = await fetch(await presign('GET', '', { 'list-type': '2', prefix: RQP }));
+    const r = await fetch(await presign('GET', '', { 'list-type': '2', prefix: RQP, delimiter: '/' }));
     if (r.ok) {
       const x = new DOMParser().parseFromString(await r.text(), 'application/xml');
       const keys = [...x.getElementsByTagName('Key')].map(k => k.textContent).filter(k => k.endsWith('.json') && !k.startsWith(RQP + 'prueba-')).sort().reverse().slice(0, 80), old = new Map(inb.map(i => [i.k, i]));
@@ -4406,6 +4480,176 @@ $('inbRow').onclick = () => { $('dCfg').close(); inbDraw(); $('dInb').showModal(
 $('inbClose').onclick = () => $('dInb').close();
 setInterval(() => { if (!document.hidden) inbLoad(); }, 180000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) inbLoad(); });
+const rqCfg = () => ({ endpoint: cfg.endpoint, bucket: cfg.bucket, id: cfg.rid, secret: cfg.rsec });
+const LCS = [250, 500, 1024, 2048, 4096], LC = { on: localStorage.getItem('lcOn') !== '0', max: (+localStorage.getItem('lcMax') || 500) * 1048576 };
+let lcIdx = JSON.parse(localStorage.getItem('lcIdx') || '{}'), lcCur = null, lcT = 0;
+const lcSave = () => { try { localStorage.setItem('lcIdx', JSON.stringify(lcIdx)); } catch {} };
+const lcBytes = () => Object.values(lcIdx).reduce((a, x) => a + x.sz, 0);
+async function lcGet(id) {
+  if (!LC.on || !lcIdx[id]) return null;
+  const r = await tx('lc', 'readonly', st => st.get(id)).catch(() => null);
+  if (!r) { delete lcIdx[id]; lcSave(); return null; }
+  lcIdx[id].at = Date.now(); lcSave(); return r.blob;
+}
+async function lcTrim(extra = 0) {
+  const ids = Object.keys(lcIdx).sort((a, b) => lcIdx[a].at - lcIdx[b].at); let tot = lcBytes();
+  while (tot + extra > LC.max && ids.length) { const k = ids.shift(); if (k === curId) continue; tot -= lcIdx[k].sz; delete lcIdx[k]; tx('lc', 'readwrite', st => st.delete(k)).catch(() => {}); }
+  lcSave();
+}
+async function lcPut(id, blob) {
+  if (blob.size > LC.max * .5) return;
+  await lcTrim(blob.size);
+  await tx('lc', 'readwrite', st => st.put({ id, blob })); lcIdx[id] = { sz: blob.size, at: Date.now() }; lcSave();
+}
+function lcFetch(s) {
+  if (!LC.on || !cfg || !navigator.onLine || dl.has(s.id) || lcIdx[s.id]) return;
+  if (lcCur) { if (lcCur.id === s.id) return; lcCur.ac.abort(); }
+  const ac = new AbortController(), o = { id: s.id, ac };
+  o.p = (async () => { try { const r = await fetch(await presign('GET', s.id), { signal: ac.signal }); if (r.ok) { const b = await r.blob(); if (b.size) await lcPut(s.id, b); } } catch {} finally { if (lcCur === o) lcCur = null; } })();
+  lcCur = o;
+}
+function lcNext() {
+  if (!LC.on || rep === 2 || !queue.length || (cur === queue.length - 1 && rep === 0)) return;
+  const s = queue[(cur + 1) % queue.length]; if (s && s.id !== curId) lcFetch(s);
+}
+au.addEventListener('playing', () => { clearTimeout(lcT); lcT = setTimeout(lcNext, 8000); });
+function lcUi() {
+  $('lcOn').checked = LC.on; $('lcBox').hidden = !LC.on;
+  const mb0 = LC.max / 1048576, i = Math.max(0, LCS.indexOf(mb0)), n = Object.keys(lcIdx).length, used = lcBytes();
+  $('lcS').value = i; $('lcV').textContent = mb0 >= 1024 ? mb0 / 1024 + ' GB' : mb0 + ' MB';
+  $('lcInfo').textContent = n ? n + (n === 1 ? ' canción guardada · ' : ' canciones guardadas · ') + mb(used) : 'Aún no hay canciones guardadas';
+  requestAnimationFrame(() => { $('lcBar').style.width = Math.min(100, used / LC.max * 100) + '%'; });
+}
+$('lcOn').onchange = e => { LC.on = e.target.checked; localStorage.setItem('lcOn', LC.on ? '1' : '0'); lcUi(); };
+$('lcS').oninput = e => { LC.max = LCS[+e.target.value] * 1048576; localStorage.setItem('lcMax', String(LCS[+e.target.value])); lcTrim(); lcUi(); };
+$('lcClr').onclick = async () => { await tx('lc', 'readwrite', st => st.clear()).catch(() => {}); lcIdx = {}; lcSave(); lcUi(); toast('Espacio liberado'); };
+const vid = localStorage.getItem('vid') || (() => { const v = Math.random().toString(36).slice(2, 12); localStorage.setItem('vid', v); return v; })();
+let vst = JSON.parse(localStorage.getItem('vst') || 'null'), vstAt = 0;
+const vstSave = () => { try { if (vst) localStorage.setItem('vst', JSON.stringify(vst)); } catch {} };
+function vstDay() {
+  const d = dayKey();
+  if (!vst || vst.d !== d) { if (vst && vst.dirty) vstPush(true, vst); vst = { d, p: {}, s: {}, h: Array(24).fill(0), dirty: false }; vstSave(); }
+  return vst;
+}
+function vstTick(id, d, played) {
+  const v = vstDay(); v.s[id] = (v.s[id] || 0) + d; v.h[new Date().getHours()] += d; if (played) v.p[id] = (v.p[id] || 0) + 1; v.dirty = true;
+}
+async function vstPush(force, v = vst) {
+  if (!reqOn() || !v || !v.dirty || !navigator.onLine) return; if (!force && Date.now() - vstAt < 120000) return; vstAt = Date.now();
+  const s2 = {}; Object.entries(v.s).forEach(([k, x]) => { s2[k] = Math.round(x); });
+  const body = JSON.stringify({ d: v.d, p: v.p, s: s2, h: v.h.map(Math.round) });
+  try { const r = await fetch(await presign('PUT', RQP + 'est/' + v.d + '/' + vid + '.json', {}, 600, rqCfg()), { method: 'PUT', body, keepalive: true }); if (r.ok) { v.dirty = false; vstSave(); } } catch {}
+}
+async function pool(list, n, fn) { let i = 0; await Promise.all(Array.from({ length: Math.min(n, list.length) }, async () => { while (i < list.length) await fn(list[i++]); })); }
+let vsData = null, vsAt = 0, vsR = 7;
+async function vsLoad() {
+  const pre = RQP + 'est/', keys = []; let tok = '';
+  for (let i = 0; i < 10; i++) {
+    const q = { 'list-type': '2', prefix: pre }; if (tok) q['continuation-token'] = tok;
+    const r = await fetch(await presign('GET', '', q)); if (!r.ok) throw new Error('HTTP ' + r.status);
+    const x = new DOMParser().parseFromString(await r.text(), 'application/xml');
+    keys.push(...[...x.getElementsByTagName('Key')].map(k => k.textContent));
+    const t = x.getElementsByTagName('NextContinuationToken')[0]; if (!t || !t.textContent) break; tok = t.textContent;
+  }
+  const today = dayKey(), lim = dayKey(new Date(Date.now() - 31 * 864e5)), old = dayKey(new Date(Date.now() - 90 * 864e5));
+  const C = JSON.parse(localStorage.getItem('vsC') || '{}'), N = {}, out = [];
+  const todo = keys.filter(k => { const d = k.slice(pre.length, pre.length + 10); if (d < old) { del(k).catch(() => {}); return false; } return d >= lim; });
+  await pool(todo, 6, async k => {
+    const d = k.slice(pre.length, pre.length + 10); let v = d < today ? C[k] : null;
+    if (!v) { try { const r = await fetch(await presign('GET', k)); if (r.ok) v = await r.json(); } catch {} }
+    if (v && typeof v === 'object') { if (d < today) N[k] = v; out.push({ d, v: k.split('/').pop().replace(/\.json$/, ''), p: v.p || {}, s: v.s || {}, h: Array.isArray(v.h) ? v.h : [] }); }
+  });
+  try { localStorage.setItem('vsC', JSON.stringify(N)); } catch {}
+  vsData = out; vsAt = Date.now(); return out;
+}
+const hh = h => (h % 12 || 12) + (h < 12 ? ' a. m.' : ' p. m.');
+function vsDraw() {
+  const B = $('vsBody'), R = vsR, now = Date.now(), from = dayKey(new Date(now - (R - 1) * 864e5)), rows = (vsData || []).filter(x => x.d >= from);
+  const ppl = new Set(rows.map(x => x.v)), plays = {}, secs = {}, hrs = Array(24).fill(0); let P = 0, S = 0;
+  rows.forEach(x => { Object.entries(x.p).forEach(([id, n]) => { plays[id] = (plays[id] || 0) + (+n || 0); P += +n || 0; }); Object.entries(x.s).forEach(([id, n]) => { secs[id] = (secs[id] || 0) + (+n || 0); S += +n || 0; }); x.h.forEach((n, i) => { if (i < 24) hrs[i] += +n || 0; }); });
+  $('vsRowS').textContent = ppl.size ? (ppl.size === 1 ? '1 persona' : ppl.size + ' personas') + (R === 7 ? ' esta semana' : ' este mes') : 'Solo tú ves esto';
+  if (!rows.length) { B.innerHTML = emptyH('search', 'Aún no hay visitas', 'Cuando alguien escuche tu música, aquí verás cuántas personas, qué ponen y a qué hora.'); return; }
+  const days = []; for (let i = R - 1; i >= 0; i--) { const d = dayKey(new Date(now - i * 864e5)); days.push([d, new Set(rows.filter(x => x.d === d).map(x => x.v)).size]); }
+  const dm = Math.max(1, ...days.map(x => x[1])), hm = Math.max(1, ...hrs), pk = hrs.indexOf(Math.max(...hrs));
+  const top = Object.keys({ ...plays, ...secs }).map(id => [songs.find(z => z.id === id), plays[id] || 0, secs[id] || 0]).filter(x => x[0]).sort((a, b) => b[1] - a[1] || b[2] - a[2]).slice(0, 8), tm = Math.max(1, ...top.map(x => x[1] || 1));
+  const lab = d => { const [y, m, dd] = d.split('-'); return +dd + ' ' + ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'][+m - 1]; };
+  B.innerHTML = `<div class="vs-k"><div style="--i:0"><b>${ppl.size}</b><span>${ppl.size === 1 ? 'persona' : 'personas'}</span></div><div style="--i:1"><b>${P}</b><span>reproducciones</span></div><div style="--i:2"><b>${fmtDur(S)}</b><span>escuchado</span></div></div>
+  <h4>Personas por día</h4><div class="vs-bars${R > 7 ? ' m' : ''}">${days.map(([d, n], i) => `<i style="--h:${Math.max(n ? 6 : 2, n / dm * 100)}%;--i:${i}" class="${n ? '' : 'z'}" title="${lab(d)}: ${n}">${n && R === 7 ? `<em>${n}</em>` : ''}</i>`).join('')}</div><div class="vs-bx"><span>${lab(days[0][0])}</span><span>Hoy</span></div>
+  <h4>Lo que más ponen</h4><ol class="vs-top">${top.map((x, i) => `<li style="--i:${i}"><div class="cv"></div><div class="vs-tm"><b></b><span></span><i><u style="--w:${Math.max(4, (x[1] || 1) / tm * 100)}%"></u></i></div><em>${x[1] || '·'}</em></li>`).join('')}</ol>
+  <h4>A qué hora escuchan</h4><div class="vs-hr">${hrs.map((n, i) => `<i style="--h:${Math.max(3, n / hm * 100)}%;--i:${i}" class="${i === pk ? 'pk' : ''}"></i>`).join('')}</div><div class="vs-hx"><span>12 a. m.</span><span>6 a. m.</span><span>12 p. m.</span><span>6 p. m.</span><span>11 p. m.</span></div><p class="vs-pk">Escuchan más alrededor de las <b>${hh(pk)}</b></p>`;
+  B.querySelectorAll('.vs-top li').forEach((li, i) => { const x = top[i]; setCv(li.querySelector('.cv'), x[0]); li.querySelector('b').textContent = x[0].title; li.querySelector('span').textContent = (x[0].artist || 'Artista desconocido') + ' · ' + fmtDur(x[2]); });
+}
+async function vsOpen() {
+  $('dCfg').close(); $('dVs').showModal(); const B = $('vsBody');
+  if (!vsData || Date.now() - vsAt > 300000) {
+    B.innerHTML = '<div class="vs-ld"><i></i><i></i><i></i></div>';
+    try { await vsLoad(); } catch { B.innerHTML = emptyH('search', 'No se pudo cargar', 'Revisa tu conexión e inténtalo de nuevo.'); return; }
+  }
+  vsDraw();
+}
+$('vsRow').onclick = vsOpen; $('vsClose').onclick = () => $('dVs').close();
+$('vsSeg').onclick = e => { const b = e.target.closest('button'); if (!b) return; vsR = +b.dataset.r; $('vsSeg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); $('vsSeg').classList.toggle('r', vsR === 30); vsDraw(); };
+function rqDoneDraw(home) {
+  const el = $('rqDone'), L = VIS() && home ? rqMineL.filter(r => !r.seen).map(r => [r, rqHas(r)]).filter(x => x[1]) : [];
+  if (!L.length) { el.hidden = true; return; }
+  const k = L.map(x => x[0].at).join(); if (!el.hidden && el.dataset.k === k) return; el.dataset.k = k; el.hidden = false;
+  const s = L[0][1];
+  el.innerHTML = '<div class="rqd-fx" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cv"></div><div class="m"><div class="rqd-e">¡Ya está la canción que pediste!</div><div class="t"></div><div class="a"></div></div><button class="rqd-p" aria-label="Reproducir">' + I.play + '</button><button class="rqd-x" aria-label="Cerrar">' + I.x + '</button>';
+  setCv(el.querySelector('.cv'), s); el.querySelector('.t').textContent = s.title;
+  el.querySelector('.a').textContent = (s.artist || 'Artista desconocido') + (L.length > 1 ? ' · y ' + (L.length - 1) + (L.length === 2 ? ' más' : ' más que pediste') : '');
+  const mark = () => { L.forEach(([q]) => { q.seen = true; }); localStorage.setItem('rqMine', JSON.stringify(rqMineL)); };
+  const out = () => { if (calm()) { el.hidden = true; return; } el.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-8px) scale(.96)' }], { duration: 300, easing: 'cubic-bezier(.4,0,.2,1)' }).onfinish = () => { el.hidden = true; }; };
+  el.querySelector('.rqd-p').onclick = e => { e.stopPropagation(); mark(); const ids = new Set(L.map(x => x[1].id)); shuf = false; queue = [...L.map(x => x[1]), ...sortSongs(songs).filter(z => !ids.has(z.id))]; reproducir(0); out(); };
+  el.onclick = () => el.querySelector('.rqd-p').click();
+  el.querySelector('.rqd-x').onclick = e => { e.stopPropagation(); mark(); out(); };
+  if (!calm()) setTimeout(() => { const b = el.getBoundingClientRect(); if (b.width) hearts(b.left + 44, b.top + 34, 10); }, 500);
+}
+const siteCv = () => site && site.pic ? { id: 'site-' + site.pic, cover: true } : null;
+function sitePaint(pic, bg) {
+  const c = siteCv();
+  if (c) { setCv(pic, c); if (bg) cover(c).then(u => { if (u) bg.style.backgroundImage = `url("${u}")`; }); }
+  else { pic.classList.add('ini'); pic.textContent = (site.name.trim()[0] || '♪').toUpperCase(); }
+}
+function siteDraw(home) {
+  const el = $('siteHero'), has = VIS() && site && site.name;
+  if (has) document.title = site.name;
+  if (!has || !home) { el.hidden = true; return; }
+  const k = JSON.stringify(site) + '|' + songs.length + '|' + playlists.length; if (!el.hidden && el.dataset.k === k) return; el.dataset.k = k; el.hidden = false;
+  const np = playlists.filter(x => x.pub).length;
+  el.innerHTML = '<div class="sh2-bg"></div><div class="sh2-pic cv"></div><div class="sh2-tx"><small>Bienvenido a</small><h2></h2><p></p><span class="sh2-m"></span></div>';
+  el.querySelector('h2').textContent = site.name; const pp = el.querySelector('p'); pp.textContent = site.tag || ''; pp.hidden = !site.tag;
+  el.querySelector('.sh2-m').textContent = songs.length + (songs.length === 1 ? ' canción' : ' canciones') + (np ? ' · ' + np + (np === 1 ? ' playlist' : ' playlists') : '');
+  sitePaint(el.querySelector('.sh2-pic'), el.querySelector('.sh2-bg'));
+}
+function welcome() {
+  if (!VIS() || !site || !site.name || localStorage.getItem('welc') === site.name) return;
+  const w = $('welc'); if (!w.hidden) return;
+  w.innerHTML = '<div class="wl-bg"></div><div class="wl-c"><div class="wl-pic cv"></div><small>Bienvenido a</small><h2></h2><p></p><button class="pill pri" id="wlGo" type="button">Entrar</button></div>';
+  w.querySelector('h2').textContent = site.name; const pp = w.querySelector('p'); pp.textContent = site.tag || ''; pp.hidden = !site.tag;
+  sitePaint(w.querySelector('.wl-pic'), w.querySelector('.wl-bg'));
+  w.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => w.classList.add('on')));
+  $('wlGo').onclick = () => { localStorage.setItem('welc', site.name); w.classList.remove('on'); w.classList.add('out'); setTimeout(() => { w.hidden = true; w.classList.remove('out'); }, calm() ? 0 : 650); };
+}
+let siteBlob = null;
+function sitePicShow() {
+  const c = $('sitePic'); c.style.backgroundImage = ''; c.innerHTML = ''; c.classList.remove('ini');
+  if (siteBlob) c.style.backgroundImage = `url("${URL.createObjectURL(siteBlob)}")`; else if (siteCv()) setCv(c, siteCv()); else c.innerHTML = I.plus;
+}
+function siteEd() { $('siteName').value = site?.name || ''; $('siteTag').value = site?.tag || ''; siteBlob = null; sitePicShow(); }
+$('sitePic').onclick = () => pickImg(async f => { siteBlob = await toCover(f); sitePicShow(); });
+$('siteSave').onclick = async () => {
+  if (!cfg || cfg.pub || !navigator.onLine) return toast('Necesitas conexión para guardar cambios');
+  const b = $('siteSave'), old = site?.pic || ''; b.disabled = true;
+  try {
+    let pic = old;
+    if (siteBlob) { pic = Date.now().toString(36); await put(coverKey('site-' + pic), siteBlob); await tx('c', 'readwrite', st => st.put({ id: 'site-' + pic, blob: siteBlob })).catch(() => {}); }
+    const n = { name: $('siteName').value.trim(), tag: $('siteTag').value.trim(), pic };
+    await mutate(l => { l.site = n; }); site = n; localStorage.setItem('site', JSON.stringify(site));
+    if (siteBlob && old && old !== pic) del(coverKey('site-' + old)).catch(() => {});
+    siteBlob = null; sitePicShow(); toast(n.name ? 'Portada guardada' : 'Portada quitada');
+  } catch { toast('No se pudo guardar'); }
+  b.disabled = false;
+};
 $('q').oninput = () => pintar();
 $('tAll').onclick = () => { dirX = -1; tab = 'all'; openPl = null; openFd = null; openAr = null; openAl = null; enter = true; pintar(); };
 $('tPl').onclick = () => { dirX = tab === 'all' ? 1 : -1; tab = 'pl'; openPl = null; openFd = null; openAr = null; openAl = null; enter = true; pintar(); };
