@@ -1779,7 +1779,7 @@ dialog.geo.full .gm-seg button.on{background:color-mix(in srgb,var(--bg) 90%,tra
   <div id="stor"></div>
   <button class="pill adm" id="dupBtn" type="button" style="margin-top:12px">Buscar canciones repetidas</button>
   <div class="adm vsec" id="visSec"><h4 class="sh" style="margin:22px 0 0">Visitantes</h4><p class="xfh">Comparte tu música para que otras personas solo puedan escucharla. Nadie más podrá subir, editar ni borrar canciones.</p><div class="vst"><p><i>1</i><span>En Backblaze entra a <b>Application Keys</b> → <b>Add a New Application Key</b>. Elige solo tu bucket y en <b>Type of Access</b> marca <b>Read Only</b>.</span></p><p><i>2</i><span>Pega aquí esa clave de solo lectura. Con ella se puede escuchar, pero nunca subir ni borrar.</span></p></div><label for="vk1">keyID de solo lectura</label><input type="text" id="vk1" autocapitalize="off" autocorrect="off"><label for="vk2">applicationKey de solo lectura</label><input type="text" id="vk2" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="vst"><p><i>3</i><span>Opcional, para recibir pedidos: crea otra clave con <b>Solo escritura</b> y en <b>Prefijo del nombre del archivo</b> escribe <b>pedidos/</b>. Pégala aquí.</span></p></div><label for="vk3">keyID para pedidos</label><input type="text" id="vk3" autocapitalize="off" autocorrect="off"><label for="vk4">applicationKey para pedidos</label><input type="text" id="vk4" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="vst"><p><i>4</i><span>Comparte el enlace, o copia <b>public.json</b> y pégalo en el repositorio para que el sitio abra así para todos.</span></p></div><div class="vbt"><button class="pill" id="visLink" type="button">Copiar enlace</button><button class="pill" id="visJson" type="button">Copiar public.json</button></div><p class="vin" id="visInfo" hidden></p><h4 class="sh" style="margin:26px 0 0">Portada para visitantes</h4><p class="xfh">Así te verán al entrar a tu sitio.</p><div class="sit-ed"><div class="cv sit-pic" id="sitePic" role="button" aria-label="Elegir foto"></div><div class="sit-f"><label for="siteName">Nombre</label><input type="text" id="siteName" maxlength="40" placeholder="Ej: La música de Ly"><label for="siteTag">Frase</label><input type="text" id="siteTag" maxlength="90" placeholder="Ej: Canciones para cada momento"></div></div><button class="pill" id="siteSave" type="button" style="margin-top:12px">Guardar portada</button></div>
-  <p style="margin:16px 0 0;font-size:12px">Versión 38 · Hecho con <b class="heart" style="font-weight:400">♥</b></p>
+  <p style="margin:16px 0 0;font-size:12px">Versión 39 · Hecho con <b class="heart" style="font-weight:400">♥</b></p>
   <div class="act"><button class="pill" id="cCancel">Cancelar</button><button class="pill pri" id="cSave">Guardar</button></div></dialog>
 
 <script>
@@ -2232,6 +2232,31 @@ au.ontimeupdate = () => {
   if ($('dQueue').open) { const n = $('qNow'); if (n) n.style.setProperty('--p', pc); }
   if (carOn) { $('carSeek').style.setProperty('--p', pc); $('ctc').textContent = fmt(au.currentTime); $('ctd').textContent = fmt(au.duration); }
 };
+const PW = { t: -1, n: 0, tries: 0, id: null, busy: false, pos: 0, pid: null };
+async function pbRecover() {
+  const s = queue[cur]; if (!s || PW.busy || xfHand) return;
+  if (PW.id !== s.id) { PW.id = s.id; PW.tries = 0; }
+  const d = au.duration, t = au.currentTime || (PW.pid === s.id ? PW.pos : 0);
+  if (d && isFinite(d) && d - t < 3) { PW.tries = 0; return au.onended(); }
+  if (PW.tries >= 2) { PW.tries = 0; toast('No se pudo reproducir “' + s.title + '”, sigue la próxima'); return go(1); }
+  PW.tries++; PW.busy = true;
+  try {
+    const r = await srcFor(s); if (!r || queue[cur] !== s) { if (r && r.blob) URL.revokeObjectURL(r.url); return; }
+    if (blobUrl) URL.revokeObjectURL(blobUrl); blobUrl = r.blob ? r.url : null; au.src = r.url;
+    await new Promise(ok => { au.addEventListener('loadedmetadata', ok, { once: true }); setTimeout(ok, 8000); });
+    try { if (t > 1) au.currentTime = t; } catch {}
+    await au.play().catch(() => {});
+  } catch {} finally { PW.busy = false; PW.t = -1; PW.n = 0; }
+}
+au.addEventListener('timeupdate', () => { if (au.currentTime > 1 && !au.src.startsWith('data:')) { PW.pos = au.currentTime; PW.pid = curId; } });
+au.addEventListener('error', () => { if (!au.src || au.src.startsWith('data:') || !queue[cur] || (!navigator.onLine && !blobUrl)) return; setTimeout(pbRecover, 600); });
+setInterval(() => {
+  if (au.paused || !au.src || au.src.startsWith('data:') || !queue[cur] || PW.busy || xfHand) { PW.t = -1; PW.n = 0; return; }
+  const t = au.currentTime; if (Math.abs(t - PW.t) > .05) { PW.t = t; PW.n = 0; if (t > 1) { PW.pos = t; PW.pid = curId; } return; }
+  const d = au.duration, end = d && isFinite(d) && d - t < 2.5; PW.n++;
+  if (end ? PW.n >= 2 : PW.n >= 8 && (navigator.onLine || blobUrl)) { PW.n = 0; pbRecover(); }
+}, 2000);
+au.addEventListener('playing', () => { if (PW.id !== curId) { PW.id = curId; PW.tries = 0; } });
 au.addEventListener('loadstart', () => { $('carSeek').style.setProperty('--p', '0%'); $('seek').style.setProperty('--p', '0%'); $('tc').textContent = '0:00'; $('td').textContent = '0:00'; });
 
 // ---------- Subir canciones ----------
@@ -5001,11 +5026,17 @@ function vzPalette(u) {
 const vzc = (i, a) => { const p = VZ.pal[i % 3]; return `hsla(${p[0]},${p[1]}%,${p[2]}%,${a})`; };
 async function vzAnalyze(s) {
   if (VZ.an.has(s.id)) return VZ.an.get(s.id);
-  const job = (async () => {
-    let buf;
-    const f = dl.has(s.id) ? await tx('f', 'readonly', st => st.get(s.id)) : null;
-    if (f) buf = await f.blob.arrayBuffer();
-    else { if (!navigator.onLine || !cfg) return null; const r = await fetch(await presign('GET', s.id)); if (!r.ok) return null; buf = await r.arrayBuffer(); }
+  const job = (VZ.chain = (VZ.chain || Promise.resolve()).catch(() => {}).then(async () => {
+    await new Promise(r => setTimeout(r, 1200)); if (VZ.id !== s.id) { VZ.an.delete(s.id); return null; }
+    const lim = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.userAgent)) ? 12e6 : 30e6;
+    let blob = null; const f = dl.has(s.id) ? await tx('f', 'readonly', st => st.get(s.id)) : null; if (f) blob = f.blob;
+    if (!blob && LC.on) { if (lcCur && lcCur.id !== s.id) await lcCur.p; if (!lcIdx[s.id] && navigator.onLine && cfg) lcFetch(s); if (lcCur && lcCur.id === s.id) await lcCur.p; blob = await lcGet(s.id); }
+    if (!blob && !LC.on && navigator.onLine && cfg) {
+      const ac = new AbortController(), r = await fetch(await presign('GET', s.id), { signal: ac.signal }); if (!r.ok) return null;
+      if (+r.headers.get('content-length') > lim) { ac.abort(); return null; } blob = await r.blob();
+    }
+    if (!blob || blob.size > lim || VZ.id !== s.id) { if (VZ.id !== s.id) VZ.an.delete(s.id); return null; }
+    let buf = await blob.arrayBuffer(); blob = null;
     const AC = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!AC) return null;
     let ctx; try { ctx = new AC(1, 11025, 11025); } catch { ctx = new AC(1, 22050, 22050); }
     const ab = await new Promise((ok, no) => { const p = ctx.decodeAudioData(buf, ok, no); if (p && p.catch) p.catch(no); }); buf = null;
@@ -5025,7 +5056,7 @@ async function vzAnalyze(s) {
       if (f - last > 7 && lo[f] > .35 && lo[f] > avg * 1.28 && lo[f] >= (lo[f - 1] || 0) && lo[f] >= (lo[f + 1] || 0)) { bt[f] = 1; last = f; }
     }
     return { lo, mi, hi, lv, bt, N };
-  })().catch(() => null);
+  })).catch(() => null);
   VZ.an.set(s.id, job); if (VZ.an.size > 5) VZ.an.delete(VZ.an.keys().next().value);
   return job;
 }
