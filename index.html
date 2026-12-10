@@ -1476,44 +1476,46 @@ body.arv #back svg{width:22px;height:22px}
 dialog.geo{width:min(96vw,560px);height:min(92vh,880px);padding:16px 16px 0;flex-direction:column}
 dialog.geo[open]{display:flex}
 dialog.geo .qtop{flex:none}
-.gm-map{position:relative;flex:none;height:min(44vh,380px);margin-top:12px;border-radius:18px;overflow:hidden;background:#eceef0;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;isolation:isolate}
-@media(prefers-color-scheme:dark){.gm-map{background:#1b1c1f}}
-.gm-map.drag{cursor:grabbing}
-#gtiles{position:absolute;inset:0;filter:saturate(.5) contrast(.9) brightness(1.05)}
-@media(prefers-color-scheme:dark){#gtiles{filter:invert(1) hue-rotate(180deg) saturate(.4) brightness(.88) contrast(.9)}}
-.gm-map .gmt{position:absolute;left:0;top:0;transform-origin:0 0;opacity:0;transition:opacity .35s;pointer-events:none;z-index:1}
-.gm-map .gmt.ok{opacity:1}
-.gm-map .gmt.bk{z-index:0}
-.gm-map .gmt img{position:absolute;inset:0;width:100%;height:100%;max-width:none;-webkit-user-drag:none}
-#gtiles.sat{filter:none!important}
+.gm-map{position:relative;flex:none;height:min(44vh,380px);margin-top:12px;border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,#0b0a1d,#020208 70%);touch-action:none;-webkit-user-select:none;user-select:none;isolation:isolate;color-scheme:dark}
+.gm-map::before,.gm-map::after{content:"";position:absolute;left:0;top:0;width:1px;height:1px;border-radius:50%;pointer-events:none}
+.gm-map::before{box-shadow:663px 308px rgba(255,255,255,0.45),98px 148px rgba(255,255,255,0.66),192px 748px rgba(255,255,255,0.54),1039px 439px rgba(255,255,255,0.27),888px 856px rgba(255,255,255,0.28),185px 869px rgba(255,255,255,0.28),1158px 253px rgba(255,255,255,0.72),1291px 126px rgba(255,255,255,0.54),812px 101px rgba(255,255,255,0.74),95px 272px rgba(255,255,255,0.39),295px 241px rgba(255,255,255,0.54),1147px 370px rgba(255,255,255,0.30),1169px 384px rgba(255,255,255,0.44),1121px 128px rgba(255,255,255,0.53),1267px 421px rgba(255,255,255,0.50),1088px 875px rgba(255,255,255,0.64),953px 928px rgba(255,255,255,0.43),508px 368px rgba(255,255,255,0.60),499px 167px rgba(255,255,255,0.54),1075px 1013px rgba(255,255,255,0.69),1493px 919px rgba(255,255,255,0.39),149px 241px rgba(255,255,255,0.51),337px 700px rgba(255,255,255,0.33),1001px 863px rgba(255,255,255,0.27),1368px 158px rgba(255,255,255,0.63),1173px 642px rgba(255,255,255,0.42),717px 1017px rgba(255,255,255,0.54),934px 140px rgba(255,255,255,0.67),552px 970px rgba(255,255,255,0.60),133px 124px rgba(255,255,255,0.62),634px 912px rgba(255,255,255,0.39),790px 710px rgba(255,255,255,0.26),945px 727px rgba(255,255,255,0.33),239px 1011px rgba(255,255,255,0.28),1573px 588px rgba(255,255,255,0.31),507px 814px rgba(255,255,255,0.45),1016px 165px rgba(255,255,255,0.33),822px 569px rgba(255,255,255,0.69),881px 570px rgba(255,255,255,0.60),734px 779px rgba(255,255,255,0.73),309px 169px rgba(255,255,255,0.34),475px 477px rgba(255,255,255,0.26),1206px 373px rgba(255,255,255,0.38),8px 298px rgba(255,255,255,0.46),756px 652px rgba(255,255,255,0.73),1414px 1055px rgba(255,255,255,0.73),1341px 110px rgba(255,255,255,0.48),1597px 803px rgba(255,255,255,0.45),807px 212px rgba(255,255,255,0.49),820px 127px rgba(255,255,255,0.35),427px 902px rgba(255,255,255,0.33),696px 107px rgba(255,255,255,0.30),1160px 309px rgba(255,255,255,0.52),744px 52px rgba(255,255,255,0.29),425px 770px rgba(255,255,255,0.32),516px 711px rgba(255,255,255,0.55),971px 251px rgba(255,255,255,0.31),999px 954px rgba(255,255,255,0.49),638px 175px rgba(255,255,255,0.32),1535px 701px rgba(255,255,255,0.62),980px 330px rgba(255,255,255,0.51),420px 1081px rgba(255,255,255,0.43),1413px 55px rgba(255,255,255,0.63),610px 186px rgba(255,255,255,0.60),534px 1061px rgba(255,255,255,0.43),342px 728px rgba(255,255,255,0.64),1090px 1029px rgba(255,255,255,0.41),456px 399px rgba(255,255,255,0.65),820px 464px rgba(255,255,255,0.35),1009px 728px rgba(255,255,255,0.62),57px 572px rgba(255,255,255,0.49),396px 705px rgba(255,255,255,0.47),1480px 715px rgba(255,255,255,0.73),746px 164px rgba(255,255,255,0.36),464px 962px rgba(255,255,255,0.35),418px 988px rgba(255,255,255,0.56),1249px 3px rgba(255,255,255,0.49),1337px 704px rgba(255,255,255,0.65),173px 245px rgba(255,255,255,0.70),1457px 408px rgba(255,255,255,0.49),365px 888px rgba(255,255,255,0.64),680px 177px rgba(255,255,255,0.65),1478px 810px rgba(255,255,255,0.48),1522px 173px rgba(255,255,255,0.61),348px 260px rgba(255,255,255,0.26),1209px 953px rgba(255,255,255,0.65),299px 971px rgba(255,255,255,0.58),717px 319px rgba(255,255,255,0.52),268px 43px rgba(255,255,255,0.26),1487px 210px rgba(255,255,255,0.51),285px 888px rgba(255,255,255,0.74),398px 432px rgba(255,255,255,0.26),435px 599px rgba(255,255,255,0.50),1564px 667px rgba(255,255,255,0.38),858px 268px rgba(255,255,255,0.28),1515px 724px rgba(255,255,255,0.70),1356px 1058px rgba(255,255,255,0.46),1027px 267px rgba(255,255,255,0.52),1072px 1045px rgba(255,255,255,0.26),901px 375px rgba(255,255,255,0.55),1589px 306px rgba(255,255,255,0.34),969px 246px rgba(255,255,255,0.53),667px 1061px rgba(255,255,255,0.52),988px 217px rgba(255,255,255,0.69),116px 508px rgba(255,255,255,0.35),86px 200px rgba(255,255,255,0.50),1150px 57px rgba(255,255,255,0.63),129px 907px rgba(255,255,255,0.41),1035px 1048px rgba(255,255,255,0.35),567px 926px rgba(255,255,255,0.50)}
+.gm-map::after{width:2px;height:2px;box-shadow:979px 1039px rgba(255,255,255,0.92),1431px 1071px rgba(255,255,255,0.89),531px 414px rgba(255,255,255,0.88),280px 853px rgba(255,255,255,0.55),905px 647px rgba(255,255,255,0.53),492px 877px rgba(255,255,255,0.53),1371px 620px rgba(255,255,255,0.85),1591px 316px rgba(255,255,255,0.92),1317px 749px rgba(255,255,255,0.56),281px 957px rgba(255,255,255,0.60),192px 815px rgba(255,255,255,0.90),333px 458px rgba(255,255,255,0.57),883px 1055px rgba(255,255,255,0.68),862px 400px rgba(255,255,255,0.66),188px 749px rgba(255,255,255,0.51),1134px 939px rgba(255,255,255,0.70),37px 787px rgba(255,255,255,0.65),1277px 605px rgba(255,255,255,0.73),131px 231px rgba(255,255,255,0.94),468px 214px rgba(255,255,255,0.54),556px 81px rgba(255,255,255,0.91),371px 553px rgba(255,255,255,0.84),864px 529px rgba(255,255,255,0.68),1098px 1054px rgba(255,255,255,0.76),1434px 669px rgba(255,255,255,0.54),117px 375px rgba(255,255,255,0.69);animation:kqgtw 4s ease-in-out infinite alternate}
+@keyframes kqgtw{to{opacity:.35}}
+#gtiles{position:absolute;inset:0;z-index:1}
+#gtiles canvas{outline:none}
+.gm-off{display:none;position:absolute;inset:0;z-index:6;place-items:center;padding:24px;text-align:center;font-size:14px;font-weight:600;color:#c9c9e2}
+.gm-map.off .gm-off{display:grid}
 .gm-sheet,.gm-sh{display:contents}
 .gm-hd,.gm-q,.gm-map .gm-zf{display:none}
 dialog.geo .qtop{order:0}.gm-map{order:1}.gm-q{order:2}.gm-seg{order:3}#gbody{order:4}
 .gm-z button svg:not(.s){fill:currentColor}
 .gm-z button.busy svg{animation:kqbreath .8s ease-in-out infinite}
-.gm-z button.on{color:#0a84ff}
+.gm-z button.on{color:#ffb35c}
 .gm-me{position:absolute;left:0;top:0;z-index:2;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#0a84ff;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3);pointer-events:none}
 .gm-me::before{content:"";position:absolute;inset:-16px;border-radius:50%;background:rgba(10,132,255,.28);animation:kqpul 2.2s ease-out infinite}
 .gm-scl{position:absolute;left:12px;top:12px;z-index:5;display:flex;flex-direction:column;gap:3px;opacity:0;transition:opacity .45s;pointer-events:none}
 .gm-scl.on{opacity:1}
-.gm-scl i{display:block;width:var(--w,60px);height:6px;border:2px solid var(--ink);border-top:0;border-radius:0 0 2px 2px;transition:width .2s}
-.gm-scl span{font-size:11px;font-weight:700;text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 3px var(--bg)}
-.gm-lb{display:none;position:absolute;left:50%;top:calc(100% + 11px);translate:-50% 0;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:700;color:var(--ink);text-shadow:0 0 2px var(--bg),0 0 4px var(--bg),0 0 7px var(--bg);pointer-events:none}
-#gtiles.sat~.gm-pins .gm-lb{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 6px rgba(0,0,0,.6)}
-.gm-pin.on .gm-lb{color:var(--acc)}
-.gm-ly{position:absolute;right:62px;top:10px;z-index:7;padding:14px;border-radius:18px;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);box-shadow:0 12px 34px rgba(0,0,0,.25);transform-origin:top right;animation:kqchip .4s cubic-bezier(.34,1.5,.4,1)}
+.gm-scl i{display:block;width:var(--w,60px);height:6px;border:2px solid #fff;border-top:0;border-radius:0 0 2px 2px;transition:width .2s;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.gm-scl span{font-size:11px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.gm-lb{display:none;position:absolute;left:50%;top:calc(100% + 11px);translate:-50% 0;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 6px rgba(20,14,50,.8);pointer-events:none}
+.gm-pin.on .gm-lb{color:#ffb35c}
+.gm-ly{position:absolute;right:62px;top:10px;z-index:7;padding:14px;border-radius:20px;color:#fff4ec;background:rgba(36,15,66,.9);border:1px solid rgba(255,255,255,.09);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);box-shadow:0 12px 34px rgba(0,0,0,.25);transform-origin:top right;animation:kqchip .4s cubic-bezier(.34,1.5,.4,1)}
 .gm-ly b{display:block;font-size:15px;margin-bottom:10px}
 .gm-ly>div{display:flex;gap:10px}
-.gm-ly button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--ink)}
-.gm-ly button.on{color:var(--acc)}
-.gm-ly i{display:block;width:86px;height:62px;border-radius:12px;border:2.5px solid transparent;box-shadow:inset 0 0 0 .5px var(--line)}
-.gm-ly button.on i{border-color:var(--acc)}
-.gm-ly i.std{background:linear-gradient(62deg,transparent 46%,#fff 46% 53%,transparent 53%),linear-gradient(-18deg,transparent 42%,#fff 42% 48%,transparent 48%),radial-gradient(circle at 88% 12%,#b9d6f2 22%,transparent 23%),linear-gradient(#ecefe9,#e3e8e1)}
+.gm-ly button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#d9d4ee}
+.gm-ly button.on{color:#ffb35c}
+.gm-ly i{display:block;width:86px;height:62px;border-radius:12px;border:2.5px solid transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.gm-ly button.on i{border-color:#ffb35c}
+.gm-ly i.std{background:linear-gradient(62deg,transparent 46%,#8e92b4 46% 52%,transparent 52%),linear-gradient(-18deg,transparent 42%,#6b7190 42% 47%,transparent 47%),radial-gradient(circle at 86% 14%,#1e2c52 24%,transparent 25%),radial-gradient(circle at 18% 80%,#3b765f 22%,transparent 23%),#394057}
 .gm-ly i.sat{background:radial-gradient(circle at 72% 30%,#7d9a5f,transparent 42%),radial-gradient(circle at 25% 75%,#8f7d5a,transparent 48%),linear-gradient(62deg,transparent 47%,rgba(255,255,255,.55) 47% 50%,transparent 50%),linear-gradient(135deg,#3d5c38,#2a4651)}
 dialog.geo.full{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border-radius:0;background:transparent;overflow:hidden;animation:none}
 dialog.geo.full .gm-map{position:absolute;inset:0;height:auto;margin:0;border-radius:0}
 dialog.geo.full .gm-zc{display:none}
 dialog.geo.full .gm-zf{display:flex;top:calc(env(safe-area-inset-top) + 12px);right:12px}
+dialog.geo.full .gm-zg{right:12px;bottom:calc(var(--gbo,0px) + 14px);transition:bottom .5s cubic-bezier(.2,.9,.25,1)}
+dialog.geo.full .gm-z{border-radius:28px}
+dialog.geo.full .gm-z button{width:52px;height:52px}
+dialog.geo.full .gm-z button svg{width:23px;height:23px}
 dialog.geo.full .gm-ly{top:calc(env(safe-area-inset-top) + 12px);right:64px}
 dialog.geo.full .gm-scl{top:calc(env(safe-area-inset-top) + 16px);left:16px}
 dialog.geo.full .gm-lb{display:block}
@@ -1527,7 +1529,7 @@ dialog.geo.full .gm-q{display:flex;flex:none;margin:12px 0 0;background:color-mi
 dialog.geo.full .gm-seg{flex:none}
 dialog.geo.full .gm-seg button.on{background:color-mix(in srgb,var(--bg) 90%,transparent)}
 @keyframes kqshup{from{transform:translateY(100%)}}
-@media(min-width:720px){dialog.geo.full .gm-sheet{left:16px;right:auto;top:calc(env(safe-area-inset-top) + 16px);bottom:16px;width:380px;height:auto!important;border-radius:22px;box-shadow:0 12px 40px rgba(0,0,0,.25)}dialog.geo.full .gm-hd{display:none}dialog.geo.full .gm-sh{cursor:default}dialog.geo.full .gm-scl{left:412px}dialog.geo.full .gm-at{left:auto;right:10px;bottom:8px}}
+@media(min-width:720px){dialog.geo.full .gm-sheet{left:16px;right:auto;top:calc(env(safe-area-inset-top) + 16px);bottom:16px;width:380px;height:auto!important;border-radius:22px;box-shadow:0 12px 40px rgba(0,0,0,.25)}dialog.geo.full .gm-hd{display:none}dialog.geo.full .gm-sh{cursor:default}dialog.geo.full .gm-scl{left:412px}dialog.geo.full .gm-at{left:412px;bottom:8px}dialog.geo.full .gm-zg{bottom:16px}}
 .gm-pins{position:absolute;inset:0;z-index:3;pointer-events:none}
 .gm-pin{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;z-index:1}
 .gm-pin.on{z-index:4}
@@ -1541,11 +1543,13 @@ dialog.geo.full .gm-seg button.on{background:color-mix(in srgb,var(--bg) 90%,tra
 .gm-pi b{position:absolute;right:-7px;top:-6px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--acc);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;box-shadow:0 0 0 2px #fff}
 .gm-pul{position:absolute;left:50%;bottom:-9px;width:46px;height:18px;margin-left:-23px;border-radius:50%;border:2px solid var(--acc);opacity:0;pointer-events:none;animation:kqpul 2.2s ease-out infinite;z-index:-2}
 @keyframes kqpul{from{transform:scale(.3);opacity:.9}to{transform:scale(1.6);opacity:0}}
-.gm-z{position:absolute;right:10px;top:10px;z-index:5;display:flex;flex-direction:column;border-radius:13px;overflow:hidden;background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);box-shadow:0 4px 14px rgba(0,0,0,.16)}
-.gm-z button{width:40px;height:40px;display:grid;place-items:center;color:var(--ink);font-size:22px;font-weight:500}
-.gm-z button+button{border-top:.5px solid var(--line)}
-.gm-z button svg{width:19px;height:19px}
-.gm-at{position:absolute;right:8px;bottom:6px;z-index:5;padding:1px 6px;border-radius:6px;font-size:10px;color:var(--mute);background:color-mix(in srgb,var(--bg) 70%,transparent)}
+.gm-z{position:absolute;right:10px;top:10px;z-index:5;display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:rgba(36,15,66,.86);border:1px solid rgba(255,255,255,.09);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.gm-z button{width:42px;height:42px;display:grid;place-items:center;color:#fff4ec;font-size:22px;font-weight:500;transition:color .3s}
+.gm-z button+button{border-top:1px solid rgba(255,255,255,.08)}
+.gm-z button svg{width:20px;height:20px}
+.gm-z button:active{background:rgba(255,255,255,.08)}
+.gm-map .gm-zg{top:auto;bottom:10px}
+.gm-at{position:absolute;left:8px;bottom:6px;z-index:5;max-width:calc(100% - 80px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:1px 6px;border-radius:6px;font-size:10px;color:rgba(255,255,255,.62);background:rgba(8,8,24,.4)}
 .gm-seg{flex:none;margin:12px 0 2px}
 #gbody{flex:1;min-height:0;overflow:auto;margin:0 -16px;padding:6px 16px calc(18px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
 #gbody .empty{padding:30px 10px 10px}
@@ -1669,8 +1673,10 @@ dialog.geo.full .gm-seg button.on{background:color-mix(in srgb,var(--bg) 90%,tra
 <dialog id="dGeo" class="glass geo" tabindex="-1">
   <div class="gm-map" id="gmap" hidden><div id="gtiles"></div><div class="gm-pins" id="gpins"><i class="gm-me" id="gme" hidden></i></div>
     <div class="gm-z gm-zc"><button id="gzIn" aria-label="Acercar"></button><button id="gzOut" aria-label="Alejar"></button><button id="gzFull" aria-label="Ver en pantalla completa"></button></div>
-    <div class="gm-z gm-zf" id="gzF"><button id="gzMin" aria-label="Salir de pantalla completa"></button><button id="gzLay" aria-label="Tipo de mapa"></button><button id="gzLoc" aria-label="Mi ubicación"></button><button id="gzFit" aria-label="Ver todos los lugares"></button></div>
-    <div class="gm-ly" id="gly" hidden><b>Elegir mapa</b><div><button data-l="0"><i class="std"></i>Estándar</button><button data-l="1"><i class="sat"></i>Satélite</button></div></div>
+    <div class="gm-z gm-zf" id="gzF"><button id="gzMin" aria-label="Salir de pantalla completa"></button><button id="gzLay" aria-label="Tipo de mapa"></button><button id="gzFit" aria-label="Ver todos los lugares"></button></div>
+    <div class="gm-z gm-zg"><button id="gzGlb" aria-label="Ver el globo"></button><button id="gzLoc" aria-label="Mi ubicación"></button></div>
+    <div class="gm-off">Conéctate a internet para ver el mapa</div>
+    <div class="gm-ly" id="gly" hidden><b>Elegir mapa</b><div><button data-l="0"><i class="std"></i>Noche</button><button data-l="1"><i class="sat"></i>Satélite</button></div></div>
     <div class="gm-scl" id="gscl"><i></i><span></span></div>
     <div class="gm-at" id="gat"></div></div>
   <div class="gm-sheet" id="gsheet">
@@ -1773,7 +1779,7 @@ dialog.geo.full .gm-seg button.on{background:color-mix(in srgb,var(--bg) 90%,tra
   <div id="stor"></div>
   <button class="pill adm" id="dupBtn" type="button" style="margin-top:12px">Buscar canciones repetidas</button>
   <div class="adm vsec" id="visSec"><h4 class="sh" style="margin:22px 0 0">Visitantes</h4><p class="xfh">Comparte tu música para que otras personas solo puedan escucharla. Nadie más podrá subir, editar ni borrar canciones.</p><div class="vst"><p><i>1</i><span>En Backblaze entra a <b>Application Keys</b> → <b>Add a New Application Key</b>. Elige solo tu bucket y en <b>Type of Access</b> marca <b>Read Only</b>.</span></p><p><i>2</i><span>Pega aquí esa clave de solo lectura. Con ella se puede escuchar, pero nunca subir ni borrar.</span></p></div><label for="vk1">keyID de solo lectura</label><input type="text" id="vk1" autocapitalize="off" autocorrect="off"><label for="vk2">applicationKey de solo lectura</label><input type="text" id="vk2" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="vst"><p><i>3</i><span>Opcional, para recibir pedidos: crea otra clave con <b>Solo escritura</b> y en <b>Prefijo del nombre del archivo</b> escribe <b>pedidos/</b>. Pégala aquí.</span></p></div><label for="vk3">keyID para pedidos</label><input type="text" id="vk3" autocapitalize="off" autocorrect="off"><label for="vk4">applicationKey para pedidos</label><input type="text" id="vk4" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="vst"><p><i>4</i><span>Comparte el enlace, o copia <b>public.json</b> y pégalo en el repositorio para que el sitio abra así para todos.</span></p></div><div class="vbt"><button class="pill" id="visLink" type="button">Copiar enlace</button><button class="pill" id="visJson" type="button">Copiar public.json</button></div><p class="vin" id="visInfo" hidden></p><h4 class="sh" style="margin:26px 0 0">Portada para visitantes</h4><p class="xfh">Así te verán al entrar a tu sitio.</p><div class="sit-ed"><div class="cv sit-pic" id="sitePic" role="button" aria-label="Elegir foto"></div><div class="sit-f"><label for="siteName">Nombre</label><input type="text" id="siteName" maxlength="40" placeholder="Ej: La música de Ly"><label for="siteTag">Frase</label><input type="text" id="siteTag" maxlength="90" placeholder="Ej: Canciones para cada momento"></div></div><button class="pill" id="siteSave" type="button" style="margin-top:12px">Guardar portada</button></div>
-  <p style="margin:16px 0 0;font-size:12px">Versión 37 · Hecho con <b class="heart" style="font-weight:400">♥</b></p>
+  <p style="margin:16px 0 0;font-size:12px">Versión 38 · Hecho con <b class="heart" style="font-weight:400">♥</b></p>
   <div class="act"><button class="pill" id="cCancel">Cancelar</button><button class="pill pri" id="cSave">Guardar</button></div></dialog>
 
 <script>
@@ -5866,44 +5872,88 @@ function geoCities() {
   const g = {}; places.forEach(p => { const k = p.city || geoNm(p), o = g[k] || (g[k] = { id: 'c:' + k, name: k, sub: (p.sub || '').split(' · ').slice(-1)[0] || '', pls: [], sec: 0 }); o.pls.push(p); o.sec += p.sec; });
   return Object.values(g).sort((a, b) => b.sec - a.sec);
 }
-const GM = { z: 3, x: .5, y: .45, tiles: new Map(), pins: new Map(), pz: null, sel: null, fresh: false, vx: 0, vy: 0, mode: 0, raf: 0, ly: +localStorage.getItem('mapLy') || 0, inb: 0, inl: 0, me: null, lz: null, st: 0 };
-const gmLat = y => Math.atan(Math.sinh(Math.PI * (1 - 2 * y))) * 180 / Math.PI;
+const GM = { pins: new Map(), sel: null, fresh: false, ly: +localStorage.getItem('mapLy') || 0, inb: 0, inl: 0, me: null, lz: null, st: 0, raf: 0, map: null, ld: null, q: [] };
+const OFM = 'https://tiles.openfreemap.org', ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
 const gmFull = () => $('dGeo').classList.contains('full');
-const gmX = lon => (lon + 180) / 360, gmY = lat => { const s = Math.sin(Math.max(-85, Math.min(85, lat)) * Math.PI / 180); return .5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI); };
-function gmLevel(zi, cls, W, H, ox, oy, used) {
-  const s = 2 ** (GM.z - zi), ts = 256 * s, n = 2 ** zi, ly = GM.ly; let ok = true;
-  for (let tx = Math.floor(ox / ts); tx <= Math.floor((ox + W) / ts); tx++) for (let ty = Math.max(0, Math.floor(oy / ts)); ty <= Math.min(n - 1, Math.floor((oy + H) / ts)); ty++) {
-    const xx = ((tx % n) + n) % n, key = `${ly}/${zi}/${tx}/${ty}`; let im = GM.tiles.get(key);
-    if (!im) {
-      im = document.createElement('div'); const mk = u => { const a = new Image(); a.alt = ''; a.decoding = 'async'; a.draggable = false; a.src = u; im.appendChild(a); return a; };
-      const a = mk(ly ? `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${zi}/${ty}/${xx}` : `https://tile.openstreetmap.org/${zi}/${xx}/${ty}.png`);
-      a.onload = () => { im._ok = 1; im.classList.add('ok'); gmQ(); }; a.onerror = () => { im._ok = 1; gmQ(); };
-      if (ly) mk(`https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/${zi}/${ty}/${xx}`);
-      GM.tiles.set(key, im); $('gtiles').appendChild(im);
-    }
-    im.className = 'gmt' + (im._ok ? ' ok' : '') + (cls ? ' ' + cls : ''); im.style.width = im.style.height = (ts + .6).toFixed(2) + 'px'; im.style.transform = `translate(${(tx * ts - ox).toFixed(1)}px,${(ty * ts - oy).toFixed(1)}px)`;
-    used.add(key); if (!im._ok) ok = false;
-  }
-  return ok;
+function gmStyle() {
+  const nm = ['coalesce', ['get', 'name:es'], ['get', 'name:latin'], ['get', 'name']], R = 'Noto Sans Regular', B = 'Noto Sans Bold', IT = 'Noto Sans Italic';
+  const ex = (a, b) => ['interpolate', ['exponential', 1.6], ['zoom'], ...a.flatMap((z, i) => [z, b[i]])];
+  const road = (id, f, c, w, mz = 5) => ({ id, type: 'line', source: 'v', 'source-layer': 'transportation', minzoom: mz, filter: ['all', ['!=', ['get', 'brunnel'], 'tunnel'], f], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': c, 'line-width': w } });
+  const cls = l => ['in', ['get', 'class'], ['literal', l]], halo = { 'text-halo-color': '#272c42', 'text-halo-width': 1.4, 'text-halo-blur': .4 };
+  return {
+    version: 8, projection: { type: 'globe' }, glyphs: OFM + '/fonts/{fontstack}/{range}.pbf',
+    sky: { 'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 5, 1, 7, 0] },
+    sources: { v: { type: 'vector', url: OFM + '/planet' }, s: { type: 'raster', tiles: [ESRI], tileSize: 256, maxzoom: 19 } },
+    layers: [
+      { id: 'bg', type: 'background', paint: { 'background-color': '#394057' } },
+      { id: 'green', type: 'fill', source: 'v', 'source-layer': 'landcover', filter: cls(['grass', 'wood', 'forest', 'park']), paint: { 'fill-color': '#3b765f', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 6, .45, 12, 1] } },
+      { id: 'lu', type: 'fill', source: 'v', 'source-layer': 'landuse', filter: cls(['park', 'cemetery', 'pitch', 'stadium', 'garden', 'playground', 'grass', 'recreation_ground']), paint: { 'fill-color': '#3b765f' } },
+      { id: 'park', type: 'fill', source: 'v', 'source-layer': 'park', paint: { 'fill-color': '#3b765f', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 5, .5, 10, 1] } },
+      { id: 'water', type: 'fill', source: 'v', 'source-layer': 'water', filter: ['!=', ['get', 'brunnel'], 'tunnel'], paint: { 'fill-color': '#1e2c52' } },
+      { id: 'river', type: 'line', source: 'v', 'source-layer': 'waterway', minzoom: 8, paint: { 'line-color': '#1e2c52', 'line-width': ex([8, 14, 18], [.6, 1.8, 6]) } },
+      { id: 'bld', type: 'fill', source: 'v', 'source-layer': 'building', minzoom: 13, paint: { 'fill-color': '#5a6384', 'fill-outline-color': '#6a7396', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 13, 0, 14.5, 1] } },
+      { id: 'path', type: 'line', source: 'v', 'source-layer': 'transportation', minzoom: 14, filter: cls(['path', 'track']), paint: { 'line-color': '#55607e', 'line-width': 1.1, 'line-dasharray': [2, 1.6] } },
+      { id: 'rail', type: 'line', source: 'v', 'source-layer': 'transportation', minzoom: 11, filter: cls(['rail', 'transit']), paint: { 'line-color': '#4f5878', 'line-width': 1.4, 'line-dasharray': [3, 2] } },
+      road('minor', cls(['minor', 'service']), '#5e6582', ex([12, 14, 18], [.4, 1.6, 14]), 12),
+      road('sec', cls(['secondary', 'tertiary']), '#6b7190', ex([8, 12, 18], [.4, 1.8, 18]), 8),
+      road('pri', cls(['primary', 'trunk']), '#7e83a3', ex([5, 10, 18], [.4, 2.2, 22]), 5),
+      road('mw', cls(['motorway']), '#8e92b4', ex([4, 10, 18], [.5, 2.6, 26]), 4),
+      road('mwc', cls(['motorway', 'trunk']), '#3e5aa6', ex([11, 14, 18], [.3, .9, 3]), 11),
+      { id: 'bnd', type: 'line', source: 'v', 'source-layer': 'boundary', filter: ['all', ['==', ['get', 'admin_level'], 2], ['!=', ['get', 'maritime'], 1]], paint: { 'line-color': '#a487c9', 'line-opacity': .5, 'line-width': ex([1, 6, 10], [.5, 1, 1.6]), 'line-dasharray': [3, 2] } },
+      { id: 'sat', type: 'raster', source: 's', paint: { 'raster-opacity': gmSatOp(), 'raster-fade-duration': 250 } },
+      { id: 'poi', type: 'circle', source: 'v', 'source-layer': 'poi', minzoom: 15, filter: ['<=', ['get', 'rank'], 24], paint: { 'circle-radius': 8, 'circle-color': '#6a2d92', 'circle-stroke-color': '#b56ce0', 'circle-stroke-width': 1.4, 'circle-opacity': ['interpolate', ['linear'], ['zoom'], 15, 0, 15.6, 1], 'circle-stroke-opacity': ['interpolate', ['linear'], ['zoom'], 15, 0, 15.6, 1] } },
+      { id: 'poil', type: 'symbol', source: 'v', 'source-layer': 'poi', minzoom: 15.5, filter: ['<=', ['get', 'rank'], 24], layout: { 'text-field': nm, 'text-font': [B], 'text-size': 11.5, 'text-offset': [0, 1.15], 'text-anchor': 'top', 'text-max-width': 8 }, paint: { 'text-color': '#d9a6f4', ...halo } },
+      { id: 'rdl', type: 'symbol', source: 'v', 'source-layer': 'transportation_name', minzoom: 13, layout: { 'symbol-placement': 'line', 'text-field': nm, 'text-font': [R], 'text-size': ex([13, 17], [10.5, 14]) }, paint: { 'text-color': '#c9c9e2', ...halo } },
+      { id: 'wl', type: 'symbol', source: 'v', 'source-layer': 'water_name', layout: { 'text-field': nm, 'text-font': [IT], 'text-size': ['match', ['get', 'class'], 'ocean', 15, 'sea', 13, 12], 'text-letter-spacing': .05, 'text-max-width': 7 }, paint: { 'text-color': '#a9b8f0', 'text-halo-color': 'rgba(10,16,40,.6)', 'text-halo-width': 1.2 } },
+      { id: 'sub', type: 'symbol', source: 'v', 'source-layer': 'place', minzoom: 12, filter: cls(['suburb', 'neighbourhood', 'quarter']), layout: { 'text-field': ['upcase', nm], 'text-font': [B], 'text-size': 10.5, 'text-letter-spacing': .12, 'text-max-width': 7 }, paint: { 'text-color': '#a3a6c6', ...halo } },
+      { id: 'town', type: 'symbol', source: 'v', 'source-layer': 'place', minzoom: 7, filter: cls(['town', 'village']), layout: { 'text-field': nm, 'text-font': [R], 'text-size': ex([7, 14], [11, 15]) }, paint: { 'text-color': '#dcdaf0', ...halo } },
+      { id: 'city', type: 'symbol', source: 'v', 'source-layer': 'place', minzoom: 4, filter: cls(['city']), layout: { 'text-field': nm, 'text-font': [B], 'text-size': ex([4, 12], [11, 19]) }, paint: { 'text-color': '#f3f1ff', ...halo } },
+      { id: 'state', type: 'symbol', source: 'v', 'source-layer': 'place', minzoom: 4, maxzoom: 8, filter: cls(['state']), layout: { 'text-field': ['upcase', nm], 'text-font': [R], 'text-size': 11, 'text-letter-spacing': .18 }, paint: { 'text-color': '#c4bfe0', ...halo } },
+      { id: 'cty', type: 'symbol', source: 'v', 'source-layer': 'place', minzoom: 2, maxzoom: 7, filter: cls(['country']), layout: { 'text-field': ['upcase', nm], 'text-font': [B], 'text-size': ex([2, 6], [11, 15]), 'text-letter-spacing': .25, 'text-max-width': 8 }, paint: { 'text-color': '#ffffff', 'text-halo-color': 'rgba(0,0,0,.55)', 'text-halo-width': 1.3 } },
+      { id: 'cont', type: 'symbol', source: 'v', 'source-layer': 'place', maxzoom: 3, filter: cls(['continent']), layout: { 'text-field': ['upcase', nm], 'text-font': [B], 'text-size': 16, 'text-letter-spacing': .35, 'text-max-width': 9 }, paint: { 'text-color': '#ffffff', 'text-halo-color': 'rgba(0,0,0,.6)', 'text-halo-width': 1.4 } }
+    ]
+  };
+}
+function gmSatOp() { return GM.ly ? 1 : ['interpolate', ['linear'], ['zoom'], 0, 1, 4.5, 1, 6.5, 0]; }
+function gmLoad() {
+  if (window.maplibregl) return Promise.resolve();
+  if (GM.ld) return GM.ld;
+  return GM.ld = new Promise((ok, no) => {
+    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'vendor/maplibre-gl.css'; document.head.appendChild(l);
+    const s = document.createElement('script'); s.src = 'vendor/maplibre-gl.js'; s.onload = ok; s.onerror = () => { GM.ld = null; s.remove(); no(); }; document.head.appendChild(s);
+  });
+}
+function gmReady(fn) {
+  if (GM.map && GM.map._ok) return fn();
+  GM.q.push(fn); if (GM.map || GM.mk) return; GM.mk = 1;
+  gmLoad().then(() => {
+    const map = GM.map = new maplibregl.Map({ container: 'gtiles', style: gmStyle(), center: [-100, 23], zoom: 1.6, attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false, maxPitch: 0, fadeDuration: 200, renderWorldCopies: true });
+    map.touchZoomRotate.disableRotation(); map.keyboard.disableRotation();
+    const go = () => { if (map._ok) return; map._ok = 1; $('gmap').classList.remove('off'); const q = GM.q; GM.q = []; q.forEach(f => f()); gmDraw(); };
+    map.once('load', go); setTimeout(go, 4000);
+    map.on('move', gmDraw); map.on('resize', gmDraw);
+    map.on('movestart', () => { $('gly').hidden = true; });
+    new ResizeObserver(() => map.resize()).observe($('gmap'));
+  }).catch(() => { GM.mk = 0; GM.q = []; $('gmap').classList.add('off'); });
 }
 function gmQ() { if (!GM.raf) GM.raf = requestAnimationFrame(() => { GM.raf = 0; gmDraw(); }); }
+function gmVis(map, lon, lat) {
+  const t = map.transform; if (t.isLocationOccluded && t.isLocationOccluded(new maplibregl.LngLat(lon, lat))) return null;
+  const p = map.project([lon, lat]); return { x: p.x, y: p.y };
+}
 function gmDraw() {
-  const el = $('gmap'); if (!$('dGeo').open || el.hidden) return; const W = el.clientWidth, H = el.clientHeight; if (!W) return;
-  GM.z = Math.max(2, Math.min(17.5, GM.z)); GM.y = Math.max(0, Math.min(1, GM.y));
-  const WS = 256 * 2 ** GM.z, ox = GM.x * WS - W / 2, oy = GM.y * WS - H / 2, zi = Math.max(1, Math.min(19, Math.round(GM.z))), used = new Set();
-  const ok = gmLevel(zi, '', W, H, ox, oy, used);
-  if (ok) GM.pz = zi; else if (GM.pz != null && GM.pz !== zi && Math.abs(GM.pz - zi) <= 3) gmLevel(GM.pz, 'bk', W, H, ox, oy, used);
-  GM.tiles.forEach((im, k) => { if (!used.has(k)) { im.remove(); GM.tiles.delete(k); } });
-  const pts = places.filter(p => p.sec > 0 || Object.keys(p.songs).length).slice().sort((a, b) => b.sec - a.sec).map(p => { let x = gmX(p.lon) * WS - ox; x -= Math.round(x / WS - (W / 2) / WS) * WS; return { p, x, y: gmY(p.lat) * WS - oy }; });
+  const el = $('gmap'), map = GM.map; if (!$('dGeo').open || el.hidden || !map || !map._ok) return; const W = el.clientWidth, H = el.clientHeight; if (!W) return;
+  const z = map.getZoom(); $('gzGlb').classList.toggle('on', z < 3.2);
+  const pts = places.filter(p => p.sec > 0 || Object.keys(p.songs).length).slice().sort((a, b) => b.sec - a.sec).map(p => { const v = gmVis(map, p.lon, p.lat); return v && { p, ...v }; }).filter(q => q && q.x > -80 && q.x < W + 80 && q.y > -80 && q.y < H + 120);
   const cl = []; pts.forEach(q => { const c = cl.find(c => Math.hypot(c.x - q.x, c.y - q.y) < 46); if (c) c.m.push(q.p); else cl.push({ x: q.x, y: q.y, m: [q.p] }); });
-  const top = pts.length ? pts[0].p.sec || 1 : 1, seen = new Set();
+  const top = places.reduce((a, p) => Math.max(a, p.sec), 1), seen = new Set();
   cl.forEach((c, i) => {
     const lead = c.m[0], k = lead.id; seen.add(k); let pin = GM.pins.get(k);
     const sec = c.m.reduce((a, p) => a + p.sec, 0), s = Math.round(38 + 20 * Math.sqrt(Math.min(1, sec / top)));
     if (!pin) {
       pin = document.createElement('div'); pin.className = 'gm-pin' + (GM.fresh ? ' nw' : ''); pin.style.setProperty('--d', (i * 70) + 'ms');
       pin.innerHTML = '<div class="gm-pi"><div class="cv"></div><b hidden></b></div>'; $('gpins').appendChild(pin); GM.pins.set(k, pin); pin._s = '';
-      pin.onclick = e => { e.stopPropagation(); const m = pin._m; if (m.length > 1 && GM.z < 15) gmFit(m, true); else geoSel(m.length > 1 ? { grp: true, ...geoGroup(m) } : m[0], true); };
+      pin.onclick = e => { e.stopPropagation(); const m = pin._m; if (m.length > 1 && GM.map.getZoom() < 14) gmFit(m, true); else geoSel(m.length > 1 ? { grp: true, ...geoGroup(m) } : m[0], true); };
     }
     pin._m = c.m; const g = geoSongs(c.m)[0], sig = (g ? g[0].id : '') + '|' + c.m.length + '|' + c.m.map(p => p.name).join();
     if (pin._s !== sig) { pin._s = sig; const cv = pin.querySelector('.cv'); if (g) setCv(cv, g[0]); else { cv.innerHTML = I.note; } const b = pin.querySelector('b'); b.hidden = c.m.length < 2; b.textContent = c.m.length; let lb = pin.querySelector('.gm-lb'); if (!lb) { lb = document.createElement('span'); lb.className = 'gm-lb'; pin.querySelector('.gm-pi').appendChild(lb); } lb.textContent = c.m.length > 1 ? geoGroup(c.m).name : geoNm(lead); }
@@ -5913,69 +5963,38 @@ function gmDraw() {
   });
   GM.pins.forEach((pin, k) => { if (!seen.has(k)) { pin.remove(); GM.pins.delete(k); } });
   GM.fresh = false;
-  const me = $('gme'); me.hidden = !GM.me; if (GM.me) { let x = gmX(GM.me.lon) * WS - ox; x -= Math.round((x - W / 2) / WS) * WS; me.style.transform = `translate(${x.toFixed(1)}px,${(gmY(GM.me.lat) * WS - oy).toFixed(1)}px)`; }
-  if (GM.lz == null || Math.abs(GM.lz - GM.z) > .002) { const first = GM.lz == null; GM.lz = GM.z; gmScale(!first); }
+  const me = $('gme'), mv = GM.me && gmVis(map, GM.me.lon, GM.me.lat); me.hidden = !mv; if (mv) me.style.transform = `translate(${mv.x.toFixed(1)}px,${mv.y.toFixed(1)}px)`;
+  if (GM.lz == null || Math.abs(GM.lz - z) > .002) { const first = GM.lz == null; GM.lz = z; gmScale(!first); }
 }
 function geoGroup(m) { const c = geoCities().find(c => c.pls.some(p => p.id === m[0].id)); return { id: 'm:' + m.map(p => p.id).join(','), name: c && c.pls.length === m.length ? c.name : geoNm(m[0]) + (m.length > 1 ? ' y alrededores' : ''), sub: (m[0].sub || '').split(' · ').slice(-1)[0] || '', pls: m }; }
-function gmFly(x, y, z, ms = 850) {
-  cancelAnimationFrame(GM.anim); GM.mode = 0; const a = { x: GM.x, y: GM.y, z: GM.z }; if (calm()) { Object.assign(GM, { x, y, z }); return gmDraw(); }
-  const t0 = performance.now(), dz = Math.abs(z - a.z), hop = Math.min(2, Math.hypot(x - a.x, y - a.y) * 2 ** a.z * 256 / 900);
-  const step = t => { const k = Math.min(1, (t - t0) / ms), e = k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2; GM.x = a.x + (x - a.x) * e; GM.y = a.y + (y - a.y) * e; GM.z = a.z + (z - a.z) * e - Math.sin(Math.PI * k) * Math.max(0, hop - dz / 2) * .6; gmDraw(); if (k < 1) GM.anim = requestAnimationFrame(step); };
-  GM.anim = requestAnimationFrame(step);
-}
+const gmPad = () => ({ top: 0, right: 0, bottom: GM.inb, left: GM.inl });
+function gmFly(lon, lat, z, ms = 1400) { gmReady(() => GM.map.flyTo({ center: [lon, lat], zoom: z, padding: gmPad(), duration: calm() ? 0 : ms, curve: 1.5, essential: true })); }
 function gmScale(show) {
-  const el = $('gscl'), mpp = 156543.03392 * Math.cos(gmLat(GM.y) * Math.PI / 180) / 2 ** GM.z, max = 90 * mpp, p = 10 ** Math.floor(Math.log10(max)), n = [5, 2, 1].map(k => k * p).find(v => v <= max) || p;
+  const el = $('gscl'), map = GM.map, z = map.getZoom(); if (z < 4) { el.classList.remove('on'); return; }
+  const mpp = 78271.517 * Math.cos(map.getCenter().lat * Math.PI / 180) / 2 ** z, max = 90 * mpp, p = 10 ** Math.floor(Math.log10(max)), n = [5, 2, 1].map(k => k * p).find(v => v <= max) || p;
   el.style.setProperty('--w', (n / mpp).toFixed(1) + 'px'); el.querySelector('span').textContent = n >= 1000 ? (n / 1000).toLocaleString('es-ES') + ' km' : n + ' m';
   if (show) { el.classList.add('on'); clearTimeout(GM.st); GM.st = setTimeout(() => el.classList.remove('on'), 1500); }
 }
-function gmAt() { $('gat').textContent = GM.ly ? 'Imágenes © Esri, Maxar, Earthstar Geographics' : '© Colaboradores de OpenStreetMap'; $('gtiles').classList.toggle('sat', GM.ly === 1); $('gly').querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.l === GM.ly)); }
-function gmCen(x, y, z) { const WS = 256 * 2 ** z; return [x - GM.inl / 2 / WS, y + GM.inb / 2 / WS]; }
+function gmAt() {
+  $('gat').textContent = GM.ly ? 'Imágenes © Esri, Maxar · © OpenStreetMap' : '© OpenStreetMap · OpenMapTiles · OpenFreeMap · Esri';
+  $('gly').querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.l === GM.ly));
+  if (GM.map && GM.map._ok && GM.map.getLayer('sat')) GM.map.setPaintProperty('sat', 'raster-opacity', gmSatOp());
+}
 function gmFit(list, anim) {
-  const el = $('gmap'), W = (el.clientWidth || 340) - GM.inl, H = (el.clientHeight || 300) - GM.inb; if (!list.length) return;
-  const xs = list.map(p => gmX(p.lon)), ys = list.map(p => gmY(p.lat)), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-  const z = list.length === 1 || (x1 - x0 < 1e-6 && y1 - y0 < 1e-6) ? 14 : Math.max(3, Math.min(15, Math.log2(Math.min((W - 150) / ((x1 - x0) * 256 || 1e-9), (H - 160) / ((y1 - y0) * 256 || 1e-9)))));
-  const [cx, cy] = gmCen((x0 + x1) / 2, (y0 + y1) / 2 - 26 / (256 * 2 ** z), z);
-  if (anim) gmFly(cx, cy, z); else { Object.assign(GM, { x: cx, y: cy, z }); gmDraw(); }
-}
-function gmZoomAt(px, py, z, anim) {
-  const el = $('gmap'), W = el.clientWidth, H = el.clientHeight, WS = 256 * 2 ** GM.z, wx = GM.x + (px - W / 2) / WS, wy = GM.y + (py - H / 2) / WS;
-  z = Math.max(2, Math.min(17.5, z)); const WS2 = 256 * 2 ** z, nx = wx - (px - W / 2) / WS2, ny = wy - (py - H / 2) / WS2;
-  if (anim) gmFly(nx, ny, z, 420); else { GM.x = nx; GM.y = ny; GM.z = z; gmDraw(); }
-}
-(() => {
-  const el = $('gmap'), P = new Map(); let A = null, tap = 0, moved = 0, hist = [];
-  const rel = e => { const r = el.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-  const anchor = () => {
-    const ps = [...P.values()], W = el.clientWidth, H = el.clientHeight, WS = 256 * 2 ** GM.z, mxp = ps.reduce((a, p) => a + p[0], 0) / ps.length, myp = ps.reduce((a, p) => a + p[1], 0) / ps.length;
-    A = { z: GM.z, d: ps.length > 1 ? Math.hypot(ps[0][0] - ps[1][0], ps[0][1] - ps[1][1]) : 0, wx: GM.x + (mxp - W / 2) / WS, wy: GM.y + (myp - H / 2) / WS };
-  };
-  el.addEventListener('pointerdown', e => {
-    if (e.target.closest('.gm-z,.gm-pin,.gm-ly')) return; $('gly').hidden = true; cancelAnimationFrame(GM.anim); el.setPointerCapture(e.pointerId); P.set(e.pointerId, rel(e)); anchor(); moved = 0; hist = []; el.classList.add('drag');
+  if (!list.length) return;
+  gmReady(() => {
+    const map = GM.map, el = $('gmap'); map.resize(); const W = el.clientWidth || 340, H = el.clientHeight || 300, d = calm() || !anim ? 0 : 1300;
+    const lons = list.map(p => p.lon), lats = list.map(p => p.lat), a = [Math.min(...lons), Math.min(...lats)], b = [Math.max(...lons), Math.max(...lats)];
+    if (b[0] - a[0] < 1e-4 && b[1] - a[1] < 1e-4) return map.flyTo({ center: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], zoom: 13.5, padding: { ...gmPad(), top: 40 }, duration: d, curve: 1.5, essential: true });
+    const px = Math.min(70, W / 5), pt = Math.min(90, H / 5), pb = Math.min(60, H / 6), my = la => { const s = Math.sin(Math.max(-85, Math.min(85, la)) * Math.PI / 180); return .5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI); };
+    const y0 = my(b[1]), y1 = my(a[1]), aw = Math.max(60, W - GM.inl - 2 * px), ah = Math.max(60, H - GM.inb - pt - pb);
+    const z = Math.max(1.3, Math.min(14, Math.log2(Math.min(aw / ((b[0] - a[0]) / 360 * 512 || 1e-9), ah / ((y1 - y0) * 512 || 1e-9)))));
+    const yc = (y0 + y1) / 2, lat = Math.atan(Math.sinh(Math.PI * (1 - 2 * yc))) * 180 / Math.PI;
+    map.flyTo({ center: [(a[0] + b[0]) / 2, lat], zoom: z, padding: { top: pt, bottom: GM.inb + pb, left: GM.inl + px, right: px }, duration: d, curve: 1.5, essential: true });
   });
-  el.addEventListener('pointermove', e => {
-    if (!P.has(e.pointerId)) return; const o = P.get(e.pointerId), n = rel(e); moved += Math.hypot(n[0] - o[0], n[1] - o[1]); P.set(e.pointerId, n);
-    const ps = [...P.values()], W = el.clientWidth, H = el.clientHeight, mxp = ps.reduce((a, p) => a + p[0], 0) / ps.length, myp = ps.reduce((a, p) => a + p[1], 0) / ps.length;
-    if (ps.length > 1 && A.d) GM.z = Math.max(2, Math.min(17.5, A.z + Math.log2(Math.hypot(ps[0][0] - ps[1][0], ps[0][1] - ps[1][1]) / A.d)));
-    const WS = 256 * 2 ** GM.z; GM.x = A.wx - (mxp - W / 2) / WS; GM.y = A.wy - (myp - H / 2) / WS;
-    hist.push([performance.now(), GM.x, GM.y]); if (hist.length > 6) hist.shift(); gmDraw();
-  });
-  const up = e => {
-    if (!P.has(e.pointerId)) return; P.delete(e.pointerId);
-    if (P.size) { anchor(); return; } el.classList.remove('drag');
-    if (moved < 8) { const now = Date.now(), [px, py] = rel(e); if (now - tap < 320) { tap = 0; gmZoomAt(px, py, GM.z + 1, true); } else tap = now; return; }
-    if (hist.length >= 2 && !calm()) {
-      const a = hist[0], b = hist[hist.length - 1], dt = b[0] - a[0]; if (dt > 0 && performance.now() - b[0] < 80) {
-        let vx = (b[1] - a[1]) / dt, vy = (b[2] - a[2]) / dt, lt = performance.now();
-        const go = t => { const d = t - lt; lt = t; GM.x += vx * d; GM.y += vy * d; vx *= .93; vy *= .93; gmDraw(); if (Math.hypot(vx, vy) * 256 * 2 ** GM.z > .02) GM.anim = requestAnimationFrame(go); };
-        GM.anim = requestAnimationFrame(go);
-      }
-    }
-  };
-  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
-  el.addEventListener('wheel', e => { e.preventDefault(); const [px, py] = rel(e); gmZoomAt(px, py, GM.z - e.deltaY * .0028); }, { passive: false });
-  new ResizeObserver(() => gmQ()).observe(el);
-})();
+}
 $('gzIn').innerHTML = '+'; $('gzOut').innerHTML = '−'; $('gzFit').innerHTML = S('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>');
+$('gzGlb').innerHTML = S('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.6 5.2 3.6 8.5s-1 6.1-3.6 8.5c-2.6-2.4-3.6-5.2-3.6-8.5s1-6.1 3.6-8.5z"/>');
 $('gzFull').innerHTML = S('<path d="M14 4h6v6M10 20H4v-6M20 4l-6.5 6.5M4 20l6.5-6.5"/>'); $('gzMin').innerHTML = S('<path d="M4 14h6v6M20 10h-6V4M10 14l-6.5 6.5M14 10l6.5-6.5"/>');
 $('gzLay').innerHTML = S('<path d="M12 4l8.5 4.5L12 13 3.5 8.5z"/><path d="M3.5 13L12 17.5l8.5-4.5"/>'); $('gzLoc').innerHTML = P('<path d="M20.6 3.4L3.6 10.5l7.1 2.8 2.8 7.1z"/>');
 const GSH = { d: 1 };
@@ -5994,11 +6013,11 @@ function geoFull(on) {
 }
 $('gzFull').onclick = () => geoFull(true); $('gzMin').onclick = () => geoFull(false);
 $('gzLay').onclick = () => { const g = $('gly'); g.hidden = !g.hidden; gmAt(); };
-$('gly').onclick = e => { const b = e.target.closest('button'); if (!b) return; GM.ly = +b.dataset.l; localStorage.setItem('mapLy', GM.ly); GM.pz = null; gmAt(); gmDraw(); setTimeout(() => { $('gly').hidden = true; }, 260); };
+$('gly').onclick = e => { const b = e.target.closest('button'); if (!b) return; GM.ly = +b.dataset.l; localStorage.setItem('mapLy', GM.ly); gmAt(); setTimeout(() => { $('gly').hidden = true; }, 260); };
 $('gzLoc').onclick = () => {
   if (!('geolocation' in navigator)) return toast('Este dispositivo no comparte su ubicación');
   const b = $('gzLoc'); b.classList.add('busy');
-  navigator.geolocation.getCurrentPosition(p => { b.classList.remove('busy'); b.classList.add('on'); GM.me = { lat: p.coords.latitude, lon: p.coords.longitude }; const z = Math.max(GM.z, 14.5), [cx, cy] = gmCen(gmX(GM.me.lon), gmY(GM.me.lat), z); gmFly(cx, cy, z); },
+  navigator.geolocation.getCurrentPosition(p => { b.classList.remove('busy'); b.classList.add('on'); GM.me = { lat: p.coords.latitude, lon: p.coords.longitude }; gmFly(GM.me.lon, GM.me.lat, Math.max(GM.map ? GM.map.getZoom() : 0, 14.5)); },
     () => { b.classList.remove('busy'); toast('No pudimos obtener tu ubicación'); }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
 };
 (() => {
@@ -6017,11 +6036,12 @@ $('gq').addEventListener('focus', () => { if (gmFull() && innerWidth < 720) shSe
 $('gq').addEventListener('input', () => { if (GM.sel) GM.sel = null; geoList(); gmDraw(); });
 addEventListener('resize', () => { if (gmFull()) shSet(SH.d); });
 gmAt();
-$('gzIn').onclick = () => { const el = $('gmap'); gmZoomAt(el.clientWidth / 2, el.clientHeight / 2, Math.round(GM.z) + 1, true); };
-$('gzOut').onclick = () => { const el = $('gmap'); gmZoomAt(el.clientWidth / 2, el.clientHeight / 2, Math.round(GM.z) - 1, true); };
+$('gzIn').onclick = () => gmReady(() => GM.map.zoomIn({ duration: calm() ? 0 : 400 }));
+$('gzOut').onclick = () => gmReady(() => GM.map.zoomOut({ duration: calm() ? 0 : 400 }));
+$('gzGlb').onclick = () => gmReady(() => { const m = GM.map; if (m.getZoom() < 3.2) return gmFit(places.filter(p => p.sec > 0), true); const c = GM.me || m.getCenter(); m.flyTo({ center: [c.lon ?? c.lng, Math.max(-50, Math.min(50, c.lat))], zoom: 1.35, padding: gmPad(), duration: calm() ? 0 : 1800, curve: 1.6, essential: true }); });
 $('gzFit').onclick = () => { geoSel(null); gmFit(places, true); };
 $('geoClose').innerHTML = I.x; $('geoClose').onclick = () => $('dGeo').close();
-$('dGeo').addEventListener('close', () => { cancelAnimationFrame(GM.anim); GM.sel = null; const d = $('dGeo'); d.classList.remove('full'); $('gsheet').style.height = ''; d.style.removeProperty('--gbo'); GM.inb = GM.inl = 0; $('gq').value = ''; $('gly').hidden = true; });
+$('dGeo').addEventListener('close', () => { if (GM.map) GM.map.stop(); GM.sel = null; const d = $('dGeo'); d.classList.remove('full'); $('gsheet').style.height = ''; d.style.removeProperty('--gbo'); GM.inb = GM.inl = 0; $('gq').value = ''; $('gly').hidden = true; });
 let geoTab = 0;
 $('gseg').onclick = e => { const b = e.target.closest('button'); if (!b) return; geoTab = +b.dataset.g; GM.sel = null; geoRender(); };
 function openGeo() { $('dGeo').showModal(); GM.sel = null; GM.fresh = true; GM.pins.forEach(p => p.remove()); GM.pins.clear(); geoRender(); }
