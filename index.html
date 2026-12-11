@@ -1779,7 +1779,7 @@ dialog.geo.full .gm-seg button.on{background:color-mix(in srgb,var(--bg) 90%,tra
   <div id="stor"></div>
   <button class="pill adm" id="dupBtn" type="button" style="margin-top:12px">Buscar canciones repetidas</button>
   <div class="adm vsec" id="visSec"><h4 class="sh" style="margin:22px 0 0">Visitantes</h4><p class="xfh">Comparte tu música para que otras personas solo puedan escucharla. Nadie más podrá subir, editar ni borrar canciones.</p><div class="vst"><p><i>1</i><span>En Backblaze entra a <b>Application Keys</b> → <b>Add a New Application Key</b>. Elige solo tu bucket y en <b>Type of Access</b> marca <b>Read Only</b>.</span></p><p><i>2</i><span>Pega aquí esa clave de solo lectura. Con ella se puede escuchar, pero nunca subir ni borrar.</span></p></div><label for="vk1">keyID de solo lectura</label><input type="text" id="vk1" autocapitalize="off" autocorrect="off"><label for="vk2">applicationKey de solo lectura</label><input type="text" id="vk2" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="vst"><p><i>3</i><span>Opcional, para recibir pedidos: crea otra clave con <b>Solo escritura</b> y en <b>Prefijo del nombre del archivo</b> escribe <b>pedidos/</b>. Pégala aquí.</span></p></div><label for="vk3">keyID para pedidos</label><input type="text" id="vk3" autocapitalize="off" autocorrect="off"><label for="vk4">applicationKey para pedidos</label><input type="text" id="vk4" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="vst"><p><i>4</i><span>Comparte el enlace, o copia <b>public.json</b> y pégalo en el repositorio para que el sitio abra así para todos.</span></p></div><div class="vbt"><button class="pill" id="visLink" type="button">Copiar enlace</button><button class="pill" id="visJson" type="button">Copiar public.json</button></div><p class="vin" id="visInfo" hidden></p><h4 class="sh" style="margin:26px 0 0">Portada para visitantes</h4><p class="xfh">Así te verán al entrar a tu sitio.</p><div class="sit-ed"><div class="cv sit-pic" id="sitePic" role="button" aria-label="Elegir foto"></div><div class="sit-f"><label for="siteName">Nombre</label><input type="text" id="siteName" maxlength="40" placeholder="Ej: La música de Ly"><label for="siteTag">Frase</label><input type="text" id="siteTag" maxlength="90" placeholder="Ej: Canciones para cada momento"></div></div><button class="pill" id="siteSave" type="button" style="margin-top:12px">Guardar portada</button></div>
-  <p style="margin:16px 0 0;font-size:12px">Versión 40 · Hecho con <b class="heart" style="font-weight:400">♥</b></p>
+  <p style="margin:16px 0 0;font-size:12px">Versión 41 · Hecho con <b class="heart" style="font-weight:400">♥</b></p>
   <div class="act"><button class="pill" id="cCancel">Cancelar</button><button class="pill pri" id="cSave">Guardar</button></div></dialog>
 
 <script>
@@ -3161,7 +3161,7 @@ $('cplay').onclick = () => $('play').onclick(); $('cnext').onclick = () => go(1)
   });
   el.addEventListener('pointercancel', () => { x0 = null; });
 })();
-document.addEventListener('visibilitychange', () => { if (!document.hidden && (carOn || VZ.on || hfOn)) { wake(true); if (carOn) carClock(); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && (carOn || VZ.on || hfOn)) { wake(true); if (carOn) carClock(); if (VZ.on && queue[cur]) { if (VZ.id === queue[cur].id && !VZ.data) VZ.id = null; vzSong(queue[cur]); } } });
 // ---------- Transición suave entre canciones ----------
 let xf = Object.assign({ on: false, s: 6 }, JSON.parse(localStorage.getItem('xf') || '{}')), xfIn = false, xfPrep = null, xfTimer = 0, xfRampT = 0, xfHand = false;
 const XG = { a: null, g: null, ctx: null, v: 1, t: 0, url: null, cors: true };
@@ -4911,10 +4911,12 @@ function drawWave(s) {
   let c = null; try { c = JSON.parse(localStorage.getItem('wf:' + s.id) || 'null'); } catch {}
   const html = waveHtml(c || seededWave(s.id));
   document.querySelectorAll('#wave .wv').forEach(w => { w.innerHTML = html; });
-  if (!c && dl.has(s.id)) setTimeout(() => peaks(s).then(n => { if (n && waveId === s.id) document.querySelectorAll('#wave .wv').forEach(w => [...w.children].forEach((b, i) => b.style.setProperty('--h', n[i]))); }).catch(() => {}), 1500);
+  const run = () => { if (waveId !== s.id) return; if (document.hidden) return setTimeout(run, 6000); peaks(s).then(n => { if (n && waveId === s.id) document.querySelectorAll('#wave .wv').forEach(w => [...w.children].forEach((b, i) => b.style.setProperty('--h', n[i]))); }).catch(() => {}); };
+  if (!c && dl.has(s.id)) setTimeout(run, 1500);
 }
+const isIOS2 = () => /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.userAgent)), decLim = () => isIOS2() ? 12e6 : 30e6;
 async function peaks(s) {
-  const f = await tx('f', 'readonly', st => st.get(s.id)); if (!f) return null;
+  const f = await tx('f', 'readonly', st => st.get(s.id)); if (!f || f.blob.size > decLim() || document.hidden) return null;
   const AC = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!AC) return null;
   let ctx; try { ctx = new AC(1, 8000, 8000); } catch { ctx = new AC(1, 22050, 22050); }
   const data = await f.blob.arrayBuffer();
@@ -5036,7 +5038,7 @@ async function vzAnalyze(s) {
   if (VZ.an.has(s.id)) return VZ.an.get(s.id);
   const job = (VZ.chain = (VZ.chain || Promise.resolve()).catch(() => {}).then(async () => {
     await new Promise(r => setTimeout(r, 1200)); if (VZ.id !== s.id) { VZ.an.delete(s.id); return null; }
-    const lim = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.userAgent)) ? 12e6 : 30e6;
+    const lim = decLim();
     let blob = null; const f = dl.has(s.id) ? await tx('f', 'readonly', st => st.get(s.id)) : null; if (f) blob = f.blob;
     if (!blob && LC.on) { if (lcCur && lcCur.id !== s.id) await lcCur.p; if (!lcIdx[s.id] && navigator.onLine && cfg) lcFetch(s); if (lcCur && lcCur.id === s.id) await lcCur.p; blob = await lcGet(s.id); }
     if (!blob && !LC.on && navigator.onLine && cfg) {
@@ -5044,6 +5046,7 @@ async function vzAnalyze(s) {
       if (+r.headers.get('content-length') > lim) { ac.abort(); return null; } blob = await r.blob();
     }
     if (!blob || blob.size > lim || VZ.id !== s.id) { if (VZ.id !== s.id) VZ.an.delete(s.id); return null; }
+    if (document.hidden) { VZ.an.delete(s.id); return null; }
     let buf = await blob.arrayBuffer(); blob = null;
     const AC = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!AC) return null;
     let ctx; try { ctx = new AC(1, 11025, 11025); } catch { ctx = new AC(1, 22050, 22050); }
